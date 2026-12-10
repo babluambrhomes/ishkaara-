@@ -20,12 +20,12 @@ export const metadata: Metadata = {
 
 function EmptyOrders() {
   return (
-    <div className='flex flex-col items-center justify-center rounded-3xl border border-dashed border-border bg-white px-6 py-16 text-center '>
-      <span className='flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-primary to-gold text-white '>
+    <div className='flex flex-col items-center justify-center rounded-3xl border border-dashed border-main bg-light px-6 py-16 text-center '>
+      <span className='flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-main to-oranges text-light '>
         <PackageSearch className='h-8 w-8' />
       </span>
       <h2 className='mt-5 text-xl font-bold tracking-tight'>No orders yet</h2>
-      <p className='mt-1 max-w-sm text-sm text-muted-foreground'>
+      <p className='mt-1 max-w-sm text-sm text-main'>
         Looks like you haven&apos;t placed any orders. Explore our collection and
         make your first purchase.
       </p>
@@ -48,17 +48,17 @@ export default async function OrdersPage(props: {
 
   return (
     <div>
-      <nav className='mb-3 flex items-center gap-1.5 text-sm text-muted-foreground'>
-        <Link href='/account' className='transition-colors hover:text-primary'>
+      <nav className='mb-3 flex items-center gap-1.5 text-sm text-main'>
+        <Link href='/account' className='transition-colors hover:text-main'>
           Your Account
         </Link>
         <ChevronRight className='h-3.5 w-3.5' />
-        <span className='font-medium text-foreground'>{PAGE_TITLE}</span>
+        <span className='font-medium text-main'>{PAGE_TITLE}</span>
       </nav>
 
       <div className='mb-8'>
         <h1 className='text-3xl font-bold tracking-tight'>{PAGE_TITLE}</h1>
-        <p className='mt-1 text-sm text-muted-foreground'>
+        <p className='mt-1 text-sm text-main'>
           Track and manage your recent purchases
         </p>
       </div>
@@ -78,7 +78,7 @@ export default async function OrdersPage(props: {
                 href={`/account/orders/${order._id}`}
                 className='group block'
               >
-                <Card className='overflow-hidden rounded-3xl border-border/60 bg-white transition-all group-hover:-translate-y-0.5 group-hover:border-primary/30 '>
+                <Card className='overflow-hidden rounded-3xl border-main/60 bg-light transition-all group-hover:-translate-y-0.5 group-hover:border-main/30 '>
                   <CardContent className='p-5 sm:p-6'>
                     <div className='flex flex-wrap items-start justify-between gap-4'>
                       <div className='flex items-start gap-4'>
@@ -90,7 +90,7 @@ export default async function OrdersPage(props: {
                             </h2>
                             <OrderStatusBadge status={order.status} />
                           </div>
-                          <p className='mt-1 text-sm text-muted-foreground'>
+                          <p className='mt-1 text-sm text-main'>
                             Placed on{' '}
                             {formatDateTime(order.createdAt!).dateOnly} ·{' '}
                             {itemCount} {itemCount === 1 ? 'item' : 'items'}
@@ -98,21 +98,21 @@ export default async function OrdersPage(props: {
                         </div>
                       </div>
                       <div className='text-right'>
-                        <p className='text-xs uppercase tracking-wide text-muted-foreground'>
+                        <p className='text-xs uppercase tracking-wide text-main'>
                           Total
                         </p>
-                        <div className='text-lg font-bold text-primary'>
+                        <div className='text-lg font-bold text-main'>
                           <ProductPrice price={order.totalPrice} plain />
                         </div>
                       </div>
                     </div>
-                    <div className='mt-4 flex items-center justify-between border-t border-border/60 pt-4'>
-                      <span className='text-sm text-muted-foreground'>
+                    <div className='mt-4 flex items-center justify-between border-t border-main/60 pt-4'>
+                      <span className='text-sm text-main'>
                         {order.payment.status === 'paid' && order.payment.paidAt
                           ? `Paid on ${formatDateTime(order.payment.paidAt).dateOnly}`
                           : 'Payment pending'}
                       </span>
-                      <span className='inline-flex items-center gap-1.5 text-sm font-semibold text-primary'>
+                      <span className='inline-flex items-center gap-1.5 text-sm font-semibold text-main'>
                         View details
                         <ArrowRight className='h-4 w-4 transition-transform group-hover:translate-x-1' />
                       </span>

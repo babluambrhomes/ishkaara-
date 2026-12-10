@@ -72,7 +72,7 @@ export default function NewsletterForm() {
           placeholder='Enter your email'
           aria-label='Email address'
           maxLength={100}
-          className='h-11 flex-1 rounded-full border-white/20 bg-white/95 text-black  placeholder:text-black/40 focus-visible:ring-gold/60'
+          className='h-11 flex-1 rounded-full border-light/20 bg-light/95 text-dark  placeholder:text-dark/40 focus-visible:ring-oranges/60'
           {...register('email')}
         />
         <Button

@@ -299,12 +299,12 @@ export default function ReviewList({
           {reviews.map((review: IReviewDetails) => (
             <Card
               key={review._id}
-              className='rounded-2xl border-border/60 bg-white'
+              className='rounded-2xl border-main/60 bg-light'
             >
               <CardHeader className='pb-3'>
                 <div className='flex flex-wrap items-center justify-between gap-3'>
                   <div className='flex items-center gap-3'>
-                    <span className='flex h-9 w-9 shrink-0 items-center justify-center rounded-circle bg-muted text-sm font-semibold text-muted-foreground'>
+                    <span className='flex h-9 w-9 shrink-0 items-center justify-center rounded-circle bg-secondary text-sm font-semibold text-main'>
                       {(review.user ? review.user.name : 'Anonymous')
                         .charAt(0)
                         .toUpperCase()}
@@ -313,7 +313,7 @@ export default function ReviewList({
                       <CardTitle className='text-sm font-semibold leading-tight'>
                         {review.user ? review.user.name : 'Deleted User'}
                       </CardTitle>
-                      <div className='mt-0.5 flex items-center gap-1 text-xs font-medium text-muted-foreground'>
+                      <div className='mt-0.5 flex items-center gap-1 text-xs font-medium text-main'>
                         <Check className='h-3.5 w-3.5' />
                         Verified Purchase
                       </div>
@@ -331,7 +331,7 @@ export default function ReviewList({
                    <CardDescription className='text-sm max-w-[80%] leading-6'>
                   {review.comment}  
                 </CardDescription>
-                   <div className='flex items-center gap-1.5 text-xs text-muted-foreground'>
+                   <div className='flex items-center gap-1.5 text-xs text-main'>
                   <Calendar className='h-3.5 w-3.5' />
                   {new Date(review.createdAt).toLocaleDateString('en-IN', {
                     day: 'numeric',

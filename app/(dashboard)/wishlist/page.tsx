@@ -15,16 +15,16 @@ export default function WishlistPage() {
   return (
     <div>
       {/* Hero / header band */}
-      <div className='border-b border-border/60 bg-gradient-to-br from-primary/[0.08] via-background to-gold/[0.12]'>
+      <div className='border-b border-main/60 bg-gradient-to-br from-main/[0.08] via-gray-light to-oranges/[0.12]'>
         <div className='px-4 py-8 md:px-8 lg:px-12'>
-          <p className='mb-1 text-xs font-semibold uppercase tracking-[0.2em] text-gold'>
+          <p className='mb-1 text-xs font-semibold uppercase tracking-[0.2em] text-oranges'>
             Your favorites
           </p>
           <h1 className='premium-title text-3xl font-bold tracking-tight lg:text-4xl'>
             Wishlist
           </h1>
           {isMounted && items.length > 0 && (
-            <p className='mt-3 text-muted-foreground'>
+            <p className='mt-3 text-main'>
               {items.length} {items.length === 1 ? 'item' : 'items'} saved for
               later
             </p>
@@ -45,12 +45,12 @@ export default function WishlistPage() {
             ))}
           </div>
         ) : (
-          <div className='rounded-2xl border border-dashed border-border/70 py-20 text-center'>
-            <Heart className='mx-auto h-12 w-12 text-muted-foreground/40' />
+          <div className='rounded-2xl border border-dashed border-main/70 py-20 text-center'>
+            <Heart className='mx-auto h-12 w-12 text-main/40' />
             <h3 className='mt-4 text-lg font-semibold'>
               Your wishlist is empty
             </h3>
-            <p className='mt-1 text-sm text-muted-foreground'>
+            <p className='mt-1 text-sm text-main'>
               Tap the heart on any product to save it here.
             </p>
             <Button asChild className='mt-6 rounded-full'>

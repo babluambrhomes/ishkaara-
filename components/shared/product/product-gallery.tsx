@@ -34,10 +34,10 @@ export default function ProductGallery({ images }: { images: string[] }) {
             onClick={() => setSelectedImage(index)}
             onMouseOver={() => setSelectedImage(index)}
             aria-label={`View product image ${index + 1}`}
-            className={`relative flex h-16 w-16 items-center justify-center overflow-hidden rounded-xl bg-white transition-all sm:h-[72px] sm:w-[72px] ${
+            className={`relative flex h-16 w-16 items-center justify-center overflow-hidden rounded-xl bg-light transition-all sm:h-[72px] sm:w-[72px] ${
               selectedImage === index
-                ? 'ring-2 ring-gold ring-offset-2 ring-offset-background '
-                : 'ring-1 ring-border hover:ring-primary/40'
+                ? 'ring-2 ring-oranges ring-offset-2 ring-offset-gray-light '
+                : 'ring-1 ring-main hover:ring-main/40'
             }`}
           >
             <Image

@@ -14,30 +14,25 @@ const data: Data = {
  
   headerMenus: [
     {
-      name: "Today's Deal",
+      name: 'SHOP',
+      href: '/search',
+    },
+    {
+      name: 'NEW ARRIVALS',
+      href: '/search?tag=new-arrival',
+    },
+    {
+      name: 'COLLECTIONS',
+      href: '/search',
+    },
+    {
+      name: 'GIFTING',
       href: '/search?tag=todays-deal',
     },
     {
-      name: 'New Arrivals',
-      href: '/search?tag=new-arrival',
+      name: 'ABOUT',
+      href: '/about-us',
     },
-    // {
-    //   name: 'Featured Products',
-    //   href: '/search?tag=featured',
-    // },
-    // {
-    //   name: 'Best Sellers',
-    //   href: '/search?tag=best-seller',
-    // },
-   
-    // {
-    //   name: 'About Us',
-    //   href: '/about-us',
-    // },
-    // {
-    //   name: 'Contact Us',
-    //   href: '/contact-us',
-    // },
   ],
  
   settings: [

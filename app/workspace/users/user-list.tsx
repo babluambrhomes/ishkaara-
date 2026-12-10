@@ -107,7 +107,7 @@ export default function UserList({ isAdmin }: { isAdmin: boolean }) {
           <TableBody>
             {data?.data.map((user: IUser) => (
               <TableRow key={user._id}>
-                <TableCell className='text-muted-foreground'>
+                <TableCell className='text-main'>
                   {formatId(user._id)}
                 </TableCell>
                 <TableCell>
@@ -119,7 +119,7 @@ export default function UserList({ isAdmin }: { isAdmin: boolean }) {
                     />
                     <div className='min-w-0'>
                       <div className='font-medium'>{user.name}</div>
-                      <div className='truncate text-xs text-muted-foreground'>
+                      <div className='truncate text-xs text-main'>
                         {user.email || '—'}
                       </div>
                     </div>
@@ -136,13 +136,13 @@ export default function UserList({ isAdmin }: { isAdmin: boolean }) {
                         />
                       ) : (
                         <Circle
-                          className='h-3.5 w-3.5 text-muted-foreground/50'
+                          className='h-3.5 w-3.5 text-main/50'
                           aria-label='Not verified'
                         />
                       )}
                     </span>
                   ) : (
-                    <span className='text-muted-foreground'>—</span>
+                    <span className='text-main'>—</span>
                   )}
                 </TableCell>
                 <TableCell>{user.role}</TableCell>

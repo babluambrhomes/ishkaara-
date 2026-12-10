@@ -21,8 +21,8 @@ const SummaryRow = ({
   children: ReactNode
 }) => (
   <div className='flex items-center justify-between gap-3 text-sm'>
-    <span className='text-muted-foreground'>{label}</span>
-    <span className='font-medium text-foreground'>{children}</span>
+    <span className='text-main'>{label}</span>
+    <span className='font-medium text-main'>{children}</span>
   </div>
 )
 
@@ -45,14 +45,14 @@ export default function CartPage() {
     <div className='px-4 py-8 md:px-8 lg:px-12'>
       <div className='mb-8 flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center'>
         <div>
-          <p className='mb-1 text-xs font-semibold uppercase tracking-[0.2em] text-gold'>
+          <p className='mb-1 text-xs font-semibold uppercase tracking-[0.2em] text-oranges'>
             Your bag
           </p>
           <h1 className='premium-title text-3xl font-bold tracking-tight lg:text-4xl'>
             Shopping Cart
           </h1>
           {isMounted && totalItems > 0 && (
-            <p className='mt-2 text-sm text-muted-foreground'>
+            <p className='mt-2 text-sm text-main'>
               {totalItems} {totalItems === 1 ? 'item' : 'items'} in your cart
             </p>
           )}
@@ -60,21 +60,21 @@ export default function CartPage() {
         <Button
           asChild
           variant='outline'
-          className='rounded-full border-border'
+          className='rounded-full border-main'
         >
           <Link href='/search'>Continue shopping</Link>
         </Button>
       </div>
 
       {!isMounted ? null : items.length === 0 ? (
-        <div className='flex flex-col items-center justify-center rounded-3xl border border-dashed border-border bg-white px-6 py-16 text-center  sm:py-20'>
-          <span className='flex h-20 w-20 items-center justify-center rounded-circle bg-gradient-to-br from-primary to-gold text-white '>
+        <div className='flex flex-col items-center justify-center rounded-3xl border border-dashed border-main bg-light px-6 py-16 text-center  sm:py-20'>
+          <span className='flex h-20 w-20 items-center justify-center rounded-circle bg-gradient-to-br from-main to-oranges text-light '>
             <ShoppingBag className='h-9 w-9' />
           </span>
           <h2 className='mt-6 text-2xl font-bold tracking-tight sm:text-3xl'>
             Your Shopping Cart is empty
           </h2>
-          <p className='mt-3 max-w-md text-sm leading-6 text-muted-foreground sm:text-base'>
+          <p className='mt-3 max-w-md text-sm leading-6 text-main sm:text-base'>
             Looks like you haven&apos;t added anything yet. Explore our latest
             collection and find something you love.
           </p>
@@ -88,7 +88,7 @@ export default function CartPage() {
             <Button
               asChild
               variant='outline'
-              className='h-11 rounded-full border-gold/60 px-7 text-primary hover:bg-gold hover:text-[#0f0d0d]'
+              className='h-11 rounded-full border-oranges/60 px-7 text-main hover:bg-oranges hover:text-dark'
             >
               <Link href='/'>Continue shopping</Link>
             </Button>
@@ -98,23 +98,23 @@ export default function CartPage() {
         <div className='grid grid-cols-1 gap-6 lg:grid-cols-3 lg:items-start'>
           <div className='space-y-4 lg:col-span-2'>
             {!hasFreeShipping && (
-              <div className='rounded-2xl border border-border/60 bg-white p-4 '>
+              <div className='rounded-2xl border border-main/60 bg-light p-4 '>
                 <div className='flex items-center gap-3'>
-                  <span className='flex h-9 w-9 shrink-0 items-center justify-center rounded-circle bg-gold/15 text-gold'>
+                  <span className='flex h-9 w-9 shrink-0 items-center justify-center rounded-circle bg-oranges/15 text-oranges'>
                     <Truck className='h-5 w-5' />
                   </span>
                   <p className='text-sm leading-6'>
                     Add{' '}
-                    <span className='font-semibold text-gold'>
+                    <span className='font-semibold text-oranges'>
                       <ProductPrice price={freeShippingGap} plain />
                     </span>{' '}
                     more to qualify for{' '}
                     <span className='font-semibold'>FREE Shipping</span>
                   </p>
                 </div>
-                <div className='mt-3 h-2 overflow-hidden rounded-full bg-muted'>
+                <div className='mt-3 h-2 overflow-hidden rounded-full bg-secondary'>
                   <div
-                    className='h-full rounded-full bg-gradient-to-r from-gold to-primary transition-all duration-500'
+                    className='h-full rounded-full bg-gradient-to-r from-oranges to-main transition-all duration-500'
                     style={{ width: `${shippingProgress}%` }}
                   />
                 </div>
@@ -129,7 +129,7 @@ export default function CartPage() {
           </div>
 
           <div className='lg:sticky lg:top-24'>
-            <Card className='rounded-2xl border-border/60 '>
+            <Card className='rounded-2xl border-main/60 '>
               <CardHeader className='pb-3'>
                 <CardTitle className='text-lg'>Order Summary</CardTitle>
               </CardHeader>
@@ -147,7 +147,7 @@ export default function CartPage() {
                   {shippingPrice !== undefined ? (
                     <ProductPrice price={shippingPrice} plain />
                   ) : (
-                    <span className='text-muted-foreground'>
+                    <span className='text-main'>
                       Calculated at checkout
                     </span>
                   )}
@@ -156,7 +156,7 @@ export default function CartPage() {
                   {taxPrice !== undefined ? (
                     <ProductPrice price={taxPrice} plain />
                   ) : (
-                    <span className='text-muted-foreground'>
+                    <span className='text-main'>
                       Calculated at checkout
                     </span>
                   )}
@@ -169,11 +169,11 @@ export default function CartPage() {
                 </SummaryRow>
                 <Button
                   onClick={() => router.push('/checkout')}
-                  className='h-12 w-full rounded-full bg-gradient-to-r from-primary to-gold text-base font-semibold hover:opacity-95'
+                  className='h-12 w-full rounded-full bg-gradient-to-r from-main to-oranges text-base font-semibold hover:opacity-95'
                 >
                   Proceed to Checkout
                 </Button>
-                <div className='flex items-center justify-center gap-4 pt-1 text-xs text-muted-foreground'>
+                <div className='flex items-center justify-center gap-4 pt-1 text-xs text-main'>
                   <span className='inline-flex items-center gap-1'>
                     <Lock className='h-3.5 w-3.5' /> Secure checkout
                   </span>

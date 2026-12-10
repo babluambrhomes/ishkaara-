@@ -18,7 +18,7 @@ export default function SelectVariant({
 
   return (
     <div className='space-y-2.5'>
-      <p className='text-sm font-semibold text-foreground'>Options</p>
+      <p className='text-sm font-semibold text-main'>Options</p>
       <div className='flex flex-wrap gap-2.5'>
         {variants.map((variant, index) => {
           const id = variant._id ?? String(index)
@@ -33,11 +33,11 @@ export default function SelectVariant({
               className={cn(
                 'inline-flex rounded-2xl border-2 p-1.5 transition-all ',
                 active
-                  ? 'border-primary bg-primary/5'
-                  : 'border-border bg-white hover:border-primary/40'
+                  ? 'border-main bg-main/5'
+                  : 'border-main bg-light hover:border-main/40'
               )}
             >
-              <span className='relative h-12 w-12 shrink-0 overflow-hidden rounded-xl bg-grey-500/10'>
+              <span className='relative h-12 w-12 shrink-0 overflow-hidden rounded-xl bg-secondary/10'>
                 {variant.images[0] ? (
                   <Image
                     src={getImageUrl(variant.images[0])}

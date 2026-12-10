@@ -66,7 +66,7 @@ const PAYMENT_STATUS_META: Record<
   },
   refunded: {
     label: 'Refunded',
-    className: 'border-slate-200 bg-slate-50 text-slate-700',
+    className: 'border-main/20 bg-gray-light text-main',
   },
 }
 
@@ -164,7 +164,7 @@ function CustomerOrderActions({
   const canReturn = status === 'delivered' && !hasReturnRequest
 
   return (
-    <div className='space-y-2 border-t border-border/60 pt-4'>
+    <div className='space-y-2 border-t border-main/60 pt-4'>
       <Button
         type='button'
         variant='outline'
@@ -201,7 +201,7 @@ function CustomerOrderActions({
                   setHelpOpen(false)
                   setCancelOpen(true)
                 }}
-                className='h-11 w-full gap-2 rounded-full font-bold text-destructive hover:text-destructive'
+                className='h-11 w-full gap-2 rounded-full font-bold text-red-600 hover:text-red-600'
               >
                 <XCircle className='h-4 w-4' />
                 Cancel Order
@@ -261,7 +261,7 @@ function WorkspaceStatusControl({
   const options = ORDER_STATUS_FLOW[current] ?? []
   if (options.length === 0) {
     return (
-      <p className='mt-5 rounded-2xl border border-dashed border-border/60 bg-muted/30 p-4 text-xs text-muted-foreground'>
+      <p className='mt-5 rounded-2xl border border-dashed border-main/60 bg-secondary/30 p-4 text-xs text-main'>
         No further status changes available for this order.
       </p>
     )
@@ -283,12 +283,12 @@ function WorkspaceStatusControl({
   }
 
   return (
-    <div className='mt-5 space-y-3 rounded-2xl border border-border/60 bg-muted/30 p-4'>
+    <div className='mt-5 space-y-3 rounded-2xl border border-main/60 bg-secondary/30 p-4'>
       <p className='text-sm font-semibold'>Update status</p>
       <select
         value={status}
         onChange={(e) => setStatus(e.target.value as OrderStatus | '')}
-        className='h-10 w-full rounded-xl border border-border/70 bg-white px-3 text-sm font-medium outline-none focus:border-primary'
+        className='h-10 w-full rounded-xl border border-main/70 bg-light px-3 text-sm font-medium outline-none focus:border-main'
       >
         <option value=''>Select new status…</option>
         {options.map((option) => (
@@ -302,7 +302,7 @@ function WorkspaceStatusControl({
         onChange={(e) => setNote(e.target.value)}
         rows={2}
         placeholder='Add a comment (optional)'
-        className='w-full rounded-xl border border-border/70 bg-white px-3 py-2 text-sm outline-none focus:border-primary'
+        className='w-full rounded-xl border border-main/70 bg-light px-3 py-2 text-sm outline-none focus:border-main'
       />
       <Button
         type='button'
@@ -373,21 +373,21 @@ export default function OrderDetailsForm({
 
   return (
     <div className='space-y-5'>
-      <Card className='overflow-hidden rounded-3xl border-border/60 bg-white '>
+      <Card className='overflow-hidden rounded-3xl border-main/60 bg-light '>
         <CardContent className='p-6'>
           <div className='flex flex-wrap items-center justify-between gap-4'>
             <div className='flex items-center gap-4'>
-              <span className='flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-primary to-gold text-white '>
+              <span className='flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-main to-oranges text-light '>
                 <Package className='h-7 w-7' />
               </span>
               <div>
-                <p className='text-xs uppercase tracking-wide text-muted-foreground'>
+                <p className='text-xs uppercase tracking-wide text-main'>
                   Order
                 </p>
                 <h2 className='text-xl font-bold tracking-tight'>
                   {formatId(order._id)}
                 </h2>
-                <p className='text-sm text-muted-foreground'>
+                <p className='text-sm text-main'>
                   Placed on{' '}
                   {createdAt ? formatDateTime(createdAt).dateTime : '-'}
                 </p>
@@ -399,10 +399,10 @@ export default function OrderDetailsForm({
                 className='px-3 py-1.5 text-xs'
               />
               <div className='text-right'>
-                <p className='text-xs uppercase tracking-wide text-muted-foreground'>
+                <p className='text-xs uppercase tracking-wide text-main'>
                   Total
                 </p>
-                <div className='text-xl font-bold text-primary'>
+                <div className='text-xl font-bold text-main'>
                   <ProductPrice price={totalPrice} plain />
                 </div>
               </div>
@@ -411,7 +411,7 @@ export default function OrderDetailsForm({
         </CardContent>
       </Card>
 
-      <Card className='rounded-3xl border-border/60 bg-white '>
+      <Card className='rounded-3xl border-main/60 bg-light '>
         <CardContent className='p-6'>
           <h2 className='font-bold tracking-tight'>
             {isAdmin ? 'Order Status' : 'Track your order'}
@@ -420,7 +420,7 @@ export default function OrderDetailsForm({
           {isAdmin ? (
             <>
               {history.length > 0 ? (
-                <ol className='mt-4 space-y-5 border-l border-border/60 pl-6'>
+                <ol className='mt-4 space-y-5 border-l border-main/60 pl-6'>
                   {history.map((entry, index) => {
                     const meta =
                       ORDER_STATUS_META[entry.status] ??
@@ -431,10 +431,10 @@ export default function OrderDetailsForm({
                       <li key={`${entry.status}-${index}`} className='relative'>
                         <span
                           className={cn(
-                            'absolute -left-[31px] flex h-6 w-6 items-center justify-center rounded-circle border-2 bg-white',
+                            'absolute -left-[31px] flex h-6 w-6 items-center justify-center rounded-circle border-2 bg-light',
                             isLast
-                              ? 'border-primary text-primary'
-                              : 'border-border text-muted-foreground'
+                              ? 'border-main text-main'
+                              : 'border-main text-main'
                           )}
                         >
                           <Icon className='h-3 w-3' />
@@ -443,17 +443,17 @@ export default function OrderDetailsForm({
                           <p className='text-sm font-semibold'>
                             {ORDER_STATUS_LABELS[entry.status]}
                           </p>
-                          <span className='text-xs text-muted-foreground'>
+                          <span className='text-xs text-main'>
                             {formatDateTime(entry.at).dateTime}
                           </span>
                         </div>
                         {entry.note && (
-                          <p className='mt-0.5 text-xs text-muted-foreground'>
+                          <p className='mt-0.5 text-xs text-main'>
                             {entry.note}
                           </p>
                         )}
                         {entry.by && (
-                          <p className='text-[11px] text-muted-foreground/70'>
+                          <p className='text-[11px] text-main/70'>
                             by {entry.by}
                           </p>
                         )}
@@ -462,7 +462,7 @@ export default function OrderDetailsForm({
                   })}
                 </ol>
               ) : (
-                <p className='mt-3 text-sm text-muted-foreground'>
+                <p className='mt-3 text-sm text-main'>
                   No status updates yet.
                 </p>
               )}
@@ -482,7 +482,7 @@ export default function OrderDetailsForm({
       </Card>
 
       {(cancellation || returnRequest) && (
-        <Card className='rounded-3xl border-border/60 bg-white '>
+        <Card className='rounded-3xl border-main/60 bg-light '>
           <CardContent className='space-y-4 p-6'>
             <h2 className='font-bold tracking-tight'>
               Cancellation &amp; Return
@@ -496,11 +496,11 @@ export default function OrderDetailsForm({
                   <p className='text-sm font-semibold text-red-700'>
                     Order cancelled
                   </p>
-                  <p className='mt-0.5 text-sm text-muted-foreground'>
+                  <p className='mt-0.5 text-sm text-main'>
                     {cancellation.reason}
                   </p>
                   {cancellation.date && (
-                    <p className='mt-1 text-xs text-muted-foreground/70'>
+                    <p className='mt-1 text-xs text-main/70'>
                       {formatDateTime(cancellation.date).dateTime}
                     </p>
                   )}
@@ -516,11 +516,11 @@ export default function OrderDetailsForm({
                   <p className='text-sm font-semibold text-amber-700'>
                     Return requested
                   </p>
-                  <p className='mt-0.5 text-sm text-muted-foreground'>
+                  <p className='mt-0.5 text-sm text-main'>
                     {returnRequest.reason}
                   </p>
                   {returnRequest.date && (
-                    <p className='mt-1 text-xs text-muted-foreground/70'>
+                    <p className='mt-1 text-xs text-main/70'>
                       {formatDateTime(returnRequest.date).dateTime}
                     </p>
                   )}
@@ -532,23 +532,23 @@ export default function OrderDetailsForm({
       )}
 
       {isAdmin && customer && (
-        <Card className='rounded-3xl border-border/60 bg-white '>
+        <Card className='rounded-3xl border-main/60 bg-light '>
           <CardContent className='p-6'>
             <div className='mb-4 flex items-center gap-3'>
-              <span className='flex h-9 w-9 items-center justify-center rounded-xl bg-primary/5 text-primary'>
+              <span className='flex h-9 w-9 items-center justify-center rounded-xl bg-main/5 text-main'>
                 <User className='h-5 w-5' />
               </span>
               <h2 className='font-bold tracking-tight'>Customer</h2>
             </div>
             <dl className='grid gap-4 sm:grid-cols-3'>
               <div>
-                <dt className='text-xs uppercase tracking-wide text-muted-foreground'>
+                <dt className='text-xs uppercase tracking-wide text-main'>
                   Name
                 </dt>
                 <dd className='mt-0.5 font-semibold'>{customer.name || '—'}</dd>
               </div>
               <div>
-                <dt className='text-xs uppercase tracking-wide text-muted-foreground'>
+                <dt className='text-xs uppercase tracking-wide text-main'>
                   Email
                 </dt>
                 <dd className='mt-0.5 break-all font-medium'>
@@ -556,7 +556,7 @@ export default function OrderDetailsForm({
                 </dd>
               </div>
               <div>
-                <dt className='text-xs uppercase tracking-wide text-muted-foreground'>
+                <dt className='text-xs uppercase tracking-wide text-main'>
                   Phone
                 </dt>
                 <dd className='mt-0.5 font-medium'>{customer.phone || '—'}</dd>
@@ -568,10 +568,10 @@ export default function OrderDetailsForm({
 
       <div className='grid gap-5 md:grid-cols-3'>
         <div className='space-y-5 md:col-span-2'>
-          <Card className='rounded-3xl border-border/60 bg-white '>
+          <Card className='rounded-3xl border-main/60 bg-light '>
             <CardContent className='p-6'>
               <div className='mb-2 flex items-center gap-3'>
-                <span className='flex h-9 w-9 items-center justify-center rounded-xl bg-primary/5 text-primary'>
+                <span className='flex h-9 w-9 items-center justify-center rounded-xl bg-main/5 text-main'>
                   <ShoppingBag className='h-5 w-5' />
                 </span>
                 <h2 className='font-bold tracking-tight'>Order Items</h2>
@@ -582,7 +582,7 @@ export default function OrderDetailsForm({
                   {itemCount} {itemCount === 1 ? 'item' : 'items'}
                 </Badge>
               </div>
-              <div className='divide-y divide-border/60'>
+              <div className='divide-y divide-main/60'>
                 {items.map((item, index) => (
                   <div
                     key={`${item.slug}-${index}`}
@@ -590,7 +590,7 @@ export default function OrderDetailsForm({
                   >
                     <Link
                       href={`/product/${item.slug}`}
-                      className='relative h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-border/60 bg-muted'
+                      className='relative h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-main/60 bg-secondary'
                     >
                       <Image
                         src={getImageUrl(item.image)}
@@ -603,20 +603,20 @@ export default function OrderDetailsForm({
                     <div className='min-w-0 flex-1'>
                       <Link
                         href={`/product/${item.slug}`}
-                        className='line-clamp-1 font-semibold transition-colors hover:text-primary'
+                        className='line-clamp-1 font-semibold transition-colors hover:text-main'
                       >
                         {item.name}
                       </Link>
-                      <p className='mt-0.5 text-xs text-muted-foreground'>
+                      <p className='mt-0.5 text-xs text-main'>
                         {[item.size, item.color].filter(Boolean).join(' · ') ||
                           item.category}
                       </p>
-                      <p className='mt-1 text-xs text-muted-foreground'>
+                      <p className='mt-1 text-xs text-main'>
                         Qty {item.quantity} ×{' '}
                         <ProductPrice price={item.price} plain />
                       </p>
                     </div>
-                    <div className='font-bold text-primary'>
+                    <div className='font-bold text-main'>
                       <ProductPrice price={item.price * item.quantity} plain />
                     </div>
                   </div>
@@ -626,19 +626,19 @@ export default function OrderDetailsForm({
           </Card>
 
           <div className='grid gap-5 sm:grid-cols-2'>
-            <Card className='rounded-3xl border-border/60 bg-white '>
+            <Card className='rounded-3xl border-main/60 bg-light '>
               <CardContent className='p-6'>
                 <div className='mb-4 flex items-center gap-3'>
-                  <span className='flex h-9 w-9 items-center justify-center rounded-xl bg-primary/5 text-primary'>
+                  <span className='flex h-9 w-9 items-center justify-center rounded-xl bg-main/5 text-main'>
                     <MapPin className='h-5 w-5' />
                   </span>
                   <h2 className='font-bold tracking-tight'>Shipping Address</h2>
                 </div>
                 <p className='font-semibold'>{shippingAddress.fullName}</p>
-                <p className='text-sm text-muted-foreground'>
+                <p className='text-sm text-main'>
                   {shippingAddress.phone}
                 </p>
-                <p className='mt-1 text-sm text-muted-foreground'>
+                <p className='mt-1 text-sm text-main'>
                   {shippingAddress.street}, {shippingAddress.city},{' '}
                   {shippingAddress.province}, {shippingAddress.postalCode},{' '}
                   {shippingAddress.country}
@@ -646,10 +646,10 @@ export default function OrderDetailsForm({
               </CardContent>
             </Card>
 
-            <Card className='rounded-3xl border-border/60 bg-white '>
+            <Card className='rounded-3xl border-main/60 bg-light '>
               <CardContent className='p-6'>
                 <div className='mb-4 flex items-center gap-3'>
-                  <span className='flex h-9 w-9 items-center justify-center rounded-xl bg-primary/5 text-primary'>
+                  <span className='flex h-9 w-9 items-center justify-center rounded-xl bg-main/5 text-main'>
                     <CreditCard className='h-5 w-5' />
                   </span>
                   <h2 className='font-bold tracking-tight'>Payment</h2>
@@ -665,12 +665,12 @@ export default function OrderDetailsForm({
                   {paymentMeta.label}
                 </Badge>
                 {payment.paidAt && (
-                  <p className='mt-2 text-xs text-muted-foreground'>
+                  <p className='mt-2 text-xs text-main'>
                     Paid on {formatDateTime(payment.paidAt).dateOnly}
                   </p>
                 )}
                 {payment.result?.id && (
-                  <p className='mt-1 break-all text-[11px] text-muted-foreground/70'>
+                  <p className='mt-1 break-all text-[11px] text-main/70'>
                     Txn: {payment.result.id}
                   </p>
                 )}
@@ -680,23 +680,23 @@ export default function OrderDetailsForm({
         </div>
 
         <div>
-          <Card className='rounded-3xl border-border/60 bg-white  md:sticky md:top-24'>
+          <Card className='rounded-3xl border-main/60 bg-light  md:sticky md:top-24'>
             <CardContent className='space-y-4 p-6'>
               <h2 className='font-bold tracking-tight'>Order Summary</h2>
               <div className='flex justify-between text-sm'>
-                <span className='text-muted-foreground'>Items</span>
+                <span className='text-main'>Items</span>
                 <span className='font-medium'>
                   <ProductPrice price={itemsPrice} plain />
                 </span>
               </div>
               <div className='flex justify-between text-sm'>
-                <span className='text-muted-foreground'>Tax</span>
+                <span className='text-main'>Tax</span>
                 <span className='font-medium'>
                   <ProductPrice price={taxPrice} plain />
                 </span>
               </div>
               <div className='flex justify-between text-sm'>
-                <span className='text-muted-foreground'>Shipping</span>
+                <span className='text-main'>Shipping</span>
                 <span className='font-medium'>
                   <ProductPrice price={shippingPrice} plain />
                 </span>
@@ -712,9 +712,9 @@ export default function OrderDetailsForm({
                   </span>
                 </div>
               )}
-              <div className='flex justify-between border-t border-border/60 pt-4'>
+              <div className='flex justify-between border-t border-main/60 pt-4'>
                 <span className='font-bold'>Total</span>
-                <span className='text-lg font-bold text-primary'>
+                <span className='text-lg font-bold text-main'>
                   <ProductPrice price={totalPrice} plain />
                 </span>
               </div>

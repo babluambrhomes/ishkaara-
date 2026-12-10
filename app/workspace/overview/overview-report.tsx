@@ -55,7 +55,7 @@ function StatCard({
   glow: string
 }) {
   return (
-    <Card className='group relative overflow-hidden rounded-2xl border-border/60 transition-all duration-300 hover:-translate-y-0.5 '>
+    <Card className='group relative overflow-hidden rounded-2xl border-main/60 transition-all duration-300 hover:-translate-y-0.5 '>
       <div
         className={cn(
           'pointer-events-none absolute -right-8 -top-8 h-28 w-28 rounded-circle blur-2xl',
@@ -63,7 +63,7 @@ function StatCard({
         )}
       />
       <CardHeader className='relative flex flex-row items-center justify-between space-y-0 pb-3'>
-        <CardTitle className='text-sm font-medium text-muted-foreground'>
+        <CardTitle className='text-sm font-medium text-main'>
           {title}
         </CardTitle>
         <span
@@ -81,7 +81,7 @@ function StatCard({
         </div>
         <Link
           href={linkHref}
-          className='mt-2 inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline'
+          className='mt-2 inline-flex items-center gap-1 text-xs font-medium text-main hover:underline'
         >
           {linkLabel}
           <ArrowUpRight className='h-3 w-3' />
@@ -154,7 +154,7 @@ export default function OverviewReport({ isAdmin }: { isAdmin: boolean }) {
       <div className='flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between'>
         <div>
           <h1 className='h1-bold'>Dashboard</h1>
-          <p className='mt-1 text-sm text-muted-foreground'>
+          <p className='mt-1 text-sm text-main'>
             Overview of your store performance
           </p>
         </div>
@@ -174,8 +174,8 @@ export default function OverviewReport({ isAdmin }: { isAdmin: boolean }) {
             icon={BadgeDollarSign}
             linkHref='/workspace/orders'
             linkLabel='View revenue'
-            tint='bg-primary/10 text-primary'
-            glow='bg-primary/20'
+            tint='bg-main/10 text-main'
+            glow='bg-main/20'
           />
         )}
         <StatCard
@@ -184,8 +184,8 @@ export default function OverviewReport({ isAdmin }: { isAdmin: boolean }) {
           icon={CreditCard}
           linkHref='/workspace/orders'
           linkLabel='View orders'
-          tint='bg-gold/15 text-gold'
-          glow='bg-gold/20'
+          tint='bg-oranges/15 text-oranges'
+          glow='bg-oranges/20'
         />
         <StatCard
           title='Customers'
@@ -208,7 +208,7 @@ export default function OverviewReport({ isAdmin }: { isAdmin: boolean }) {
       </div>
 
       {isAdmin && (
-        <Card className='rounded-2xl border-border/60'>
+        <Card className='rounded-2xl border-main/60'>
           <CardHeader className='flex flex-row items-start justify-between space-y-0'>
             <div className='space-y-1'>
               <CardTitle>Sales Overview</CardTitle>
@@ -225,7 +225,7 @@ export default function OverviewReport({ isAdmin }: { isAdmin: boolean }) {
 
       <div className={cn('grid gap-4', isAdmin && 'md:grid-cols-2')}>
         {isAdmin && (
-          <Card className='rounded-2xl border-border/60'>
+          <Card className='rounded-2xl border-main/60'>
             <CardHeader>
               <CardTitle>How much you’re earning</CardTitle>
               <CardDescription>Estimated · Last 6 months</CardDescription>
@@ -235,7 +235,7 @@ export default function OverviewReport({ isAdmin }: { isAdmin: boolean }) {
             </CardContent>
           </Card>
         )}
-        <Card className='rounded-2xl border-border/60'>
+        <Card className='rounded-2xl border-main/60'>
           <CardHeader>
             <CardTitle>Product performance</CardTitle>
             <CardDescription>
@@ -250,7 +250,7 @@ export default function OverviewReport({ isAdmin }: { isAdmin: boolean }) {
       </div>
 
       <div className='grid gap-4 md:grid-cols-2'>
-        <Card className='rounded-2xl border-border/60'>
+        <Card className='rounded-2xl border-main/60'>
           <CardHeader>
             <CardTitle>Best-Selling Categories</CardTitle>
             <CardDescription>Share of total sales</CardDescription>
@@ -259,7 +259,7 @@ export default function OverviewReport({ isAdmin }: { isAdmin: boolean }) {
             <SalesCategoryPieChart data={data.topSalesCategories} />
           </CardContent>
         </Card>
-        <Card className='rounded-2xl border-border/60'>
+        <Card className='rounded-2xl border-main/60'>
           <CardHeader>
             <CardTitle>Recent Sales</CardTitle>
             <CardDescription>Latest orders in this period</CardDescription>
@@ -281,7 +281,7 @@ export default function OverviewReport({ isAdmin }: { isAdmin: boolean }) {
                       {order.user ? order.user.name : 'Deleted User'}
                     </TableCell>
 
-                    <TableCell className='text-muted-foreground'>
+                    <TableCell className='text-main'>
                       {formatDateTime(order.createdAt).dateOnly}
                     </TableCell>
                     <TableCell className='text-right'>
@@ -291,7 +291,7 @@ export default function OverviewReport({ isAdmin }: { isAdmin: boolean }) {
                     <TableCell className='text-right'>
                       <Link
                         href={`/workspace/orders/${order._id}`}
-                        className='text-sm font-medium text-primary hover:underline'
+                        className='text-sm font-medium text-main hover:underline'
                       >
                         Details
                       </Link>

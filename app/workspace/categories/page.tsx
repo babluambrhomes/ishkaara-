@@ -144,7 +144,7 @@ export default function WorkspaceCategoriesPage() {
       <div className='flex flex-wrap items-center justify-between gap-3'>
         <div className='flex items-center gap-3'>
           <h1 className='font-bold text-lg'>Categories</h1>
-          <div className='flex items-center gap-1 rounded-lg bg-muted p-1'>
+          <div className='flex items-center gap-1 rounded-lg bg-secondary p-1'>
             {typeFilters.map((t) => (
               <button
                 key={t.value}
@@ -153,8 +153,8 @@ export default function WorkspaceCategoriesPage() {
                 className={cn(
                   'rounded-md px-3 py-1.5 text-sm transition-colors',
                   typeFilter === t.value
-                    ? 'bg-background font-semibold '
-                    : 'text-muted-foreground hover:text-foreground'
+                    ? 'bg-gray-light font-semibold '
+                    : 'text-main hover:text-main'
                 )}
               >
                 {t.label}
@@ -165,7 +165,7 @@ export default function WorkspaceCategoriesPage() {
 
         <div className='flex items-center gap-2'>
           <div className='relative'>
-            <Search className='absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground' />
+            <Search className='absolute left-2.5 top-2.5 h-4 w-4 text-main' />
             <Input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
@@ -186,9 +186,9 @@ export default function WorkspaceCategoriesPage() {
 
       <div>
         {categories === null ? (
-          <p className='text-sm text-muted-foreground'>Loading...</p>
+          <p className='text-sm text-main'>Loading...</p>
         ) : filtered.length === 0 ? (
-          <p className='text-sm text-muted-foreground'>
+          <p className='text-sm text-main'>
             No categories found. Create one to get started.
           </p>
         ) : (
@@ -216,8 +216,8 @@ export default function WorkspaceCategoriesPage() {
                         className='h-12 w-12 rounded-md object-cover'
                       />
                     ) : (
-                      <div className='flex h-12 w-12 items-center justify-center rounded-md bg-muted'>
-                        <FolderTree className='h-5 w-5 text-muted-foreground' />
+                      <div className='flex h-12 w-12 items-center justify-center rounded-md bg-secondary'>
+                        <FolderTree className='h-5 w-5 text-main' />
                       </div>
                     )}
                   </TableCell>
@@ -243,7 +243,7 @@ export default function WorkspaceCategoriesPage() {
                       {category.status}
                     </Badge>
                   </TableCell>
-                  <TableCell className='max-w-[260px] truncate text-muted-foreground'>
+                  <TableCell className='max-w-[260px] truncate text-main'>
                     {category.description || '—'}
                   </TableCell>
                   <TableCell>
@@ -320,7 +320,7 @@ export default function WorkspaceCategoriesPage() {
                       </SelectContent>
                     </Select>
                     {editing && (
-                      <p className='text-xs text-muted-foreground'>
+                      <p className='text-xs text-main'>
                         Type cannot be changed after creation.
                       </p>
                     )}

@@ -26,7 +26,7 @@ export const ORDER_STATUS_META: Record<
   },
   out_for_delivery: {
     label: 'Out for delivery',
-    className: 'border-violet-200 bg-violet-50 text-violet-700',
+    className: 'border-main/20 bg-secondary text-main',
     icon: Truck,
   },
   delivered: {

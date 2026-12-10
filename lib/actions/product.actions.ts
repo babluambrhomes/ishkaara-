@@ -13,7 +13,6 @@ import { isStaffRole } from '@/lib/roles'
 import { getSetting } from './setting.actions'
 import { getActiveHeroBanners } from './home-banner.actions'
 
-import { getHomeLayouts } from './home-layout.actions'
 import {
   toPublicProduct,
   toPublicProducts as toPublicProductsList,
@@ -225,18 +224,14 @@ export async function getProductsByTag({
 // AGGREGATED HOME PAGE DATA (single entry point for the home page)
 export async function getHomePageData() {
   await connectToDatabase()
-  const [heroBanners, categories, homeLayouts] = await Promise.all([
+  const [heroBanners, categories] = await Promise.all([
     getActiveHeroBanners({ limit: 10 }),
     getAllCategories(),
-    getHomeLayouts(),
-   
   ])
 
   return {
     heroBanners,
     categories,
-    homeLayouts,
-   
   }
 }
 
@@ -313,7 +308,6 @@ export async function getAllProducts({
   page,
   category,
   tag,
-  brand,
   price,
   rating,
   size,
@@ -322,7 +316,6 @@ export async function getAllProducts({
   query: string
   category: string
   tag: string
-  brand?: string
   limit?: number
   page: number
   price?: string
@@ -348,8 +341,6 @@ export async function getAllProducts({
   const categoryFilter =
     category && category !== 'all' ? { categoryName: category } : {}
   const tagFilter = tag && tag !== 'all' ? { tags: tag } : {}
-  const brandFilter =
-    brand && brand !== 'all' ? { brand } : {}
 
   const ratingFilter =
     rating && rating !== 'all'
@@ -376,7 +367,6 @@ export async function getAllProducts({
     ...statusFilter,
     ...queryFilter,
     ...tagFilter,
-    ...brandFilter,
     ...categoryFilter,
     ...priceFilter,
     ...ratingFilter,
@@ -391,7 +381,6 @@ export async function getAllProducts({
     ...statusFilter,
     ...queryFilter,
     ...tagFilter,
-    ...brandFilter,
     ...categoryFilter,
     ...priceFilter,
     ...ratingFilter,
@@ -455,38 +444,12 @@ export async function getAllSizes({ category }: { category?: string } = {}) {
     })
 }
 
-export async function getAllBrands({ category }: { category?: string } = {}) {
-  await connectToDatabase()
-  const brands = await Product.distinct('brand', {
-    status: 'public',
-    ...categoryMatch(category),
-  })
-  return (brands as string[])
-    .filter(Boolean)
-    .sort((a, b) => a.localeCompare(b))
-}
-
-const isBrandTag = (tag: string, brandSlugs: Set<string>) => {
-  const slug = toSlug(tag)
-  if (brandSlugs.has(slug)) return true
-  for (const brandSlug of brandSlugs) {
-    if (brandSlug && slug.startsWith(`${brandSlug}-`)) return true
-  }
-  return false
-}
-
 export async function getAllTags({ category }: { category?: string } = {}) {
   await connectToDatabase()
   const match = { status: 'public' as const, ...categoryMatch(category) }
-  const [tagList, brands] = await Promise.all([
-    Product.distinct('tags', match),
-    Product.distinct('brand', match),
-  ])
-  const brandSlugs = new Set(
-    (brands as string[]).filter(Boolean).map((brand) => toSlug(brand))
-  )
+  const tagList = await Product.distinct('tags', match)
   return (tagList as string[])
-    .filter((tag) => tag && !isBrandTag(tag, brandSlugs))
+    .filter(Boolean)
     .sort((a: string, b: string) => a.localeCompare(b))
     .map((x: string) =>
       x

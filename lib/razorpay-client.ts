@@ -4,7 +4,7 @@ import {
 } from '@/lib/actions/order.actions'
 
 const CHECKOUT_SCRIPT_SRC = 'https://checkout.razorpay.com/v1/checkout.js'
-const BRAND_COLOR = '#880101'
+const BRAND_COLOR = '#5C2B06'
 
 let scriptPromise: Promise<boolean> | null = null
 

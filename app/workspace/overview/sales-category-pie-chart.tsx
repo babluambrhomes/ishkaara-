@@ -12,12 +12,12 @@ import {
 } from 'recharts'
 
 const COLORS = [
-  'hsl(var(--primary))',
-  'hsl(var(--gold))',
-  'hsl(12 76% 61%)',
-  'hsl(173 58% 39%)',
-  'hsl(197 45% 42%)',
-  'hsl(340 65% 55%)',
+  '#5C2B06',
+  '#E7B21B',
+  'rgb(92 43 6 / 0.7)',
+  'rgb(231 178 27 / 0.65)',
+  'rgb(0 0 0 / 0.55)',
+  '#F7E6DC',
 ]
 
 interface CustomTooltipProps extends TooltipProps<number, string> {
@@ -29,13 +29,13 @@ const CustomTooltip: React.FC<CustomTooltipProps> = ({ active, payload }) => {
   if (active && payload && payload.length) {
     const item = payload[0]
     return (
-      <div className='rounded-xl border border-border/60 bg-card px-3 py-2 '>
-        <p className='text-xs font-medium text-muted-foreground'>
+      <div className='rounded-xl border border-main/60 bg-secondary px-3 py-2 '>
+        <p className='text-xs font-medium text-main'>
           {item.payload?._id ?? item.name}
         </p>
-        <p className='mt-0.5 text-lg font-bold text-foreground'>
+        <p className='mt-0.5 text-lg font-bold text-main'>
           {item.value}{' '}
-          <span className='text-xs font-medium text-muted-foreground'>
+          <span className='text-xs font-medium text-main'>
             sales
           </span>
         </p>
@@ -48,7 +48,7 @@ const CustomTooltip: React.FC<CustomTooltipProps> = ({ active, payload }) => {
 export default function SalesCategoryPieChart({ data }: { data: any[] }) {
   if (!data || data.length === 0) {
     return (
-      <div className='flex h-[280px] items-center justify-center text-sm text-muted-foreground'>
+      <div className='flex h-[280px] items-center justify-center text-sm text-main'>
         No category data for this period
       </div>
     )
@@ -70,7 +70,7 @@ export default function SalesCategoryPieChart({ data }: { data: any[] }) {
               innerRadius={62}
               outerRadius={100}
               paddingAngle={2}
-              stroke='hsl(var(--card))'
+              stroke='#F7E6DC'
               strokeWidth={2}
             >
               {data.map((entry, index) => (
@@ -84,11 +84,11 @@ export default function SalesCategoryPieChart({ data }: { data: any[] }) {
           </PieChart>
         </ResponsiveContainer>
         <div className='pointer-events-none absolute inset-0 flex flex-col items-center justify-center'>
-          <span className='text-xs font-medium text-muted-foreground'>
+          <span className='text-xs font-medium text-main'>
             Total
           </span>
           <span className='text-2xl font-bold tracking-tight'>{total}</span>
-          <span className='text-[11px] text-muted-foreground'>sales</span>
+          <span className='text-[11px] text-main'>sales</span>
         </div>
       </div>
 
@@ -109,7 +109,7 @@ export default function SalesCategoryPieChart({ data }: { data: any[] }) {
               <span className='text-sm font-semibold tabular-nums'>
                 {entry.totalSales}
               </span>
-              <span className='w-10 text-right text-xs text-muted-foreground tabular-nums'>
+              <span className='w-10 text-right text-xs text-main tabular-nums'>
                 {pct}%
               </span>
             </li>

@@ -70,16 +70,16 @@ export default async function ContactUsPage() {
           sizes='100vw'
           className='object-cover'
         />
-        <div className='absolute inset-0 bg-gradient-to-r from-black/65 via-black/40 to-transparent' />
+        <div className='absolute inset-0 bg-gradient-to-r from-dark/65 via-dark/40 to-transparent' />
         <div className='absolute inset-0 flex items-center px-8 md:px-12'>
           <div className='max-w-2xl'>
-            <p className='text-xs font-semibold uppercase tracking-[0.28em] text-[#d4d4d8]'>
+            <p className='text-xs font-semibold uppercase tracking-[0.28em] text-light/70'>
               Get in touch
             </p>
-            <h1 className='mt-2 text-3xl font-bold tracking-tight text-white md:text-5xl'>
+            <h1 className='mt-2 text-3xl font-bold tracking-tight text-light md:text-5xl'>
               Contact Us
             </h1>
-            <p className='mt-3 text-white/85'>
+            <p className='mt-3 text-light/85'>
               We&apos;d love to hear from you. Questions about an order, a
               product, or returns? Our customer care team is here to help.
             </p>
@@ -91,16 +91,16 @@ export default async function ContactUsPage() {
         {infoCards.map(({ Icon, title, value, sub }) => (
           <div
             key={title}
-            className='rounded-2xl border border-border/60 bg-card p-5 '
+            className='rounded-2xl border border-main/60 bg-secondary p-5 '
           >
-            <div className='mb-3 flex h-11 w-11 items-center justify-center rounded-circle bg-primary/10'>
-              <Icon className='h-5 w-5 text-primary' />
+            <div className='mb-3 flex h-11 w-11 items-center justify-center rounded-circle bg-main/10'>
+              <Icon className='h-5 w-5 text-main' />
             </div>
-            <h2 className='text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground'>
+            <h2 className='text-xs font-semibold uppercase tracking-[0.16em] text-main'>
               {title}
             </h2>
             <p className='mt-1 font-semibold leading-snug'>{value}</p>
-            <p className='mt-1 text-sm text-muted-foreground'>{sub}</p>
+            <p className='mt-1 text-sm text-main'>{sub}</p>
           </div>
         ))}
       </div>
@@ -109,7 +109,7 @@ export default async function ContactUsPage() {
         <ContactForm />
 
         <div className='space-y-6'>
-          <div className='overflow-hidden rounded-2xl border border-border/60 '>
+          <div className='overflow-hidden rounded-2xl border border-main/60 '>
             <iframe
               title={`${name} location map`}
               src={`https://www.google.com/maps?q=${encodeURIComponent(address)}&output=embed`}
@@ -119,11 +119,11 @@ export default async function ContactUsPage() {
             />
           </div>
 
-          <div className='rounded-2xl border border-border/60 bg-card p-5 '>
-            <h2 className='text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground'>
+          <div className='rounded-2xl border border-main/60 bg-secondary p-5 '>
+            <h2 className='text-xs font-semibold uppercase tracking-[0.16em] text-main'>
               Follow us
             </h2>
-            <p className='mt-1 text-sm text-muted-foreground'>
+            <p className='mt-1 text-sm text-main'>
               Stay updated on new arrivals, deals and behind-the-scenes.
             </p>
             <div className='mt-4 flex items-center gap-2'>
@@ -132,7 +132,7 @@ export default async function ContactUsPage() {
                   key={label}
                   href='#'
                   aria-label={label}
-                  className='flex h-10 w-10 items-center justify-center rounded-circle border border-border/70 bg-white text-primary transition-all duration-200 hover:bg-primary hover:text-white '
+                  className='flex h-10 w-10 items-center justify-center rounded-circle border border-main/70 bg-light text-main transition-all duration-200 hover:bg-main hover:text-light '
                 >
                   <Icon className='h-4 w-4' />
                 </a>

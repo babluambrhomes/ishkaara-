@@ -1,12 +1,12 @@
 'use client'
 
 import * as React from 'react'
+import Image from 'next/image'
 import Link from 'next/link'
 import { Swiper, SwiperSlide, type SwiperClass } from 'swiper/react'
 import 'swiper/css'
-import { ArrowLeft, ArrowRight } from 'lucide-react'
 
-import ImageHover from '../product/image-hover'
+import { getImageUrl } from '@/lib/image-url'
 
 type CategoryItem = {
   name: string
@@ -20,18 +20,16 @@ export function CategoryStrip({ categories }: { categories: CategoryItem[] }) {
   if (categories.length === 0) return null
 
   return (
-    <section className='w-full bg-white'>
-      <h2 className='premium-title text-xl lg:text-2xl mb-6'>
-        Categories to explore
-      </h2>
+    <section className='w-full bg-light'>
+     
       <div className='relative'>
         <Swiper
           spaceBetween={16}
           slidesPerView={2}
           breakpoints={{
-            480: { slidesPerView: 3 },
-            768: { slidesPerView: 5 },
-            1024: { slidesPerView: 7 },
+            480: { slidesPerView: 3.4 },
+            768: { slidesPerView: 5.4 },
+            1024: { slidesPerView: 7.4 },
           }}
           onSwiper={(swiper) => {
             swiperRef.current = swiper
@@ -42,16 +40,18 @@ export function CategoryStrip({ categories }: { categories: CategoryItem[] }) {
             <SwiperSlide key={category.name}>
               <Link
                 href={category.href}
-                className='group group/item flex flex-col items-center gap-3'
+                className='group relative group/item bg-gray-light  flex flex-col items-center gap-3'
               >
-                <div className='relative aspect-square w-full overflow-hidden   border border-border/60 bg-muted'>
-                  <ImageHover
-                    src={category.image}
-                    hoverSrc={category.image}
+                <div className='relative aspect-square w-full overflow-hidden   '>
+                  <Image
+                    src={getImageUrl(category.image)}
                     alt={category.name}
+                    fill
+                    sizes='80vw'
+                    className='object-contain '
                   />
                 </div>
-                <p className='max-w-full truncate text-center text-sm font-medium transition-colors group-hover/item:text-primary'>
+                <p className='max-w-full absolute bottom-3 truncate text-center text-sm font-medium transition-colors text-light'>
                   {category.name}
                 </p>
               </Link>
@@ -59,11 +59,11 @@ export function CategoryStrip({ categories }: { categories: CategoryItem[] }) {
           ))}
         </Swiper>
 
-        <button
+        {/* <button
           type='button'
           aria-label='Previous slide'
           onClick={() => swiperRef.current?.slidePrev()}
-          className='absolute left-0 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-circle border border-border bg-background text-foreground transition-colors hover:bg-primary hover:text-primary-foreground'
+          className='absolute left-0 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-circle border border-main bg-gray-light text-main transition-colors hover:bg-main hover:text-light'
         >
           <ArrowLeft className='h-4 w-4' />
         </button>
@@ -71,10 +71,10 @@ export function CategoryStrip({ categories }: { categories: CategoryItem[] }) {
           type='button'
           aria-label='Next slide'
           onClick={() => swiperRef.current?.slideNext()}
-          className='absolute right-0 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-circle border border-border bg-background text-foreground transition-colors hover:bg-primary hover:text-primary-foreground'
+          className='absolute right-0 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-circle border border-main bg-gray-light text-main transition-colors hover:bg-main hover:text-light'
         >
           <ArrowRight className='h-4 w-4' />
-        </button>
+        </button> */}
       </div>
     </section>
   )

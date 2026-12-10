@@ -77,11 +77,6 @@ const productSchema = new Schema<IProduct>(
       trim: true,
       index: true,
     },
-    brand: {
-      type: String,
-      required: true,
-      trim: true,
-    },
     description: {
       type: String,
       trim: true,

@@ -18,7 +18,6 @@ import {
   HelpCircle,
   Ticket,
   Images,
-  ListFilter,
 
 } from 'lucide-react'
 
@@ -38,7 +37,6 @@ const links = [
   { title: 'Products', href: '/workspace/products', icon: Tags },
   { title: 'Categories', href: '/workspace/categories', icon: FolderTree },
   { title: 'Home Banners', href: '/workspace/home-banners', icon: Images },
-  { title: 'Home Layouts', href: '/workspace/home-layouts', icon: ListFilter },
 
   { title: 'Blog', href: '/workspace/blog/posts', icon: FileText },
   { title: 'Orders', href: '/workspace/orders', icon: Package },
@@ -73,8 +71,8 @@ function NavLinks({
             className={cn(
               'flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors',
               isActive
-                ? 'bg-white/10 font-semibold text-white'
-                : 'text-white/60 hover:bg-white/5 hover:text-white',
+                ? 'bg-light/10 font-semibold text-light'
+                : 'text-light/60 hover:bg-light/5 hover:text-light',
               collapsed && 'justify-center px-0'
             )}
           >
@@ -102,14 +100,14 @@ export function WorkspaceShell({
   const visibleLinks = links
 
   return (
-    <div className='flex min-h-screen bg-background'>
+    <div className='flex min-h-screen bg-gray-light'>
       <aside
         className={cn(
-          'fixed inset-y-0 left-0 z-40 hidden flex-col bg-black text-white transition-[width] duration-200 md:flex',
+          'fixed inset-y-0 left-0 z-40 hidden flex-col bg-dark text-light transition-[width] duration-200 md:flex',
           collapsed ? 'w-[76px]' : 'w-64'
         )}
       >
-        <div className='flex h-16 items-center overflow-hidden border-b border-white/10 px-4'>
+        <div className='flex h-16 items-center overflow-hidden border-b border-light/10 px-4'>
           {!collapsed && (
             <Link
               href='/'
@@ -136,12 +134,12 @@ export function WorkspaceShell({
           collapsed ? 'md:pl-[76px]' : 'md:pl-64'
         )}
       >
-        <header className='sticky top-0 z-50 flex h-16 shrink-0 items-center gap-2 border-b border-white/10 bg-black px-2 text-white sm:gap-3 sm:px-4'>
+        <header className='sticky top-0 z-50 flex h-16 shrink-0 items-center gap-2 border-b border-light/10 bg-dark px-2 text-light sm:gap-3 sm:px-4'>
           <button
             type='button'
             onClick={() => setCollapsed((value) => !value)}
             aria-label='Toggle sidebar'
-            className='hidden rounded-full p-2 transition-colors hover:bg-white/10 md:flex'
+            className='hidden rounded-full p-2 transition-colors hover:bg-light/10 md:flex'
           >
             <PanelLeft className='h-5 w-5' />
           </button>
@@ -154,17 +152,17 @@ export function WorkspaceShell({
             >
               <DrawerTrigger
                 aria-label='Open workspace menu'
-                className='rounded-full p-2 transition-colors hover:bg-white/10'
+                className='rounded-full p-2 transition-colors hover:bg-light/10'
               >
                 <MenuIcon className='h-6 w-6' />
               </DrawerTrigger>
-              <DrawerContent className='top-0 mt-0 h-full w-[280px] rounded-none border-white/10 bg-black text-white'>
+              <DrawerContent className='top-0 mt-0 h-full w-[280px] rounded-none border-light/10 bg-dark text-light'>
                 <div className='flex min-h-0 flex-1 flex-col'>
-                  <DrawerHeader className='border-b border-white/10 text-left'>
+                  <DrawerHeader className='border-b border-light/10 text-left'>
                     <DrawerTitle className='text-lg font-bold tracking-tight'>
                       Workspace
                     </DrawerTitle>
-                    <DrawerDescription className='text-white/60'>
+                    <DrawerDescription className='text-light/60'>
                       Workspace navigation
                     </DrawerDescription>
                   </DrawerHeader>
@@ -196,7 +194,7 @@ export function WorkspaceShell({
             <form action={SignOut}>
               <button
                 type='submit'
-                className='flex items-center gap-2 rounded-full px-3 py-2 text-sm text-white/70 transition-colors hover:bg-white/10 hover:text-white'
+                className='flex items-center gap-2 rounded-full px-3 py-2 text-sm text-light/70 transition-colors hover:bg-light/10 hover:text-light'
               >
                 <LogOut className='h-4 w-4' />
                 <span className='hidden sm:inline'>Logout</span>

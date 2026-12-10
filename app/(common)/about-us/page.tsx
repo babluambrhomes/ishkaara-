@@ -129,29 +129,29 @@ export default async function AboutUsPage() {
           sizes='100vw'
           className='object-cover'
         />
-        <div className='absolute inset-0 bg-gradient-to-r from-black/75 via-black/55 to-black/20' />
+        <div className='absolute inset-0 bg-gradient-to-r from-dark/75 via-dark/55 to-dark/20' />
         <div className='absolute inset-0 flex items-center px-6 md:px-12'>
           <div className='max-w-2xl'>
-            <p className='text-xs font-semibold uppercase tracking-[0.28em] text-[#d4d4d8]'>
+            <p className='text-xs font-semibold uppercase tracking-[0.28em] text-light/70'>
               Our Story
             </p>
-            <h1 className='mt-2 text-3xl font-bold tracking-tight text-white md:text-5xl'>
+            <h1 className='mt-2 text-3xl font-bold tracking-tight text-light md:text-5xl'>
               About {name}
             </h1>
-            <p className='mt-3 text-white/85'>{slogan}</p>
+            <p className='mt-3 text-light/85'>{slogan}</p>
           
           </div>
         </div>
       </div>
 
       {/* Stats */}
-      <div className='mt-6 grid grid-cols-2 gap-px overflow-hidden border border-border/60 bg-border/60 lg:grid-cols-4'>
+      <div className='mt-6 grid grid-cols-2 gap-px overflow-hidden border border-main/60 bg-main/60 lg:grid-cols-4'>
         {stats.map((stat) => (
-          <div key={stat.label} className='bg-card px-6 py-7 text-center'>
-            <p className='font-display text-3xl font-bold tracking-tight text-primary md:text-4xl'>
+          <div key={stat.label} className='bg-secondary px-6 py-7 text-center'>
+            <p className='font-display text-3xl font-bold tracking-tight text-main md:text-4xl'>
               {stat.value}
             </p>
-            <p className='mt-1 text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground'>
+            <p className='mt-1 text-xs font-semibold uppercase tracking-[0.16em] text-main'>
               {stat.label}
             </p>
           </div>
@@ -169,15 +169,15 @@ export default async function AboutUsPage() {
             sizes='(min-width: 1024px) 45vw, 100vw'
             className='h-full w-full object-cover'
           />
-          <div className='absolute bottom-0 left-0 flex items-center gap-3 bg-primary px-5 py-4 text-primary-foreground'>
-            <Gem className='h-5 w-5 text-gold' />
+          <div className='absolute bottom-0 left-0 flex items-center gap-3 bg-main px-5 py-4 text-light'>
+            <Gem className='h-5 w-5 text-oranges' />
             <span className='text-sm font-semibold uppercase tracking-[0.14em]'>
               Curated with care
             </span>
           </div>
         </div>
         <div>
-          <p className='text-xs font-semibold uppercase tracking-[0.28em] text-primary'>
+          <p className='text-xs font-semibold uppercase tracking-[0.28em] text-main'>
             Who We Are
           </p>
           <h2 className='premium-title mt-2 text-2xl md:text-3xl'>
@@ -189,7 +189,7 @@ export default async function AboutUsPage() {
           <div className='mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2'>
             {promises.map(({ Icon, text }) => (
               <div key={text} className='flex items-center gap-2.5'>
-                <span className='flex h-8 w-8 shrink-0 items-center justify-center rounded-circle bg-primary/10 text-primary'>
+                <span className='flex h-8 w-8 shrink-0 items-center justify-center rounded-circle bg-main/10 text-main'>
                   <Icon className='h-4 w-4' />
                 </span>
                 <span className='text-sm font-medium'>{text}</span>
@@ -204,13 +204,13 @@ export default async function AboutUsPage() {
         {pillars.map(({ Icon, title, text }) => (
           <div
             key={title}
-            className='card-hover h-full border border-border/60 bg-card p-7 shadow-soft'
+            className='card-hover h-full border border-main/60 bg-secondary p-7 shadow-soft'
           >
-            <div className='flex h-12 w-12 items-center justify-center rounded-circle bg-gradient-to-br from-primary to-[#5c7d5d] text-white'>
+            <div className='flex h-12 w-12 items-center justify-center rounded-circle bg-gradient-to-br from-main to-oranges text-light'>
               <Icon className='h-6 w-6' />
             </div>
             <h3 className='mt-5 text-lg font-bold tracking-tight'>{title}</h3>
-            <p className='mt-2 text-sm leading-relaxed text-muted-foreground'>
+            <p className='mt-2 text-sm leading-relaxed text-main'>
               {text}
             </p>
           </div>
@@ -219,13 +219,13 @@ export default async function AboutUsPage() {
 
       {/* Why choose us */}
       <div className='mt-16 text-center'>
-        <p className='text-xs font-semibold uppercase tracking-[0.28em] text-primary'>
+        <p className='text-xs font-semibold uppercase tracking-[0.28em] text-main'>
           Why Choose Us
         </p>
         <h2 className='premium-title mt-2 text-2xl md:text-3xl'>
           A Shopping Experience You Can Trust
         </h2>
-        <p className='mx-auto mt-3 max-w-2xl text-sm text-muted-foreground md:text-base'>
+        <p className='mx-auto mt-3 max-w-2xl text-sm text-main md:text-base'>
           From browsing to delivery, every step is designed around you. Here is
           what makes shopping with {name} different.
         </p>
@@ -234,13 +234,13 @@ export default async function AboutUsPage() {
         {features.map(({ Icon, title, text }) => (
           <div
             key={title}
-            className='card-hover h-full border border-border/60 bg-card p-6 shadow-soft'
+            className='card-hover h-full border border-main/60 bg-secondary p-6 shadow-soft'
           >
-            <span className='flex h-11 w-11 items-center justify-center rounded-circle bg-gold/15 text-[#8a6a2f]'>
+            <span className='flex h-11 w-11 items-center justify-center rounded-circle bg-oranges/15 text-oranges'>
               <Icon className='h-5 w-5' />
             </span>
             <h3 className='mt-4 text-base font-bold tracking-tight'>{title}</h3>
-            <p className='mt-1.5 text-sm leading-relaxed text-muted-foreground'>
+            <p className='mt-1.5 text-sm leading-relaxed text-main'>
               {text}
             </p>
           </div>
@@ -248,24 +248,24 @@ export default async function AboutUsPage() {
       </div>
 
       {/* Journey */}
-      <div className='mt-16 overflow-hidden bg-gradient-to-br from-[#344c35] to-[#243526] p-8 md:p-12'>
+      <div className='mt-16 overflow-hidden bg-gradient-to-br from-main to-dark p-8 md:p-12'>
         <div className='text-center'>
-          <p className='text-xs font-semibold uppercase tracking-[0.28em] text-gold'>
+          <p className='text-xs font-semibold uppercase tracking-[0.28em] text-oranges'>
             Our Journey
           </p>
-          <h2 className='mt-2 font-display text-2xl font-bold tracking-tight text-white md:text-3xl'>
+          <h2 className='mt-2 font-display text-2xl font-bold tracking-tight text-light md:text-3xl'>
             Milestones Along The Way
           </h2>
         </div>
         <div className='mt-10 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4'>
           {journey.map((item) => (
-            <div key={item.year} className='relative border-l border-white/15 pl-5'>
-              <span className='absolute -left-[7px] top-1 h-3.5 w-3.5 rounded-circle bg-gold' />
-              <p className='font-display text-2xl font-bold text-gold'>
+            <div key={item.year} className='relative border-l border-light/15 pl-5'>
+              <span className='absolute -left-[7px] top-1 h-3.5 w-3.5 rounded-circle bg-oranges' />
+              <p className='font-display text-2xl font-bold text-oranges'>
                 {item.year}
               </p>
-              <h3 className='mt-1 font-semibold text-white'>{item.title}</h3>
-              <p className='mt-1.5 text-sm leading-relaxed text-white/70'>
+              <h3 className='mt-1 font-semibold text-light'>{item.title}</h3>
+              <p className='mt-1.5 text-sm leading-relaxed text-light/70'>
                 {item.text}
               </p>
             </div>
@@ -276,13 +276,13 @@ export default async function AboutUsPage() {
       
 
       {/* CTA */}
-      <div className='mt-16 flex flex-col items-center gap-6 border border-border/60 bg-card p-8 text-center shadow-soft md:flex-row md:justify-between md:p-10 md:text-left'>
+      <div className='mt-16 flex flex-col items-center gap-6 border border-main/60 bg-secondary p-8 text-center shadow-soft md:flex-row md:justify-between md:p-10 md:text-left'>
         <div>
           <h2 className='text-2xl font-bold tracking-tight'>
             Ready to find something you&apos;ll love?
           </h2>
-          <p className='mt-2 flex items-center justify-center gap-2 text-muted-foreground md:justify-start'>
-            <Shirt className='h-4 w-4 text-primary' />
+          <p className='mt-2 flex items-center justify-center gap-2 text-main md:justify-start'>
+            <Shirt className='h-4 w-4 text-main' />
             Explore new arrivals, deals and best sellers.
           </p>
         </div>

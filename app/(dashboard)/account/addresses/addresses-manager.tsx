@@ -127,11 +127,11 @@ function AddressForm({
   }
 
   return (
-    <Card className='mb-6 overflow-hidden rounded-3xl border-gold/30 bg-white '>
+    <Card className='mb-6 overflow-hidden rounded-3xl border-oranges/30 bg-light '>
       <CardContent className='p-5 sm:p-6'>
         <div className='mb-5 flex items-center justify-between gap-3'>
           <div className='flex items-center gap-2'>
-            <span className='flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-gold text-white '>
+            <span className='flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-main to-oranges text-light '>
               <MapPin className='h-5 w-5' />
             </span>
             <h3 className='text-lg font-bold tracking-tight'>
@@ -362,7 +362,7 @@ function ConfirmDeleteAddress({
           type='button'
           variant='ghost'
           size='sm'
-          className='h-9 rounded-full text-destructive hover:bg-destructive/10 hover:text-destructive'
+          className='h-9 rounded-full text-red-600 hover:bg-red-600/10 hover:text-red-600'
         >
           <Trash2 className='h-4 w-4' />
           Delete
@@ -462,14 +462,14 @@ export default function AddressesManager({
   return (
     <div>
       {addresses.length === 0 ? (
-        <div className='flex flex-col items-center justify-center rounded-3xl border border-dashed border-border bg-white px-6 py-16 text-center '>
-          <span className='flex h-16 w-16 items-center justify-center rounded-3xl bg-gradient-to-br from-primary to-gold text-white '>
+        <div className='flex flex-col items-center justify-center rounded-3xl border border-dashed border-main bg-light px-6 py-16 text-center '>
+          <span className='flex h-16 w-16 items-center justify-center rounded-3xl bg-gradient-to-br from-main to-oranges text-light '>
             <MapPin className='h-8 w-8' />
           </span>
           <h3 className='mt-5 text-xl font-bold tracking-tight'>
             No saved addresses yet
           </h3>
-          <p className='mt-1.5 max-w-md text-sm leading-6 text-muted-foreground'>
+          <p className='mt-1.5 max-w-md text-sm leading-6 text-main'>
             Add your delivery address to make checkout faster and smoother.
           </p>
           <Button
@@ -484,7 +484,7 @@ export default function AddressesManager({
       ) : (
         <>
           <div className='mb-5 flex items-center justify-between gap-3'>
-            <p className='text-sm font-medium text-muted-foreground'>
+            <p className='text-sm font-medium text-main'>
               {addresses.length} saved{' '}
               {addresses.length === 1 ? 'address' : 'addresses'}
             </p>
@@ -492,7 +492,7 @@ export default function AddressesManager({
               type='button'
               onClick={openAdd}
               variant='outline'
-              className='h-10 rounded-full border-primary/30 px-5 text-primary hover:bg-primary hover:text-primary-foreground'
+              className='h-10 rounded-full border-main/30 px-5 text-main hover:bg-main hover:text-light'
             >
               <Plus className='h-4 w-4' />
               Add Address
@@ -503,10 +503,10 @@ export default function AddressesManager({
             {addresses.map((address) => (
               <Card
                 key={address._id}
-                className={`overflow-hidden rounded-3xl bg-white  transition-all hover:-translate-y-0.5  ${
+                className={`overflow-hidden rounded-3xl bg-light  transition-all hover:-translate-y-0.5  ${
                   address.isDefault
-                    ? 'border-gold/60 ring-1 ring-gold/30'
-                    : 'border-border/60'
+                    ? 'border-oranges/60 ring-1 ring-oranges/30'
+                    : 'border-main/60'
                 }`}
               >
                 <CardContent className='flex h-full flex-col p-5'>
@@ -514,22 +514,22 @@ export default function AddressesManager({
                     <span
                       className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wide ${
                         address.label === 'Home'
-                          ? 'bg-primary/10 text-primary'
+                          ? 'bg-main/10 text-main'
                           : address.label === 'Office'
-                            ? 'bg-gold/15 text-gold'
-                            : 'bg-muted text-muted-foreground'
+                            ? 'bg-oranges/15 text-oranges'
+                            : 'bg-secondary text-main'
                       }`}
                     >
                       <LabelIcon label={address.label} className='h-3.5 w-3.5' />
                       {LABELS[address.label as keyof typeof LABELS]?.label || address.label}
                     </span>
                     {address.isDefault ? (
-                      <Badge className='gap-1 rounded-full bg-gold px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-white'>
+                      <Badge className='gap-1 rounded-full bg-oranges px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-light'>
                         <Star className='h-3 w-3 fill-current' />
                         Default
                       </Badge>
                     ) : (
-                      <span className='flex items-center gap-1.5 text-xs text-muted-foreground'>
+                      <span className='flex items-center gap-1.5 text-xs text-main'>
                         <LabelIcon label='Other' className='h-3.5 w-3.5 opacity-40' />
                       </span>
                     )}
@@ -538,10 +538,10 @@ export default function AddressesManager({
                   <h3 className='text-base font-bold tracking-tight'>
                     {address.fullName}
                   </h3>
-                  <p className='mt-0.5 text-sm text-muted-foreground'>
+                  <p className='mt-0.5 text-sm text-main'>
                     {address.phone}
                   </p>
-                  <p className='mt-3 text-sm leading-6 text-foreground'>
+                  <p className='mt-3 text-sm leading-6 text-main'>
                     {address.street}
                     <br />
                     {address.city}, {address.province}, {address.postalCode}
@@ -557,7 +557,7 @@ export default function AddressesManager({
                         variant='outline'
                         disabled={settingDefault === address._id}
                         onClick={() => handleSetDefault(address._id)}
-                        className='h-9 rounded-full border-gold/40 text-gold hover:bg-gold hover:text-white'
+                        className='h-9 rounded-full border-oranges/40 text-oranges hover:bg-oranges hover:text-light'
                       >
                         {settingDefault === address._id ? (
                           <Loader2 className='h-4 w-4 animate-spin' />

@@ -3,17 +3,15 @@
 import { useEffect, useState } from 'react'
 
 import {
-  getAllBrands,
   getAllCategories,
   getAllSizes,
   getAllTags,
   getPriceBounds,
 } from '@/lib/actions/product.actions'
 
-// The admin home-layout form renders one redirect builder for the layout plus
-// one per section, so the option lists are fetched once and cached per
-// category instead of being re-queried by every builder on screen.
-type ScopedOptions = { brands: string[]; tags: string[]; sizes: string[] }
+// Redirect builders share these option lists, so the lists are fetched once and
+// cached per category instead of being re-queried by every builder on screen.
+type ScopedOptions = { tags: string[]; sizes: string[] }
 
 const categoriesCache = new Map<string, Promise<string[]>>()
 const priceBoundsCache = new Map<string, Promise<{ min: number; max: number }>>()
@@ -44,17 +42,15 @@ const fetchScoped = (category: string) => {
   const cached = scopedCache.get(key)
   if (cached) return cached
   const promise = Promise.all([
-    getAllBrands({ category }),
     getAllTags({ category }),
     getAllSizes({ category }),
-  ]).then(([brands, tags, sizes]) => ({ brands, tags, sizes }))
+  ]).then(([tags, sizes]) => ({ tags, sizes }))
   scopedCache.set(key, promise)
   return promise
 }
 
 export type SearchFilterOptions = {
   categories: string[]
-  brands: string[]
   tags: string[]
   sizes: string[]
   priceBounds: { min: number; max: number }
@@ -64,7 +60,6 @@ export type SearchFilterOptions = {
 export function useSearchFilterOptions(category = 'all') {
   const [options, setOptions] = useState<SearchFilterOptions>({
     categories: [],
-    brands: [],
     tags: [],
     sizes: [],
     priceBounds: { min: 0, max: 1000 },
@@ -84,7 +79,6 @@ export function useSearchFilterOptions(category = 'all') {
       if (!active) return
       setOptions({
         categories,
-        brands: scoped.brands,
         tags: scoped.tags,
         sizes: scoped.sizes,
         priceBounds,

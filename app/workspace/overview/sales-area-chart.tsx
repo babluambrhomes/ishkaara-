@@ -28,11 +28,11 @@ const CustomTooltip: React.FC<CustomTooltipProps> = ({
 }) => {
   if (active && payload && payload.length) {
     return (
-      <div className='rounded-xl border border-border/60 bg-card px-3 py-2 '>
-        <p className='text-xs font-medium text-muted-foreground'>
+      <div className='rounded-xl border border-main/60 bg-secondary px-3 py-2 '>
+        <p className='text-xs font-medium text-main'>
           {label && formatDateTime(new Date(label)).dateOnly}
         </p>
-        <p className='text-primary mt-0.5 text-lg font-bold'>
+        <p className='text-main mt-0.5 text-lg font-bold'>
           <ProductPrice price={payload[0].value} plain />
         </p>
       </div>
@@ -47,7 +47,7 @@ const CustomXAxisTick: React.FC<any> = ({ x, y, payload }) => {
       x={x}
       y={y + 12}
       textAnchor='middle'
-      fill='hsl(var(--muted-foreground))'
+      fill='#5C2B06'
       className='text-[11px]'
     >
       {formatDateTime(new Date(payload.value)).dateOnly}
@@ -66,19 +66,19 @@ export default function SalesAreaChart({ data }: { data: any[] }) {
           <linearGradient id='salesFill' x1='0' y1='0' x2='0' y2='1'>
             <stop
               offset='0%'
-              stopColor='hsl(var(--primary))'
+              stopColor='#5C2B06'
               stopOpacity={0.35}
             />
             <stop
               offset='100%'
-              stopColor='hsl(var(--primary))'
+              stopColor='#5C2B06'
               stopOpacity={0}
             />
           </linearGradient>
         </defs>
         <CartesianGrid
           vertical={false}
-          stroke='hsl(var(--border))'
+          stroke='#5C2B06'
           strokeDasharray='4 4'
         />
         <XAxis
@@ -94,24 +94,24 @@ export default function SalesAreaChart({ data }: { data: any[] }) {
           tickLine={false}
           axisLine={false}
           tickFormatter={(value: number) => `$${value}`}
-          tick={{ fill: 'hsl(var(--muted-foreground))' }}
+          tick={{ fill: '#5C2B06' }}
           width={56}
         />
         <Tooltip
           content={<CustomTooltip />}
-          cursor={{ stroke: 'hsl(var(--primary) / 0.35)', strokeWidth: 1 }}
+          cursor={{ stroke: 'rgb(92 43 6 / 0.35)', strokeWidth: 1 }}
         />
         <Area
           type='monotone'
           dataKey='totalSales'
-          stroke='hsl(var(--primary))'
+          stroke='#5C2B06'
           strokeWidth={2.5}
           fill='url(#salesFill)'
           activeDot={{
             r: 5,
-            stroke: 'hsl(var(--card))',
+            stroke: '#F7E6DC',
             strokeWidth: 2,
-            fill: 'hsl(var(--primary))',
+            fill: '#5C2B06',
           }}
         />
       </AreaChart>

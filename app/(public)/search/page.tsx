@@ -19,8 +19,6 @@ import { Card, CardContent } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Separator } from '@/components/ui/separator'
 import {
-  getAllBrands,
-  getAllCategories,
   getAllProducts,
   getAllSizes,
   getAllTags,
@@ -36,7 +34,6 @@ type SearchParamsShape = {
   q: string
   category: string
   tag: string
-  brand: string
   price: string
   rating: string
   size: string
@@ -52,7 +49,6 @@ export async function generateMetadata(props: {
     q = 'all',
     category = 'all',
     tag = 'all',
-    brand = 'all',
     price = 'all',
     rating = 'all',
   } = searchParams
@@ -61,7 +57,6 @@ export async function generateMetadata(props: {
     (q !== 'all' && q !== '') ||
     category !== 'all' ||
     tag !== 'all' ||
-    brand !== 'all' ||
     rating !== 'all' ||
     price !== 'all'
   ) {
@@ -69,7 +64,6 @@ export async function generateMetadata(props: {
       title: `Search ${q !== 'all' ? q : ''}
         ${category !== 'all' ? ` : Category ${category}` : ''}
         ${tag !== 'all' ? ` : Tag ${tag}` : ''}
-        ${brand !== 'all' ? ` : Brand ${brand}` : ''}
         ${price !== 'all' ? ` : Price ${price}` : ''}
         ${rating !== 'all' ? ` : Rating ${rating}` : ''}`,
     }
@@ -88,7 +82,7 @@ const FilterSection = ({
   children: React.ReactNode
 }) => (
   <div>
-    <h3 className='mb-3 text-xs font-bold uppercase tracking-[0.16em] text-muted-foreground'>
+    <h3 className='mb-3 text-xs font-bold uppercase tracking-[0.16em] text-main'>
       {title}
     </h3>
     {children}
@@ -109,8 +103,8 @@ const FilterLink = ({
     className={cn(
       'flex items-center justify-between rounded-lg px-3 py-1.5 text-sm transition-colors duration-200',
       active
-        ? 'bg-primary/10 font-semibold text-primary'
-        : 'text-foreground/85 hover:bg-muted hover:text-foreground'
+        ? 'bg-main/10 font-semibold text-main'
+        : 'text-main/85 hover:bg-secondary hover:text-main'
     )}
   >
     {children}
@@ -127,7 +121,6 @@ export default async function SearchPage(props: {
     q = 'all',
     category = 'all',
     tag = 'all',
-    brand = 'all',
     price = 'all',
     rating = 'all',
     size = 'all',
@@ -135,17 +128,14 @@ export default async function SearchPage(props: {
     page = '1',
   } = searchParams
 
-  const params = { q, category, tag, brand, price, rating, size, sort, page }
+  const params = { q, category, tag, price, rating, size, sort, page }
 
-  const categories = await getAllCategories()
   const tags = await getAllTags({ category })
-  const brands = await getAllBrands({ category })
   const sizes = await getAllSizes({ category })
   const priceBounds = await getPriceBounds()
   const data = await getAllProducts({
     category,
     tag,
-    brand,
     query: q,
     price,
     rating,
@@ -159,7 +149,6 @@ export default async function SearchPage(props: {
     hasSearch ||
     (category !== 'all' && category !== '') ||
     (tag !== 'all' && tag !== '') ||
-    brand !== 'all' ||
     price !== 'all' ||
     rating !== 'all' ||
     size !== 'all'
@@ -169,9 +158,9 @@ export default async function SearchPage(props: {
   return (
     <div>
       {/* Hero / header band */}
-      <div className='border-b border-border/60 bg-gradient-to-br from-primary/[0.08] via-background to-gold/[0.12]'>
+      <div className='border-b border-main/60 bg-gradient-to-br from-main/[0.08] via-gray-light to-oranges/[0.12]'>
         <div className=' px-3 py-8'>
-          <p className='mb-1 text-xs font-semibold uppercase tracking-[0.2em] text-gold'>
+          <p className='mb-1 text-xs font-semibold uppercase tracking-[0.2em] text-oranges'>
             Shop the collection
           </p>
           <h1 className='premium-title text-3xl font-bold tracking-tight lg:text-4xl'>
@@ -202,7 +191,7 @@ export default async function SearchPage(props: {
         <div className='grid gap-6 lg:grid-cols-[260px_1fr]'>
           {/* Filters sidebar */}
           <CollapsibleOnMobile title='Filters'>
-            <Card className='rounded-2xl border-border/60  lg:sticky lg:top-6'>
+            <Card className='rounded-2xl border-main/60  lg:sticky lg:top-6'>
               <CardContent className='p-5'>
                 <div className='mb-4 flex items-center justify-between'>
                   <h2 className='text-sm font-bold uppercase tracking-[0.16em]'>
@@ -213,7 +202,7 @@ export default async function SearchPage(props: {
                       variant='ghost'
                       size='sm'
                       asChild
-                      className='gap-1 text-muted-foreground'
+                      className='gap-1 text-main'
                     >
                       <Link href='/search'>
                         <RotateCcw className='h-3.5 w-3.5' /> Clear all
@@ -223,56 +212,6 @@ export default async function SearchPage(props: {
                 </div>
 
                 <div className='space-y-5'>
-                  <FilterSection title='Category'>
-                    <ul className='space-y-0.5 flex flex-wrap gap-2'>
-                      <li>
-                        <FilterLink
-                          href={getFilterUrl({ category: 'all', params })}
-                          active={category === 'all' || category === ''}
-                        >
-                          All
-                        </FilterLink>
-                      </li>
-                      {categories.map((c) => (
-                        <li key={c._id}>
-                          <FilterLink
-                            href={getFilterUrl({ category: c.name, params })}
-                            active={c.name === category}
-                          >
-                            {c.name}
-                          </FilterLink>
-                        </li>
-                      ))}
-                    </ul>
-                  </FilterSection>
-
-                  <Separator />
-
-                  <FilterSection title='Brand'>
-                    <ul className='space-y-0.5 flex flex-wrap gap-2'>
-                      <li>
-                        <FilterLink
-                          href={getFilterUrl({ brand: 'all', params })}
-                          active={brand === 'all' || brand === ''}
-                        >
-                          All
-                        </FilterLink>
-                      </li>
-                      {brands.map((b) => (
-                        <li key={b}>
-                          <FilterLink
-                            href={getFilterUrl({ brand: b, params })}
-                            active={b === brand}
-                          >
-                            {b}
-                          </FilterLink>
-                        </li>
-                      ))}
-                    </ul>
-                  </FilterSection>
-
-                  <Separator />
-
                   <FilterSection title='Price'>
                     <PriceRangeFilter
                       min={priceBounds.min}
@@ -352,11 +291,11 @@ export default async function SearchPage(props: {
            
 
             {totalProducts === 0 ? (
-              <Card className='rounded-2xl border-border/60 '>
+              <Card className='rounded-2xl border-main/60 '>
                 <CardContent className='flex flex-col items-center justify-center gap-3 px-6 py-16 text-center'>
-                  <PackageSearch className='h-12 w-12 text-muted-foreground/50' />
+                  <PackageSearch className='h-12 w-12 text-main/50' />
                   <p className='text-lg font-semibold'>No products found</p>
-                  <p className='max-w-sm text-sm text-muted-foreground'>
+                  <p className='max-w-sm text-sm text-main'>
                     Try adjusting or clearing your filters, or search with a
                     different keyword.
                   </p>

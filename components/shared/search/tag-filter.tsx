@@ -21,8 +21,8 @@ const TagChip = ({
     className={cn(
       'rounded-full border px-3 py-1.5 text-xs font-medium transition-colors duration-200',
       active
-        ? 'border-primary bg-primary text-primary-foreground '
-        : 'border-border bg-white text-muted-foreground hover:border-primary/50 hover:text-foreground'
+        ? 'border-main bg-main text-light '
+        : 'border-main bg-light text-main hover:border-main/50 hover:text-main'
     )}
   >
     {children}
@@ -39,7 +39,6 @@ export default function TagFilter({
     q?: string
     category?: string
     tag?: string
-    brand?: string
     price?: string
     rating?: string
     sort?: string
@@ -76,7 +75,7 @@ export default function TagFilter({
         <button
           type='button'
           onClick={() => setShowAll((value) => !value)}
-          className='mt-3 text-xs font-semibold text-primary transition-colors hover:text-primary/80 hover:underline'
+          className='mt-3 text-xs font-semibold text-main transition-colors hover:text-main/80 hover:underline'
         >
           {showAll ? 'Show less' : `Show more (${tags.length - TAGS_LIMIT})`}
         </button>

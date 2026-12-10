@@ -32,7 +32,7 @@ export function UserAvatar({
   return (
     <span
       className={cn(
-        'inline-flex shrink-0 items-center justify-center rounded-circle bg-primary/10 font-bold text-primary',
+        'inline-flex shrink-0 items-center justify-center rounded-circle bg-main/10 font-bold text-main',
         className
       )}
       style={{ width: size, height: size, fontSize: Math.round(size / 2.4) }}

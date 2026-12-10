@@ -104,14 +104,14 @@ function AddPhoneFlow() {
   }
 
   return (
-    <div className='rounded-2xl border border-gold/30 bg-gradient-to-br from-[#f4f4f5] via-background to-[#e4e4e7] p-4 sm:p-5'>
+    <div className='rounded-2xl border border-oranges/30 bg-gradient-to-br from-gray-light via-gray-light to-secondary p-4 sm:p-5'>
       <div className='flex items-center gap-2'>
-        <Smartphone className='h-4 w-4 text-gold' />
-        <p className='text-sm font-bold text-foreground'>
+        <Smartphone className='h-4 w-4 text-oranges' />
+        <p className='text-sm font-bold text-main'>
           Add phone number
         </p>
       </div>
-      <p className='mt-1 text-xs text-muted-foreground'>
+      <p className='mt-1 text-xs text-main'>
         Link and verify your mobile number to secure your account.
       </p>
 
@@ -134,9 +134,9 @@ function AddPhoneFlow() {
           </form>
         ) : (
           <form onSubmit={otpForm.handleSubmit(verify)} className='space-y-3'>
-            <div className='rounded-md border border-dashed border-primary/40 bg-primary/5 px-4 py-3 text-sm'>
+            <div className='rounded-md border border-dashed border-main/40 bg-main/5 px-4 py-3 text-sm'>
               <p className='font-medium'>Verification code sent to {phoneForm.watch('phone')}</p>
-              <p className='mt-1 text-muted-foreground'>
+              <p className='mt-1 text-main'>
                 Demo OTP: <span className='font-semibold'>{sentOtp}</span>
               </p>
             </div>
@@ -156,7 +156,7 @@ function AddPhoneFlow() {
               </Button>
               <button
                 type='button'
-                className='text-sm font-medium text-primary hover:underline'
+                className='text-sm font-medium text-main hover:underline'
                 onClick={() => setStep('phone')}
               >
                 Change number
@@ -215,12 +215,12 @@ export default function ProfileForm({
   return (
     <div className='space-y-6'>
       {attachError && (
-        <div className='rounded-2xl border border-destructive/30 bg-destructive/10 px-4 py-3 text-sm font-medium text-destructive'>
+        <div className='rounded-2xl border border-red-600/30 bg-red-600/10 px-4 py-3 text-sm font-medium text-red-600'>
           {attachError}
         </div>
       )}
 
-      <Card className='rounded-3xl border-border/60 bg-white '>
+      <Card className='rounded-3xl border-main/60 bg-light '>
         <CardHeader>
           <CardTitle className='text-lg tracking-tight'>Edit Profile</CardTitle>
           <CardDescription>Update your personal information</CardDescription>
@@ -276,18 +276,18 @@ export default function ProfileForm({
         </CardContent>
       </Card>
 
-      <Card className='rounded-3xl border-border/60 bg-white '>
+      <Card className='rounded-3xl border-main/60 bg-light '>
         <CardContent className='space-y-5 p-6'>
           <div className='flex flex-wrap items-center justify-between gap-3'>
             <div className='flex items-center gap-3'>
-              <span className='flex h-9 w-9 shrink-0 items-center justify-center rounded-circle bg-primary/5 text-primary'>
+              <span className='flex h-9 w-9 shrink-0 items-center justify-center rounded-circle bg-main/5 text-main'>
                 <Mail className='h-4 w-4' />
               </span>
               <div>
-                <p className='text-xs font-semibold uppercase tracking-wide text-muted-foreground'>
+                <p className='text-xs font-semibold uppercase tracking-wide text-main'>
                   Email
                 </p>
-                <p className='mt-0.5 text-sm font-semibold text-foreground'>
+                <p className='mt-0.5 text-sm font-semibold text-main'>
                   {email || 'No email linked'}
                 </p>
               </div>
@@ -308,7 +308,7 @@ export default function ProfileForm({
                 {emailVerified ? 'Verified' : 'Not verified'}
               </span>
             ) : (
-              <span className='rounded-full bg-muted px-2.5 py-1 text-xs font-semibold text-muted-foreground'>
+              <span className='rounded-full bg-secondary px-2.5 py-1 text-xs font-semibold text-main'>
                 Not linked
               </span>
             )}
@@ -316,11 +316,11 @@ export default function ProfileForm({
 
           {needsEmailLink && (
             <form action={initiateGoogleAttach}>
-              <div className='rounded-2xl border border-gold/30 bg-gradient-to-br from-[#f4f4f5] via-background to-[#e4e4e7] p-4 sm:p-5'>
-                <p className='text-sm font-bold text-foreground'>
+              <div className='rounded-2xl border border-oranges/30 bg-gradient-to-br from-gray-light via-gray-light to-secondary p-4 sm:p-5'>
+                <p className='text-sm font-bold text-main'>
                   Verify email with Google
                 </p>
-                <p className='mt-1 text-xs text-muted-foreground'>
+                <p className='mt-1 text-xs text-main'>
                   Connect your Google account to add and verify your email.
                 </p>
                 <Button
@@ -333,16 +333,16 @@ export default function ProfileForm({
             </form>
           )}
 
-          <div className='flex flex-wrap items-center justify-between gap-3 border-t border-border/60 pt-5'>
+          <div className='flex flex-wrap items-center justify-between gap-3 border-t border-main/60 pt-5'>
             <div className='flex items-center gap-3'>
-              <span className='flex h-9 w-9 shrink-0 items-center justify-center rounded-circle bg-primary/5 text-primary'>
+              <span className='flex h-9 w-9 shrink-0 items-center justify-center rounded-circle bg-main/5 text-main'>
                 <Smartphone className='h-4 w-4' />
               </span>
               <div>
-                <p className='text-xs font-semibold uppercase tracking-wide text-muted-foreground'>
+                <p className='text-xs font-semibold uppercase tracking-wide text-main'>
                   Account mobile number
                 </p>
-                <p className='mt-0.5 text-sm font-semibold text-foreground'>
+                <p className='mt-0.5 text-sm font-semibold text-main'>
                   {phone || 'No phone linked'}
                 </p>
               </div>

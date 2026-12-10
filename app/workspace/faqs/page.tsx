@@ -191,11 +191,11 @@ export default function WorkspaceFaqsPage() {
           <div className='flex items-center gap-3'>
             <h1 className='text-2xl font-bold tracking-tight'>FAQs</h1>
             <Badge variant='outline' className='gap-1'>
-              <HelpCircle className='h-3 w-3 text-gold' />
+              <HelpCircle className='h-3 w-3 text-oranges' />
               {data?.publicCount ?? 0} Public
             </Badge>
           </div>
-          <p className='text-xs text-muted-foreground mt-0.5'>
+          <p className='text-xs text-main mt-0.5'>
             Manage frequently asked questions displayed on the customer FAQ page
           </p>
         </div>
@@ -216,7 +216,7 @@ export default function WorkspaceFaqsPage() {
             onChange={(e) => setQuery(e.target.value)}
             placeholder='Search question or answer...'
           />
-          <div className='flex items-center gap-1 rounded-lg bg-muted p-1'>
+          <div className='flex items-center gap-1 rounded-lg bg-secondary p-1'>
             {[
               { label: 'All', value: 'all' },
               { label: 'Public', value: 'public' },
@@ -229,8 +229,8 @@ export default function WorkspaceFaqsPage() {
                 className={cn(
                   'rounded-md px-3 py-1.5 text-xs font-medium transition-colors',
                   statusFilter === f.value
-                    ? 'bg-background text-foreground '
-                    : 'text-muted-foreground hover:text-foreground'
+                    ? 'bg-gray-light text-main '
+                    : 'text-main hover:text-main'
                 )}
               >
                 {f.label}
@@ -239,7 +239,7 @@ export default function WorkspaceFaqsPage() {
           </div>
         </div>
 
-        <div className='text-sm text-muted-foreground'>
+        <div className='text-sm text-main'>
           {isPending ? (
             <span>Loading...</span>
           ) : (
@@ -251,7 +251,7 @@ export default function WorkspaceFaqsPage() {
       </div>
 
       {/* Table */}
-      <div className='overflow-hidden rounded-lg border bg-card'>
+      <div className='overflow-hidden rounded-lg border bg-secondary'>
         <Table>
           <TableHeader>
             <TableRow>
@@ -264,7 +264,7 @@ export default function WorkspaceFaqsPage() {
           <TableBody>
             {data?.data.length === 0 ? (
               <TableRow>
-                <TableCell colSpan={4} className='h-32 text-center text-muted-foreground'>
+                <TableCell colSpan={4} className='h-32 text-center text-main'>
                   No FAQs found
                 </TableCell>
               </TableRow>
@@ -273,22 +273,22 @@ export default function WorkspaceFaqsPage() {
                 <TableRow key={String(faq._id)}>
                   <TableCell className='font-medium align-top'>
                     <div className='line-clamp-2'>{faq.question}</div>
-                    <span className='text-[11px] text-muted-foreground'>
+                    <span className='text-[11px] text-main'>
                       Added {formatDateTime(faq.createdAt).dateOnly}
                     </span>
                   </TableCell>
                   <TableCell className='align-top'>
-                    <div className='text-xs text-muted-foreground line-clamp-3 leading-relaxed whitespace-pre-wrap'>
+                    <div className='text-xs text-main line-clamp-3 leading-relaxed whitespace-pre-wrap'>
                       {faq.answer}
                     </div>
                   </TableCell>
                   <TableCell className='align-top'>
                     {faq.is_public ? (
-                      <Badge className='bg-emerald-500/15 text-emerald-700 hover:bg-emerald-500/20 dark:text-emerald-400 border border-emerald-500/30'>
+                      <Badge className='bg-emerald-500/15 text-emerald-700 hover:bg-emerald-500/20 border border-emerald-500/30'>
                         Public
                       </Badge>
                     ) : (
-                      <Badge className='bg-slate-500/15 text-slate-700 hover:bg-slate-500/20 dark:text-slate-400 border border-slate-500/30'>
+                      <Badge className='bg-gray-light0/15 text-main hover:bg-gray-light0/20 border border-main/20'>
                         Hidden
                       </Badge>
                     )}
@@ -302,7 +302,7 @@ export default function WorkspaceFaqsPage() {
                         onClick={() => handleTogglePublic(String(faq._id))}
                       >
                         {faq.is_public ? (
-                          <EyeOff className='h-4 w-4 text-muted-foreground' />
+                          <EyeOff className='h-4 w-4 text-main' />
                         ) : (
                           <Eye className='h-4 w-4 text-emerald-600' />
                         )}
@@ -332,7 +332,7 @@ export default function WorkspaceFaqsPage() {
         {/* Pagination */}
         {(data?.totalPages ?? 0) > 1 && (
           <div className='flex items-center justify-between border-t p-4'>
-            <div className='text-sm text-muted-foreground'>
+            <div className='text-sm text-main'>
               Page {page} of {data?.totalPages}
             </div>
             <div className='flex items-center gap-2'>

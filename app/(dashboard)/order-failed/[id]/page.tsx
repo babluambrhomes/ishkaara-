@@ -38,36 +38,36 @@ export default async function OrderFailedPage(props: {
 
   return (
     <div className='mx-auto max-w-2xl px-4 py-12 sm:px-6'>
-      <Card className='overflow-hidden rounded-3xl border-border/60 bg-white '>
-        <div className='h-2 bg-gradient-to-r from-destructive via-[#b91c1c] to-gold' />
+      <Card className='overflow-hidden rounded-3xl border-main/60 bg-light '>
+        <div className='h-2 bg-gradient-to-r from-red-600 via-red-700 to-oranges' />
         <CardContent className='flex flex-col items-center px-6 py-10 text-center'>
-          <span className='flex h-20 w-20 items-center justify-center rounded-circle bg-red-50 text-destructive ring-8 ring-red-50/60'>
+          <span className='flex h-20 w-20 items-center justify-center rounded-circle bg-red-50 text-red-600 ring-8 ring-red-50/60'>
             <AlertTriangle className='h-11 w-11' />
           </span>
           <h1 className='mt-6 text-2xl font-extrabold tracking-tight sm:text-3xl'>
             Payment Failed
           </h1>
-          <p className='mt-2 max-w-md text-sm text-muted-foreground'>
+          <p className='mt-2 max-w-md text-sm text-main'>
             Your order is saved but the payment could not be completed. No
             amount was charged. You can pay again for this order.
           </p>
 
-          <span className='mt-6 inline-flex items-center gap-2 rounded-full border border-border/60 bg-muted/40 px-3 py-1.5 text-sm font-semibold'>
-            <ShoppingBag className='h-4 w-4 text-primary' />
+          <span className='mt-6 inline-flex items-center gap-2 rounded-full border border-main/60 bg-secondary/40 px-3 py-1.5 text-sm font-semibold'>
+            <ShoppingBag className='h-4 w-4 text-main' />
             {formatId(order._id)}
           </span>
         </CardContent>
 
-        <div className='border-t border-border/60 bg-muted/20 px-6 py-6'>
+        <div className='border-t border-main/60 bg-secondary/20 px-6 py-6'>
           <div className='flex items-center justify-between gap-4'>
             <OrderItemImages items={order.items} />
-            <span className='text-sm text-muted-foreground'>
+            <span className='text-sm text-main'>
               {itemCount} {itemCount === 1 ? 'item' : 'items'}
             </span>
           </div>
-          <div className='mt-6 flex items-center justify-between border-t border-border/60 pt-3'>
+          <div className='mt-6 flex items-center justify-between border-t border-main/60 pt-3'>
             <span className='font-bold'>Amount due</span>
-            <span className='text-base font-bold text-primary'>
+            <span className='text-base font-bold text-main'>
               <ProductPrice price={order.totalPrice} plain />
             </span>
           </div>

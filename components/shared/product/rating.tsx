@@ -20,24 +20,24 @@ export default function Rating({
       {[...Array(fullStars)].map((_, i) => (
         <Star
           key={`full-${i}`}
-          className={`w-${size} h-${size} fill-gold text-gold`}
+          className={`w-${size} h-${size} fill-oranges text-oranges`}
         />
       ))}
       {partialStar > 0 && (
         <div className='relative'>
-          <Star className={`w-${size} h-${size} text-gold`} />
+          <Star className={`w-${size} h-${size} text-oranges`} />
           <div
             className='absolute top-0 left-0 overflow-hidden'
             style={{ width: `${partialStar * 100}%` }}
           >
-            <Star className='w-6 h-6 fill-gold text-gold' />
+            <Star className='w-6 h-6 fill-oranges text-oranges' />
           </div>
         </div>
       )}
       {[...Array(emptyStars)].map((_, i) => (
         <Star
           key={`empty-${i}`}
-          className={`w-${size} h-${size} text-primary/60`}
+          className={`w-${size} h-${size} text-main/60`}
         />
       ))}
     </div>

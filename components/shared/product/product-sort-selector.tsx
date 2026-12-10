@@ -21,7 +21,7 @@ export default function ProductSortSelector({
 }) {
   return (
     <div className='flex flex-wrap items-center gap-2'>
-      <span className='mr-1 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground'>
+      <span className='mr-1 text-xs font-semibold uppercase tracking-[0.14em] text-main'>
         Sort by
       </span>
       {sortOrders.map((s) => {
@@ -33,8 +33,8 @@ export default function ProductSortSelector({
             className={cn(
               'inline-flex items-center border px-3.5 py-1.5 text-xs font-semibold transition-colors duration-200',
               active
-                ? 'border-primary bg-primary text-primary-foreground'
-                : 'border-border/70 bg-white text-foreground/80 hover:border-primary/40 hover:text-primary'
+                ? 'border-main bg-main text-light'
+                : 'border-main/70 bg-light text-main/80 hover:border-main/40 hover:text-main'
             )}
           >
             {s.name}

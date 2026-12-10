@@ -80,27 +80,27 @@ export default async function BlogPostPage(props: {
           <div className='mb-4 flex flex-wrap items-center gap-2 text-xs'>
             <Badge
               variant='outline'
-              className='rounded-full border-gold/40 px-3 py-1 text-gold'
+              className='rounded-full border-oranges/40 px-3 py-1 text-oranges'
             >
               {post.categoryName}
             </Badge>
-            <span className='text-muted-foreground'>
+            <span className='text-main'>
               {formatDateTime(new Date(post.date)).dateOnly}
             </span>
             {post.author && (
-              <span className='text-muted-foreground'>· {post.author}</span>
+              <span className='text-main'>· {post.author}</span>
             )}
           </div>
           <h1 className='premium-title text-3xl font-bold leading-tight tracking-tight lg:text-4xl'>
             {post.title}
           </h1>
-          <p className='mt-4 text-lg text-muted-foreground'>
+          <p className='mt-4 text-lg text-main'>
             {stripHtml(post.excerpt)}
           </p>
 
           {/* Mobile TOC */}
-          <details className='mt-6 rounded-2xl border border-border/60 bg-background  lg:hidden'>
-            <summary className='cursor-pointer px-4 py-3 text-sm font-bold text-primary'>
+          <details className='mt-6 rounded-2xl border border-main/60 bg-gray-light  lg:hidden'>
+            <summary className='cursor-pointer px-4 py-3 text-sm font-bold text-main'>
               Table of Contents
             </summary>
             <div className='px-3 pb-3'>
@@ -138,7 +138,7 @@ export default async function BlogPostPage(props: {
 
       {/* Related posts */}
       {relatedPosts.length > 0 && (
-        <div className='border-t border-border/60 px-4 py-10 md:px-8 lg:px-12'>
+        <div className='border-t border-main/60 px-4 py-10 md:px-8 lg:px-12'>
           <h2 className='premium-title mb-6 text-2xl font-bold tracking-tight'>
             Keep Reading
           </h2>
@@ -146,7 +146,7 @@ export default async function BlogPostPage(props: {
             {relatedPosts.map((related) => (
               <Card
                 key={related._id}
-                className='group overflow-hidden rounded-2xl border-border/60  transition-all duration-300 '
+                className='group overflow-hidden rounded-2xl border-main/60  transition-all duration-300 '
               >
                 <Link href={`/blog/${related.slug}`} className='block'>
                   <div className='relative aspect-[16/10] overflow-hidden'>
@@ -163,17 +163,17 @@ export default async function BlogPostPage(props: {
                   <div className='mb-2 flex items-center gap-2 text-xs'>
                     <Badge
                       variant='outline'
-                      className='rounded-full border-gold/40 px-2.5 py-0.5 text-gold'
+                      className='rounded-full border-oranges/40 px-2.5 py-0.5 text-oranges'
                     >
                       {related.categoryName}
                     </Badge>
-                    <span className='text-muted-foreground'>
+                    <span className='text-main'>
                       {formatDateTime(new Date(related.date)).dateOnly}
                     </span>
                   </div>
                   <Link
                     href={`/blog/${related.slug}`}
-                    className='text-lg font-bold leading-snug tracking-tight hover:text-primary'
+                    className='text-lg font-bold leading-snug tracking-tight hover:text-main'
                   >
                     {related.title}
                   </Link>

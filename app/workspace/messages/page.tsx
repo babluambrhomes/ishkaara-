@@ -55,25 +55,25 @@ const getStatusBadge = (status: string) => {
   switch (status) {
     case 'New':
       return (
-        <Badge className='bg-amber-500/15 text-amber-700 hover:bg-amber-500/20 dark:text-amber-400 border border-amber-500/30'>
+        <Badge className='bg-amber-500/15 text-amber-700 hover:bg-amber-500/20 border border-amber-500/30'>
           New
         </Badge>
       )
     case 'In Progress':
       return (
-        <Badge className='bg-blue-500/15 text-blue-700 hover:bg-blue-500/20 dark:text-blue-400 border border-blue-500/30'>
+        <Badge className='bg-blue-500/15 text-blue-700 hover:bg-blue-500/20 border border-blue-500/30'>
           In Progress
         </Badge>
       )
     case 'Resolved':
       return (
-        <Badge className='bg-emerald-500/15 text-emerald-700 hover:bg-emerald-500/20 dark:text-emerald-400 border border-emerald-500/30'>
+        <Badge className='bg-emerald-500/15 text-emerald-700 hover:bg-emerald-500/20 border border-emerald-500/30'>
           Resolved
         </Badge>
       )
     case 'Closed':
       return (
-        <Badge className='bg-slate-500/15 text-slate-700 hover:bg-slate-500/20 dark:text-slate-400 border border-slate-500/30'>
+        <Badge className='bg-gray-light0/15 text-main hover:bg-gray-light0/20 border border-main/20'>
           Closed
         </Badge>
       )
@@ -176,7 +176,7 @@ export default function WorkspaceMessagesPage() {
         <div className='flex items-center gap-3'>
           <h1 className='text-2xl font-bold tracking-tight'>Contact Messages</h1>
           {data?.newMessagesCount !== undefined && data.newMessagesCount > 0 && (
-            <Badge className='bg-amber-600 text-white'>
+            <Badge className='bg-amber-600 text-light'>
               {data.newMessagesCount} New
             </Badge>
           )}
@@ -193,7 +193,7 @@ export default function WorkspaceMessagesPage() {
             onChange={(e) => setQuery(e.target.value)}
             placeholder='Search name, email, phone, subject...'
           />
-          <div className='flex items-center gap-1 overflow-x-auto rounded-lg bg-muted p-1'>
+          <div className='flex items-center gap-1 overflow-x-auto rounded-lg bg-secondary p-1'>
             {['all', 'New', 'In Progress', 'Resolved', 'Closed'].map((s) => (
               <button
                 key={s}
@@ -202,8 +202,8 @@ export default function WorkspaceMessagesPage() {
                 className={cn(
                   'rounded-md px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap',
                   statusFilter === s
-                    ? 'bg-background text-foreground '
-                    : 'text-muted-foreground hover:text-foreground'
+                    ? 'bg-gray-light text-main '
+                    : 'text-main hover:text-main'
                 )}
               >
                 {s === 'all' ? 'All' : s}
@@ -212,7 +212,7 @@ export default function WorkspaceMessagesPage() {
           </div>
         </div>
 
-        <div className='text-sm text-muted-foreground'>
+        <div className='text-sm text-main'>
           {isPending ? (
             <span>Loading...</span>
           ) : (
@@ -225,7 +225,7 @@ export default function WorkspaceMessagesPage() {
       </div>
 
       {/* Table */}
-      <div className='overflow-hidden rounded-lg border bg-card'>
+      <div className='overflow-hidden rounded-lg border bg-secondary'>
         <Table>
           <TableHeader>
             <TableRow>
@@ -239,7 +239,7 @@ export default function WorkspaceMessagesPage() {
           <TableBody>
             {data?.data.length === 0 ? (
               <TableRow>
-                <TableCell colSpan={5} className='h-32 text-center text-muted-foreground'>
+                <TableCell colSpan={5} className='h-32 text-center text-main'>
                   No messages found
                 </TableCell>
               </TableRow>
@@ -248,16 +248,16 @@ export default function WorkspaceMessagesPage() {
                 <TableRow key={String(msg._id)}>
                   <TableCell>
                     <div className='flex flex-col'>
-                      <span className='font-medium text-foreground'>{msg.name}</span>
+                      <span className='font-medium text-main'>{msg.name}</span>
                       <a
                         href={`mailto:${msg.email}`}
-                        className='text-xs text-muted-foreground hover:text-primary hover:underline'
+                        className='text-xs text-main hover:text-main hover:underline'
                       >
                         {msg.email}
                       </a>
                       <a
                         href={`tel:${msg.phone}`}
-                        className='text-xs text-muted-foreground hover:text-primary hover:underline'
+                        className='text-xs text-main hover:text-main hover:underline'
                       >
                         {msg.phone}
                       </a>
@@ -266,13 +266,13 @@ export default function WorkspaceMessagesPage() {
                   <TableCell>
                     <div className='max-w-[280px]'>
                       <div className='font-medium truncate'>{msg.subject}</div>
-                      <div className='text-xs text-muted-foreground line-clamp-1'>
+                      <div className='text-xs text-main line-clamp-1'>
                         {msg.message}
                       </div>
                     </div>
                   </TableCell>
                   <TableCell>{getStatusBadge(msg.status)}</TableCell>
-                  <TableCell className='text-xs text-muted-foreground'>
+                  <TableCell className='text-xs text-main'>
                     {formatDateTime(msg.createdAt).dateTime}
                   </TableCell>
                   <TableCell className='text-right'>
@@ -303,7 +303,7 @@ export default function WorkspaceMessagesPage() {
         {/* Pagination */}
         {(data?.totalPages ?? 0) > 1 && (
           <div className='flex items-center justify-between border-t p-4'>
-            <div className='text-sm text-muted-foreground'>
+            <div className='text-sm text-main'>
               Page {page} of {data?.totalPages}
             </div>
             <div className='flex items-center gap-2'>
@@ -348,22 +348,22 @@ export default function WorkspaceMessagesPage() {
 
               <div className='space-y-4 py-2 text-sm'>
                 {/* Sender Info Card */}
-                <div className='rounded-lg border bg-muted/30 p-3 space-y-2'>
+                <div className='rounded-lg border bg-secondary/30 p-3 space-y-2'>
                   <div className='flex items-center gap-2 font-medium'>
-                    <User className='h-4 w-4 text-muted-foreground' />
+                    <User className='h-4 w-4 text-main' />
                     <span>{selectedMessage.name}</span>
                   </div>
-                  <div className='flex flex-wrap gap-4 text-xs text-muted-foreground'>
+                  <div className='flex flex-wrap gap-4 text-xs text-main'>
                     <a
                       href={`mailto:${selectedMessage.email}`}
-                      className='flex items-center gap-1 hover:text-primary hover:underline'
+                      className='flex items-center gap-1 hover:text-main hover:underline'
                     >
                       <Mail className='h-3.5 w-3.5' />
                       {selectedMessage.email}
                     </a>
                     <a
                       href={`tel:${selectedMessage.phone}`}
-                      className='flex items-center gap-1 hover:text-primary hover:underline'
+                      className='flex items-center gap-1 hover:text-main hover:underline'
                     >
                       <Phone className='h-3.5 w-3.5' />
                       {selectedMessage.phone}
@@ -373,19 +373,19 @@ export default function WorkspaceMessagesPage() {
 
                 {/* Subject & Message */}
                 <div>
-                  <h4 className='text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1'>
+                  <h4 className='text-xs font-semibold uppercase tracking-wider text-main mb-1'>
                     Subject
                   </h4>
-                  <p className='font-medium text-foreground'>
+                  <p className='font-medium text-main'>
                     {selectedMessage.subject}
                   </p>
                 </div>
 
                 <div>
-                  <h4 className='text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1'>
+                  <h4 className='text-xs font-semibold uppercase tracking-wider text-main mb-1'>
                     Message
                   </h4>
-                  <div className='rounded-md border bg-background p-3 text-sm whitespace-pre-wrap leading-relaxed'>
+                  <div className='rounded-md border bg-gray-light p-3 text-sm whitespace-pre-wrap leading-relaxed'>
                     {selectedMessage.message}
                   </div>
                 </div>
@@ -412,7 +412,7 @@ export default function WorkspaceMessagesPage() {
 
                 {/* Workspace Status & Notes Action */}
                 <div className='border-t pt-4 space-y-3'>
-                  <h4 className='text-xs font-semibold uppercase tracking-wider text-muted-foreground'>
+                  <h4 className='text-xs font-semibold uppercase tracking-wider text-main'>
                     Workspace Action & Status
                   </h4>
 

@@ -65,7 +65,7 @@ export function ImageUpload({
               type='button'
               disabled={uploading || disabled}
               onClick={() => inputRef.current?.click()}
-              className='text-left text-sm font-medium text-primary hover:underline disabled:opacity-50'
+              className='text-left text-sm font-medium text-main hover:underline disabled:opacity-50'
             >
               {uploading ? 'Uploading...' : 'Replace'}
             </button>
@@ -73,7 +73,7 @@ export function ImageUpload({
               type='button'
               disabled={uploading || disabled}
               onClick={() => onChange('')}
-              className='text-left text-sm text-muted-foreground hover:text-destructive'
+              className='text-left text-sm text-main hover:text-red-600'
             >
               Remove
             </button>
@@ -85,7 +85,7 @@ export function ImageUpload({
           onClick={() => inputRef.current?.click()}
           disabled={uploading || disabled}
           className={cn(
-            'inline-flex h-24 w-40 flex-col items-center justify-center gap-2 rounded-md border border-dashed text-sm text-muted-foreground transition-colors hover:border-primary hover:text-primary disabled:opacity-50',
+            'inline-flex h-24 w-40 flex-col items-center justify-center gap-2 rounded-md border border-dashed text-sm text-main transition-colors hover:border-main hover:text-main disabled:opacity-50',
             className
           )}
         >
@@ -172,7 +172,7 @@ export function MultiImageUpload({
           <button
             type='button'
             onClick={() => onChange(value.filter((k) => k !== key))}
-            className='absolute -right-2 -top-2 hidden h-5 w-5 items-center justify-center rounded-circle bg-destructive text-[10px] text-white group-hover:flex'
+            className='absolute -right-2 -top-2 hidden h-5 w-5 items-center justify-center rounded-circle bg-red-600 text-[10px] text-light group-hover:flex'
             aria-label='Remove image'
           >
             ×
@@ -186,7 +186,7 @@ export function MultiImageUpload({
           disabled={uploading || disabled}
           onClick={() => inputRef.current?.click()}
           className={cn(
-            'flex h-20 w-20 items-center justify-center rounded-md border border-dashed text-muted-foreground transition-colors hover:border-primary hover:text-primary disabled:opacity-40',
+            'flex h-20 w-20 items-center justify-center rounded-md border border-dashed text-main transition-colors hover:border-main hover:text-main disabled:opacity-40',
             className
           )}
           aria-label='Add image'

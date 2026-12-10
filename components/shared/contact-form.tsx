@@ -13,7 +13,7 @@ import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
 import { cn } from '@/lib/utils'
 
-const inputClass = 'bg-white focus-visible:ring-primary/30'
+const inputClass = 'bg-light focus-visible:ring-main/30'
 
 const ContactFormSchema = z.object({
   name: z
@@ -98,7 +98,7 @@ export default function ContactForm() {
   }
 
   return (
-    <Card className='rounded-2xl border-border/60 '>
+    <Card className='rounded-2xl border-main/60 '>
       <CardContent className='p-5 md:p-6'>
         <form onSubmit={handleSubmit(onSubmit)} className='space-y-4'>
           <div className='grid grid-cols-1 gap-4 sm:grid-cols-2'>
@@ -158,7 +158,7 @@ export default function ContactForm() {
               placeholder='Write your message here...'
               rows={5}
               maxLength={1000}
-              className='bg-white'
+              className='bg-light'
               {...register('message')}
             />
             {fieldError('message')}

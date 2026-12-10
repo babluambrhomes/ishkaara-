@@ -74,13 +74,13 @@ export default async function ProductDetails(props: {
   const stockStatus = !inStock
     ? {
         show: true,
-        dot: 'bg-destructive',
+        dot: 'bg-red-600',
         text: 'Out of Stock',
       }
     : lowStock
       ? {
           show: true,
-          dot: 'bg-destructive',
+          dot: 'bg-red-600',
           text: `${product.countInStock} ${
             product.countInStock === 1 ? 'product' : 'products'
           } left`,
@@ -98,19 +98,19 @@ export default async function ProductDetails(props: {
     <div className='px-4 pb-16 pt-8 '>
       <AddToBrowsingHistory id={product._id} category={product.categoryName} />
 
-      <nav className='mb-6 flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground'>
-        <Link href='/' className='transition-colors hover:text-primary'>
+      <nav className='mb-6 flex flex-wrap items-center gap-1.5 text-sm text-main'>
+        <Link href='/' className='transition-colors hover:text-main'>
           Home
         </Link>
         <ChevronRight className='h-3.5 w-3.5' />
         <Link
           href={`/search?category=${product.categoryName}`}
-          className='transition-colors hover:text-primary'
+          className='transition-colors hover:text-main'
         >
           {product.categoryName}
         </Link>
         <ChevronRight className='h-3.5 w-3.5' />
-        <span className='max-w-[220px] truncate font-medium text-foreground'>
+        <span className='max-w-[220px] truncate font-medium text-main'>
           {product.name}
         </span>
       </nav>
@@ -118,7 +118,7 @@ export default async function ProductDetails(props: {
       <div className='grid grid-cols-1 items-start gap-8 lg:grid-cols-2 lg:gap-12'>
         <div className='lg:sticky lg:top-24'>
           <AddToWishlist
-            className='absolute right-4 top-4 z-10 rounded-full bg-background p-2 text-muted-foreground transition-colors hover:text-primary'
+            className='absolute right-4 top-4 z-10 rounded-full bg-gray-light p-2 text-main transition-colors hover:text-main'
             item={{
               _id: product._id,
               name: product.name,
@@ -132,20 +132,16 @@ export default async function ProductDetails(props: {
         </div>
 
         <div>
-          <Card className='overflow-hidden rounded-3xl border-transparent bg-white '>
+          <Card className='overflow-hidden rounded-3xl border-transparent bg-light '>
             <CardContent className='space-y-6 p-6 lg:p-8'>
               {isDeal && (
-                <span className='inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#344c35] to-[#5c7d5d] px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-[0.14em] text-white '>
+                <span className='inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-main to-oranges px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-[0.14em] text-light '>
                   <Sparkles className='h-3 w-3' />
                   Today&apos;s Deal
                 </span>
               )}
               <div>
-                <p className='text-xs font-bold uppercase tracking-[0.18em] text-gold'>
-                  {product.brand}
-                </p>
-
-                <h1 className='mt-1.5 text-xl font-semibold leading-tight '>
+                <h1 className='text-xl font-semibold leading-tight '>
                   {product.name}
                 </h1>
                 <div className='mt-3'>
@@ -169,7 +165,7 @@ export default async function ProductDetails(props: {
                     forListing={false}
                   />
                   {stockStatus.show && (
-                    <span className='inline-flex items-center gap-2 rounded-full bg-destructive/10 px-3.5 py-1.5 text-sm font-semibold text-destructive'>
+                    <span className='inline-flex items-center gap-2 rounded-full bg-red-600/10 px-3.5 py-1.5 text-sm font-semibold text-red-600'>
                       <span
                         className={`h-2 w-2 rounded-circle ${stockStatus.dot} ${
                           inStock ? 'animate-pulse' : ''
@@ -210,18 +206,18 @@ export default async function ProductDetails(props: {
 
               <div className='space-y-2 '>
                 <div className='flex items-center gap-3'>
-                  <span className='flex h-9 w-9 shrink-0 items-center justify-center rounded-circle bg-gold/15 text-gold'>
+                  <span className='flex h-9 w-9 shrink-0 items-center justify-center rounded-circle bg-oranges/15 text-oranges'>
                     <PackageCheck className='h-4 w-4' />
                   </span>
                   <div>
                     <h3 className='font-bold tracking-tight'>Product Details</h3>
-                    <p className='text-xs text-muted-foreground'>
+                    <p className='text-xs text-main'>
                       Everything you need to know
                     </p>
                   </div>
                 </div>
 
-                <div className='text-sm leading-6 text-muted-foreground lg:text-[15px] lg:leading-7'>
+                <div className='text-sm leading-6 text-main lg:text-[15px] lg:leading-7'>
                   <TiptapContent html={product.description} />
                 </div>
 
@@ -233,14 +229,14 @@ export default async function ProductDetails(props: {
                     key={title}
                     className='flex items-start gap-3 p-2'
                   >
-                    <span className='flex h-9 w-9 shrink-0 items-center justify-center rounded-circle bg-gold/15 text-gold'>
+                    <span className='flex h-9 w-9 shrink-0 items-center justify-center rounded-circle bg-oranges/15 text-oranges'>
                       <Icon className='h-4 w-4' />
                     </span>
                     <div>
                       <p className='text-sm font-semibold leading-tight'>
                         {title}
                       </p>
-                      <p className='mt-0.5 text-xs text-muted-foreground'>
+                      <p className='mt-0.5 text-xs text-main'>
                         {sub}
                       </p>
                     </div>

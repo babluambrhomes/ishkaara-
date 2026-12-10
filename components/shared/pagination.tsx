@@ -105,7 +105,7 @@ const Pagination = ({
 
       {getPageNumbers(current, totalPages).map((p, i) =>
         p === '...' ? (
-          <span key={`ellipsis-${i}`} className='px-0.5 text-sm text-muted-foreground'>
+          <span key={`ellipsis-${i}`} className='px-0.5 text-sm text-main'>
             …
           </span>
         ) : (
@@ -138,7 +138,7 @@ const Pagination = ({
         <ChevronsRight />
       </IconButton>
 
-      <span className='ml-2 text-sm text-muted-foreground'>
+      <span className='ml-2 text-sm text-main'>
         Page {current} of {totalPages}
       </span>
     </nav>

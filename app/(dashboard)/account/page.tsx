@@ -88,7 +88,7 @@ export default async function AccountPage() {
           <div className='mb-2'>
             <h1 className='text-3xl font-bold tracking-tight'>{PAGE_TITLE}</h1>
           </div>
-          <p className='text-sm text-muted-foreground'>
+          <p className='text-sm text-main'>
             {user?.name
               ? `Welcome back, ${user.name}`
               : session?.user?.name
@@ -99,7 +99,7 @@ export default async function AccountPage() {
       {isStaff && (
           <Link
             href='/workspace/overview'
-            className='inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground  transition-all '
+            className='inline-flex items-center gap-2 rounded-full bg-main px-4 py-2 text-sm font-semibold text-light  transition-all '
           >
             <ShieldCheck className='h-4 w-4' />
             Workspace
@@ -108,11 +108,11 @@ export default async function AccountPage() {
       </div>
 
       {session?.user && (
-        <Card className='mb-8 overflow-hidden rounded-3xl border-border/60 bg-white '>
-          <div className='h-14 bg-gradient-to-r from-primary via-[#344c35] to-gold' />
+        <Card className='mb-8 overflow-hidden rounded-3xl border-main/60 bg-light '>
+          <div className='h-14 bg-gradient-to-r from-main via-dark to-oranges' />
           <CardContent className='flex flex-wrap items-center justify-between gap-4 px-6 pb-6 pt-0'>
             <div className='flex items-center gap-4'>
-              <span className='-mt-7 flex h-16 w-16 items-center justify-center rounded-2xl border-4 border-background bg-white text-2xl font-bold text-primary '>
+              <span className='-mt-7 flex h-16 w-16 items-center justify-center rounded-2xl border-4 border-gray-light bg-light text-2xl font-bold text-main '>
                 {(user?.name || session.user.name || 'U').charAt(0).toUpperCase()}
               </span>
               <div className='min-w-0'>
@@ -121,13 +121,13 @@ export default async function AccountPage() {
                     {user?.name || session.user.name}
                   </h2>
                   {isStaff && (
-                    <span className='inline-flex items-center gap-1 rounded-full bg-gold/15 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide text-gold'>
+                    <span className='inline-flex items-center gap-1 rounded-full bg-oranges/15 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide text-oranges'>
                       <BadgeCheck className='h-3 w-3' />
                       {session.user.role}
                     </span>
                   )}
                 </div>
-                <div className='mt-1.5 flex flex-col gap-1 text-sm text-muted-foreground sm:flex-row sm:items-center sm:gap-4'>
+                <div className='mt-1.5 flex flex-col gap-1 text-sm text-main sm:flex-row sm:items-center sm:gap-4'>
                   <span className='flex items-center gap-1.5'>
                     <Mail className='h-3.5 w-3.5' />
                     {user?.email || session.user.email || 'No email set'}
@@ -142,7 +142,7 @@ export default async function AccountPage() {
             <Button
               asChild
               variant='outline'
-              className='h-10 rounded-full border-primary/30 px-5 text-primary hover:bg-primary hover:text-primary-foreground'
+              className='h-10 rounded-full border-main/30 px-5 text-main hover:bg-main hover:text-light'
             >
               <Link href='/account/profile'>
                 <Pencil className='h-4 w-4' />
@@ -156,18 +156,18 @@ export default async function AccountPage() {
       <div className='grid grid-cols-2 gap-4 sm:grid-cols-4'>
         {accountLinks.map(({ href, icon: Icon, title, desc }) => (
           <Link key={title} href={href} className='group'>
-            <Card className='h-full overflow-hidden rounded-3xl border-border/60 bg-white transition-all group-hover:-translate-y-1 group-hover:border-primary/30 '>
+            <Card className='h-full overflow-hidden rounded-3xl border-main/60 bg-light transition-all group-hover:-translate-y-1 group-hover:border-main/30 '>
               <CardContent className='flex h-full flex-col items-start gap-4 p-1 sm:p-6'>
-                <span className='flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-primary to-gold text-white '>
+                <span className='flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-main to-oranges text-light '>
                   <Icon className='h-6 w-6' />
                 </span>
                 <div>
                   <h2 className='text-lg font-bold tracking-tight'>{title}</h2>
-                  <p className='mt-1 text-sm leading-6 text-muted-foreground'>
+                  <p className='mt-1 text-sm leading-6 text-main'>
                     {desc}
                   </p>
                 </div>
-                <span className='mt-auto inline-flex items-center gap-1.5 text-sm font-semibold text-primary'>
+                <span className='mt-auto inline-flex items-center gap-1.5 text-sm font-semibold text-main'>
                   Open
                   <ArrowRight className='h-4 w-4 transition-transform group-hover:translate-x-1' />
                 </span>
@@ -178,14 +178,14 @@ export default async function AccountPage() {
       </div>
 
       {isStaff && (
-        <section className='mt-8 rounded-3xl border border-border/60 bg-white p-6 '>
+        <section className='mt-8 rounded-3xl border border-main/60 bg-light p-6 '>
           <div className='mb-4 flex items-center gap-3'>
-            <span className='flex h-9 w-9 items-center justify-center rounded-xl bg-primary/5 text-primary'>
+            <span className='flex h-9 w-9 items-center justify-center rounded-xl bg-main/5 text-main'>
               <ShieldCheck className='h-5 w-5' />
             </span>
             <div>
               <h2 className='font-bold tracking-tight'>Workspace</h2>
-              <p className='text-xs text-muted-foreground'>
+              <p className='text-xs text-main'>
                 Manage your store
               </p>
             </div>
@@ -195,7 +195,7 @@ export default async function AccountPage() {
               <Link
                 key={label}
                 href={href}
-                className='inline-flex items-center gap-2 rounded-full border border-border bg-background px-4 py-2 text-sm font-medium text-foreground transition-all hover:border-primary/40 hover:bg-primary/5 hover:text-primary'
+                className='inline-flex items-center gap-2 rounded-full border border-main bg-gray-light px-4 py-2 text-sm font-medium text-main transition-all hover:border-main/40 hover:bg-main/5 hover:text-main'
               >
                 <Icon className='h-4 w-4' />
                 {label}
@@ -206,21 +206,21 @@ export default async function AccountPage() {
       )}
 
       {session?.user && (
-        <section className='mt-8 flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-dashed border-border bg-white px-6 py-5'>
+        <section className='mt-8 flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-dashed border-main bg-light px-6 py-5'>
           <div>
             <p className='text-sm'>
               Signed in as{' '}
-              <span className='font-semibold text-foreground'>
+              <span className='font-semibold text-main'>
                 {session.user.name}
               </span>
             </p>
-            <p className='text-xs text-muted-foreground'>{session.user.email}</p>
+            <p className='text-xs text-main'>{session.user.email}</p>
           </div>
           <form action={SignOut}>
             <Button
               type='submit'
               variant='outline'
-              className='h-10 rounded-full border-destructive/30 px-5 text-sm font-semibold text-destructive hover:bg-destructive/10 hover:text-destructive'
+              className='h-10 rounded-full border-red-600/30 px-5 text-sm font-semibold text-red-600 hover:bg-red-600/10 hover:text-red-600'
             >
               <LogOut className='h-4 w-4' />
               Logout

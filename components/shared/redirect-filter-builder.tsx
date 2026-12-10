@@ -55,7 +55,7 @@ export function RedirectFilterBuilder({
     onChangeRef.current = onChange
   }, [onChange])
 
-  const { categories, brands, tags, sizes, priceBounds, loading } =
+  const { categories, tags, sizes, priceBounds, loading } =
     useSearchFilterOptions(builder.category)
 
   const rangeMax =
@@ -95,29 +95,27 @@ export function RedirectFilterBuilder({
     setIsCustom(!isSearchUrl(value))
   }, [value])
 
-  // Brands, sizes and tags are scoped to the chosen category, so a value that
-  // no longer exists in that category would produce a dead link.
+  // Sizes and tags are scoped to the chosen category, so a value that no longer
+  // exists in that category would produce a dead link.
   useEffect(() => {
     if (loading) return
-    const invalidBrand = builder.brand !== ALL && !brands.includes(builder.brand)
     const invalidSize = builder.size !== ALL && !sizes.includes(builder.size)
     const invalidTag =
       builder.tag !== ALL && !tags.some((t) => toSlug(t) === builder.tag)
-    if (!invalidBrand && !invalidSize && !invalidTag) return
+    if (!invalidSize && !invalidTag) return
     const next = {
       ...builder,
-      brand: invalidBrand ? ALL : builder.brand,
       size: invalidSize ? ALL : builder.size,
       tag: invalidTag ? ALL : builder.tag,
     }
     setBuilder(next)
     emit(buildSearchUrl(next))
-  }, [brands, sizes, tags, loading, builder, emit])
+  }, [sizes, tags, loading, builder, emit])
 
   const update = (key: keyof BuilderState, v: string) => {
     let next = { ...builder, [key]: v }
     if (key === 'category' && v !== builder.category) {
-      next = { ...next, brand: ALL, size: ALL, tag: ALL }
+      next = { ...next, size: ALL, tag: ALL }
     }
     setBuilder(next)
     setIsCustom(false)
@@ -157,23 +155,6 @@ export function RedirectFilterBuilder({
             {categories.map((c) => (
               <SelectItem key={c} value={c}>
                 {c}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-
-        <Select
-          value={builder.brand}
-          onValueChange={(v) => update('brand', v)}
-        >
-          <SelectTrigger className='h-9'>
-            <SelectValue placeholder='Brand' />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value={ALL}>Any brand</SelectItem>
-            {brands.map((b) => (
-              <SelectItem key={b} value={b}>
-                {b}
               </SelectItem>
             ))}
           </SelectContent>
@@ -263,7 +244,7 @@ export function RedirectFilterBuilder({
             }}
             onBlur={(e) => commitPrice(Number(e.target.value), priceRange.hi)}
           />
-          <span className='text-sm text-muted-foreground'>to</span>
+          <span className='text-sm text-main'>to</span>
           <Input
             type='number'
             min={priceBounds.min}
@@ -279,7 +260,7 @@ export function RedirectFilterBuilder({
             }}
             onBlur={(e) => commitPrice(priceRange.lo, Number(e.target.value))}
           />
-          <span className='shrink-0 text-xs text-muted-foreground'>
+          <span className='shrink-0 text-xs text-main'>
             {formatCurrency(priceBounds.min)} – {formatCurrency(rangeMax)}
           </span>
         </div>
@@ -298,7 +279,7 @@ export function RedirectFilterBuilder({
             href={value}
             target='_blank'
             rel='noopener noreferrer'
-            className='inline-flex items-center gap-1 text-xs text-primary hover:underline'
+            className='inline-flex items-center gap-1 text-xs text-main hover:underline'
           >
             <ExternalLink className='h-3 w-3' />
             Preview: {value}

@@ -1,6 +1,7 @@
 'use client'
 
 import { Heart } from 'lucide-react'
+import Image from 'next/image'
 import { useRouter } from 'next/navigation'
 import useIsMounted from '@/hooks/use-is-mounted'
 import { useToast } from '@/hooks/use-toast'
@@ -10,9 +11,11 @@ import { cn } from '@/lib/utils'
 export default function AddToWishlist({
   item,
   className,
+  imageIcon = false,
 }: {
   item: WishlistItem
   className?: string
+  imageIcon?: boolean
 }) {
   const isMounted = useIsMounted()
   const router = useRouter()
@@ -54,7 +57,20 @@ export default function AddToWishlist({
           className
         )}
       >
-        <Heart className={cn('h-5 w-5', active && 'fill-current')} />
+        {imageIcon ? (
+          <Image
+            src='/product/heart.png'
+            alt=''
+            width={20}
+            height={20}
+            className={cn(
+              'h-5 w-5 object-contain transition-opacity',
+              active ? 'opacity-100' : 'opacity-60'
+            )}
+          />
+        ) : (
+          <Heart className={cn('h-5 w-5', active && 'fill-current')} />
+        )}
       </button>
   )
 }

@@ -36,7 +36,7 @@ export function CalendarDateRangePicker({
             variant={'outline'}
             className={cn(
               'justify-start text-left font-normal',
-              !calendarDate && 'text-muted-foreground'
+              !calendarDate && 'text-main'
             )}
           >
             <CalendarIcon className='mr-0 h-4 w-4' />

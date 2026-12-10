@@ -11,7 +11,6 @@ type FilterParams = {
   q?: string
   category?: string
   tag?: string
-  brand?: string
   price?: string
   rating?: string
   sort?: string
@@ -19,7 +18,7 @@ type FilterParams = {
 }
 
 const THUMB_CLASSES =
-  '[&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-primary [&::-webkit-slider-thumb]:bg-background [&::-webkit-slider-thumb]:shadow-md [&::-webkit-slider-thumb]:cursor-pointer [&::-moz-range-thumb]:pointer-events-auto [&::-moz-range-thumb]:appearance-none [&::-moz-range-thumb]:h-4 [&::-moz-range-thumb]:w-4 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-primary [&::-moz-range-thumb]:bg-background [&::-moz-range-thumb]:shadow-md [&::-moz-range-thumb]:cursor-pointer'
+  '[&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-main [&::-webkit-slider-thumb]:bg-gray-light [&::-webkit-slider-thumb]:shadow-md [&::-webkit-slider-thumb]:cursor-pointer [&::-moz-range-thumb]:pointer-events-auto [&::-moz-range-thumb]:appearance-none [&::-moz-range-thumb]:h-4 [&::-moz-range-thumb]:w-4 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-main [&::-moz-range-thumb]:bg-gray-light [&::-moz-range-thumb]:shadow-md [&::-moz-range-thumb]:cursor-pointer'
 
 export default function PriceRangeFilter({
   min,
@@ -84,7 +83,7 @@ export default function PriceRangeFilter({
   return (
     <div>
       <div className='mb-3 flex items-center justify-between'>
-        <span className='text-sm font-medium text-foreground'>
+        <span className='text-sm font-medium text-main'>
           {formatCurrency(lo)} &ndash; {formatCurrency(hi)}
         </span>
         {value !== 'all' && (
@@ -92,7 +91,7 @@ export default function PriceRangeFilter({
             variant='ghost'
             size='sm'
             onClick={reset}
-            className='h-6 gap-1 px-2 text-xs text-muted-foreground'
+            className='h-6 gap-1 px-2 text-xs text-main'
           >
             {isPending ? (
               <Loader2 className='h-3 w-3 animate-spin' />
@@ -105,9 +104,9 @@ export default function PriceRangeFilter({
       </div>
 
       <div className='relative h-8 select-none'>
-        <div className='absolute top-1/2 h-1.5 w-full -translate-y-1/2 rounded-full bg-muted' />
+        <div className='absolute top-1/2 h-1.5 w-full -translate-y-1/2 rounded-full bg-secondary' />
         <div
-          className='absolute top-1/2 h-1.5 -translate-y-1/2 rounded-full bg-primary'
+          className='absolute top-1/2 h-1.5 -translate-y-1/2 rounded-full bg-main'
           style={{ left: `${loPct}%`, right: `${100 - hiPct}%` }}
         />
         <input
@@ -136,7 +135,7 @@ export default function PriceRangeFilter({
         />
       </div>
 
-      <div className='mt-1 flex justify-between text-xs text-muted-foreground'>
+      <div className='mt-1 flex justify-between text-xs text-main'>
         <span>{formatCurrency(min)}</span>
         <span>{formatCurrency(rangeMax)}</span>
       </div>

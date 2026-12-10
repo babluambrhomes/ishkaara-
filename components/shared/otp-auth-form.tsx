@@ -29,10 +29,10 @@ function TermsNotice() {
   return (
     <div className='text-sm'>
       By signing in, you agree to {site.name}&apos;s{' '}
-      <Link className='underline hover:text-primary' href='/terms-and-conditions'>
+      <Link className='underline hover:text-main' href='/terms-and-conditions'>
         Conditions of Use </Link>
       and {'  '}
-      <Link className='underline hover:text-primary' href='/privacy-policy'>
+      <Link className='underline hover:text-main' href='/privacy-policy'>
         Privacy Notice
       </Link>
     </div>
@@ -147,9 +147,9 @@ function OtpStep({
     <Form {...form}>
       <form onSubmit={handleSubmit(onOtpSubmit)}>
         <div className='space-y-6'>
-          <div className='rounded-md border border-dashed border-primary/40 bg-primary/5 px-4 py-3 text-sm'>
+          <div className='rounded-md border border-dashed border-main/40 bg-main/5 px-4 py-3 text-sm'>
             <p className='font-medium'>Verification code sent to {phone}</p>
-            <p className='mt-1 text-muted-foreground'>
+            <p className='mt-1 text-main'>
               Demo OTP: <span className='font-semibold'>{sentOtp}</span>
             </p>
           </div>

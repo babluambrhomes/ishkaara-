@@ -44,11 +44,11 @@ export default function SearchBox({
   return (
     <form onSubmit={handleSubmit(onSubmit)} className='flex w-full gap-2'>
       <div className='relative flex-1'>
-        <Search className='pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground' />
+        <Search className='pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-main' />
         <Input
           {...register('q')}
           placeholder={placeholder}
-          className='h-12 rounded-full border-border/70 bg-white pl-11 '
+          className='h-12 rounded-full border-main/70 bg-light pl-11 '
         />
       </div>
       <Button type='submit' size='lg' className='h-12 rounded-full px-7'>

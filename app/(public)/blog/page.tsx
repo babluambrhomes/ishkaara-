@@ -38,9 +38,9 @@ export default async function BlogPage(props: {
   return (
     <div>
       {/* Hero / header band */}
-      <div className='border-b border-border/60 bg-gradient-to-br from-primary/[0.08] via-background to-gold/[0.12]'>
+      <div className='border-b border-main/60 bg-gradient-to-br from-main/[0.08] via-gray-light to-oranges/[0.12]'>
         <div className='px-3 py-8 '>
-          <p className='mb-1 text-xs font-semibold uppercase tracking-[0.2em] text-gold'>
+          <p className='mb-1 text-xs font-semibold uppercase tracking-[0.2em] text-oranges'>
             The Lemon Fashion Journal
           </p>
           <h1 className='premium-title text-3xl font-bold tracking-tight lg:text-4xl'>
@@ -48,7 +48,7 @@ export default async function BlogPage(props: {
               ? `${category} Stories`
               : 'Style, Beauty & Shopping Guides'}
           </h1>
-          <p className='mt-3 max-w-2xl text-muted-foreground'>
+          <p className='mt-3 max-w-2xl text-main'>
             Trend reports, beauty routines, and thoughtful shopping tips —
             curated by the Lemon Fashion team.
           </p>
@@ -87,12 +87,12 @@ export default async function BlogPage(props: {
         {/* Toolbar */}
         <div className='mb-6 flex items-center justify-between gap-3'>
           {totalPosts > 0 ? (
-            <p className='text-sm text-muted-foreground'>
+            <p className='text-sm text-main'>
               Showing {from}&ndash;{to} of {totalPosts}{' '}
               {totalPosts === 1 ? 'story' : 'stories'}
             </p>
           ) : (
-            <p className='text-sm text-muted-foreground'>No stories found</p>
+            <p className='text-sm text-main'>No stories found</p>
           )}
           {category !== 'all' && (
             <Button asChild variant='ghost' size='sm'>
@@ -108,7 +108,7 @@ export default async function BlogPage(props: {
               {posts.map((post) => (
                 <Card
                   key={post._id}
-                  className='group overflow-hidden rounded-2xl border-border/60  transition-all duration-300 '
+                  className='group overflow-hidden rounded-2xl border-main/60  transition-all duration-300 '
                 >
                   <Link href={`/blog/${post.slug}`} className='block'>
                     <div className='relative aspect-[16/10] overflow-hidden'>
@@ -126,21 +126,21 @@ export default async function BlogPage(props: {
                     <div className='mb-2 flex items-center gap-2 text-xs'>
                       <Badge
                         variant='outline'
-                        className='rounded-full border-gold/40 px-2.5 py-0.5 text-gold'
+                        className='rounded-full border-oranges/40 px-2.5 py-0.5 text-oranges'
                       >
                         {post.categoryName}
                       </Badge>
-                      <span className='text-muted-foreground'>
+                      <span className='text-main'>
                         {formatDateTime(new Date(post.date)).dateOnly}
                       </span>
                     </div>
                     <Link
                       href={`/blog/${post.slug}`}
-                      className='text-xl font-bold line-clamp-1 leading-snug tracking-tight hover:text-primary'
+                      className='text-xl font-bold line-clamp-1 leading-snug tracking-tight hover:text-main'
                     >
                       {post.title}
                     </Link>
-                    <p className='mt-2 line-clamp-2 text-sm text-muted-foreground'>
+                    <p className='mt-2 line-clamp-2 text-sm text-main'>
                       {stripHtml(post.excerpt)}
                     </p>
                     <Link
@@ -159,9 +159,9 @@ export default async function BlogPage(props: {
             </div>
           </>
         ) : (
-          <div className='rounded-2xl border border-dashed border-border/70 py-20 text-center'>
+          <div className='rounded-2xl border border-dashed border-main/70 py-20 text-center'>
             <h3 className='text-lg font-semibold'>No stories here yet</h3>
-            <p className='mt-1 text-sm text-muted-foreground'>
+            <p className='mt-1 text-sm text-main'>
               Check back soon or explore another category.
             </p>
           </div>

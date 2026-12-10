@@ -1,7 +1,6 @@
 import { z } from 'zod'
 import { formatNumberWithDecimal } from './utils'
 import { USER_ROLES } from './roles'
-import { HOME_LAYOUT_TYPES } from './home-layout-types'
 
 // Common
 const MongoId = z
@@ -50,7 +49,6 @@ export const ProductInputSchema = z.object({
   name: z.string().min(3, 'Name must be at least 3 characters'),
   slug: z.string().min(3, 'Slug must be at least 3 characters'),
   category: MongoId,
-  brand: z.string().min(1, 'Brand is required'),
   description: z.string().min(1, 'Description is required'),
   status: ContentStatusSchema.default('draft'),
   variants: z
@@ -388,36 +386,6 @@ export const HomeBannerInputSchema = z.object({
 })
 
 export const HomeBannerUpdateSchema = HomeBannerInputSchema.extend({
-  _id: z.string(),
-})
-
-// HOME LAYOUT
-const optionalText = (min: number, max: number, minMsg: string, maxMsg: string) =>
-  z.preprocess(
-    (v) => (v === '' || v === undefined ? undefined : v),
-    z.string().min(min, minMsg).max(max, maxMsg).optional()
-  )
-
-export const HomeLayoutSectionSchema = z.object({
-  name: optionalText(2, 60, 'Name must be at least 2 characters', 'Name must be at most 60 characters'),
-  imgurl: z.array(z.string()).default([]),
-  redirect: z
-    .string()
-    .min(1, 'Redirect is required')
-    .trim(),
-  details: z.string().max(300, 'Too long').optional(),
-})
-
-export const HomeLayoutInputSchema = z.object({
-  title: optionalText(2, 80, 'Title must be at least 2 characters', 'Title must be at most 80 characters'),
-  section: z.array(HomeLayoutSectionSchema).default([]),
-  redirect: z.string().trim().optional(),
-  order: z.coerce.number().int().min(0, 'Order must be at least 0').default(0),
-  details: z.string().max(300, 'Too long').optional(),
-  layout: z.enum([...HOME_LAYOUT_TYPES]).default('grid'),
-})
-
-export const HomeLayoutUpdateSchema = HomeLayoutInputSchema.extend({
   _id: z.string(),
 })
 

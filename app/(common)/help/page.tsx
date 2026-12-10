@@ -134,15 +134,15 @@ export default async function HelpPage() {
   return (
     <div className='w-full'>
       {/* Hero with search */}
-      <section className='border-b border-border/60 bg-gradient-to-br from-primary/[0.08] via-background to-gold/[0.12]'>
+      <section className='border-b border-main/60 bg-gradient-to-br from-main/[0.08] via-gray-light to-oranges/[0.12]'>
         <div className='mx-auto max-w-4xl px-4 py-12 md:px-8 md:py-16'>
-          <p className='text-center text-xs font-semibold uppercase tracking-[0.28em] text-gold'>
+          <p className='text-center text-xs font-semibold uppercase tracking-[0.28em] text-oranges'>
             We&apos;re here to help
           </p>
           <h1 className='premium-title w-full mt-2 text-center text-3xl font-bold tracking-tight md:text-4xl'>
             Help Center
           </h1>
-          <p className='mx-auto mt-3 max-w-2xl text-center text-muted-foreground md:text-lg'>
+          <p className='mx-auto mt-3 max-w-2xl text-center text-main md:text-lg'>
             Answers about orders, shipping, returns, payments and your account.
             Search a topic below or browse by category.
           </p>
@@ -153,7 +153,7 @@ export default async function HelpPage() {
       {/* Categories */}
       <section className='mx-auto max-w-6xl px-4 py-12 md:px-8'>
         <h2 className='premium-title text-xl md:text-2xl'>Browse by topic</h2>
-        <p className='mt-2 text-sm text-muted-foreground'>
+        <p className='mt-2 text-sm text-main'>
           Pick a category to jump straight to the help you need.
         </p>
 
@@ -162,18 +162,18 @@ export default async function HelpPage() {
             <Link
               key={title}
               href={href}
-              className='group card-hover flex h-full flex-col border border-border/60 bg-card p-6 shadow-soft hover:border-primary/30'
+              className='group card-hover flex h-full flex-col border border-main/60 bg-secondary p-6 shadow-soft hover:border-main/30'
             >
-              <span className='flex h-12 w-12 items-center justify-center rounded-circle bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-white'>
+              <span className='flex h-12 w-12 items-center justify-center rounded-circle bg-main/10 text-main transition-colors group-hover:bg-main group-hover:text-light'>
                 <Icon className='h-6 w-6' />
               </span>
               <h3 className='mt-4 text-base font-bold tracking-tight'>
                 {title}
               </h3>
-              <p className='mt-1.5 flex-1 text-sm leading-relaxed text-muted-foreground'>
+              <p className='mt-1.5 flex-1 text-sm leading-relaxed text-main'>
                 {text}
               </p>
-              <span className='mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary'>
+              <span className='mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-main'>
                 Learn more
                 <ArrowRight className='h-4 w-4 transition-transform group-hover:translate-x-0.5' />
               </span>
@@ -183,31 +183,31 @@ export default async function HelpPage() {
       </section>
 
       {/* Popular topics + steps */}
-      <section className='border-y border-border/60 bg-muted/30'>
+      <section className='border-y border-main/60 bg-secondary/30'>
         <div className='mx-auto grid max-w-6xl grid-cols-1 gap-10 px-4 py-12 md:px-8 lg:grid-cols-2 lg:gap-14 lg:py-16'>
           <div>
             <h2 className='premium-title text-xl md:text-2xl'>
               Popular questions
             </h2>
-            <p className='mt-2 text-sm text-muted-foreground'>
+            <p className='mt-2 text-sm text-main'>
               The questions our customers ask the most.
             </p>
-            <ul className='mt-6 divide-y divide-border/60 border border-border/60 bg-card'>
+            <ul className='mt-6 divide-y divide-main/60 border border-main/60 bg-secondary'>
               {popularTopics.map((topic) => (
                 <li key={topic.title}>
                   <Link
                     href={topic.href}
-                    className='flex items-center justify-between gap-4 px-5 py-4 transition-colors hover:bg-primary/5'
+                    className='flex items-center justify-between gap-4 px-5 py-4 transition-colors hover:bg-main/5'
                   >
                     <span>
                       <span className='block text-sm font-semibold'>
                         {topic.title}
                       </span>
-                      <span className='mt-0.5 block text-xs text-muted-foreground'>
+                      <span className='mt-0.5 block text-xs text-main'>
                         {topic.description}
                       </span>
                     </span>
-                    <ArrowRight className='h-4 w-4 shrink-0 text-gold' />
+                    <ArrowRight className='h-4 w-4 shrink-0 text-oranges' />
                   </Link>
                 </li>
               ))}
@@ -218,20 +218,20 @@ export default async function HelpPage() {
             <h2 className='premium-title text-xl md:text-2xl'>
               Getting started
             </h2>
-            <p className='mt-2 text-sm text-muted-foreground'>
+            <p className='mt-2 text-sm text-main'>
               New here? Here is how shopping works, start to finish.
             </p>
             <ol className='mt-6 space-y-5'>
               {steps.map((step, index) => (
                 <li key={step.title} className='flex gap-4'>
-                  <span className='flex h-9 w-9 shrink-0 items-center justify-center rounded-circle bg-primary font-display text-sm font-bold text-white'>
+                  <span className='flex h-9 w-9 shrink-0 items-center justify-center rounded-circle bg-main font-display text-sm font-bold text-light'>
                     {index + 1}
                   </span>
                   <div>
                     <h3 className='text-sm font-bold tracking-tight'>
                       {step.title}
                     </h3>
-                    <p className='mt-1 text-sm leading-relaxed text-muted-foreground'>
+                    <p className='mt-1 text-sm leading-relaxed text-main'>
                       {step.text}
                     </p>
                   </div>
@@ -244,22 +244,22 @@ export default async function HelpPage() {
 
       {/* Support CTA */}
       <section className='mx-auto max-w-6xl px-4 py-14 md:px-8'>
-        <div className='grid grid-cols-1 gap-8 border border-primary/20 bg-gradient-to-br from-primary to-[#243526] p-8 text-white md:grid-cols-2 md:items-center md:p-10'>
+        <div className='grid grid-cols-1 gap-8 border border-main/20 bg-gradient-to-br from-main to-dark p-8 text-light md:grid-cols-2 md:items-center md:p-10'>
           <div>
-            <p className='text-xs font-semibold uppercase tracking-[0.28em] text-gold'>
+            <p className='text-xs font-semibold uppercase tracking-[0.28em] text-oranges'>
               Need more help?
             </p>
             <h2 className='mt-2 text-2xl font-bold tracking-tight md:text-3xl'>
               Talk to our support team
             </h2>
-            <p className='mt-3 max-w-md text-white/80'>
+            <p className='mt-3 max-w-md text-light/80'>
               Can&apos;t find what you need? We respond to every message within
               24 hours on business days.
             </p>
             <Button
               asChild
               size='lg'
-              className='mt-6 rounded-circle bg-white px-7 text-white hover:bg-gold hover:text-[#0f0d0d]'
+              className='mt-6 rounded-circle bg-light px-7 text-main hover:bg-oranges hover:text-dark'
             >
               <Link href='/contact-us'>
                 <MessageSquareText className='h-4 w-4' />
@@ -271,13 +271,13 @@ export default async function HelpPage() {
           <div className='space-y-3'>
             <a
               href={`mailto:${email}`}
-              className='flex items-center gap-4 border border-white/15 bg-white/5 px-5 py-4 transition-colors hover:bg-white/10'
+              className='flex items-center gap-4 border border-light/15 bg-light/5 px-5 py-4 transition-colors hover:bg-light/10'
             >
-              <span className='flex h-11 w-11 shrink-0 items-center justify-center rounded-circle bg-white/10 text-gold'>
+              <span className='flex h-11 w-11 shrink-0 items-center justify-center rounded-circle bg-light/10 text-oranges'>
                 <Mail className='h-5 w-5' />
               </span>
               <span>
-                <span className='block text-xs font-semibold uppercase tracking-[0.16em] text-white/60'>
+                <span className='block text-xs font-semibold uppercase tracking-[0.16em] text-light/60'>
                   Email
                 </span>
                 <span className='block font-semibold'>{email}</span>
@@ -285,13 +285,13 @@ export default async function HelpPage() {
             </a>
             <a
               href={`tel:${phone}`}
-              className='flex items-center gap-4 border border-white/15 bg-white/5 px-5 py-4 transition-colors hover:bg-white/10'
+              className='flex items-center gap-4 border border-light/15 bg-light/5 px-5 py-4 transition-colors hover:bg-light/10'
             >
-              <span className='flex h-11 w-11 shrink-0 items-center justify-center rounded-circle bg-white/10 text-gold'>
+              <span className='flex h-11 w-11 shrink-0 items-center justify-center rounded-circle bg-light/10 text-oranges'>
                 <Phone className='h-5 w-5' />
               </span>
               <span>
-                <span className='block text-xs font-semibold uppercase tracking-[0.16em] text-white/60'>
+                <span className='block text-xs font-semibold uppercase tracking-[0.16em] text-light/60'>
                   Phone
                 </span>
                 <span className='block font-semibold'>{phone}</span>

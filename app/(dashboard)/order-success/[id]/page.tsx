@@ -39,8 +39,8 @@ export default async function OrderSuccessPage(props: {
 
   return (
     <div className='mx-auto max-w-2xl px-4 py-12 sm:px-6'>
-      <Card className='overflow-hidden rounded-3xl border-border/60 bg-white '>
-        <div className='h-2 bg-gradient-to-r from-primary via-[#344c35] to-gold' />
+      <Card className='overflow-hidden rounded-3xl border-main/60 bg-light '>
+        <div className='h-2 bg-gradient-to-r from-main via-dark to-oranges' />
         <CardContent className='flex flex-col items-center px-6 py-10 text-center'>
           <span className='flex h-20 w-20 items-center justify-center rounded-circle bg-emerald-50 text-emerald-600 ring-8 ring-emerald-50/60'>
             <CheckCircle2 className='h-11 w-11' />
@@ -48,41 +48,41 @@ export default async function OrderSuccessPage(props: {
           <h1 className='mt-6 text-2xl font-extrabold tracking-tight sm:text-3xl'>
             {isCod ? 'Order Confirmed!' : 'Payment Successful!'}
           </h1>
-          <p className='mt-2 max-w-md text-sm text-muted-foreground'>
+          <p className='mt-2 max-w-md text-sm text-main'>
             {isCod
               ? 'Thank you for your order. Please keep the exact amount ready for cash on delivery.'
               : 'Your payment was received and your order is confirmed. We are now processing it.'}
           </p>
 
           <div className='mt-6 flex flex-wrap items-center justify-center gap-3'>
-            <span className='inline-flex items-center gap-2 rounded-full border border-border/60 bg-muted/40 px-3 py-1.5 text-sm font-semibold'>
-              <ShoppingBag className='h-4 w-4 text-primary' />
+            <span className='inline-flex items-center gap-2 rounded-full border border-main/60 bg-secondary/40 px-3 py-1.5 text-sm font-semibold'>
+              <ShoppingBag className='h-4 w-4 text-main' />
               {formatId(order._id)}
             </span>
-            <span className='inline-flex items-center gap-2 rounded-full border border-border/60 bg-muted/40 px-3 py-1.5 text-sm font-semibold'>
-              <CreditCard className='h-4 w-4 text-primary' />
+            <span className='inline-flex items-center gap-2 rounded-full border border-main/60 bg-secondary/40 px-3 py-1.5 text-sm font-semibold'>
+              <CreditCard className='h-4 w-4 text-main' />
               {order.payment.method}
             </span>
           </div>
         </CardContent>
 
-        <div className='border-t border-border/60 bg-muted/20 px-6 py-6'>
+        <div className='border-t border-main/60 bg-secondary/20 px-6 py-6'>
           <div className='flex items-center justify-between gap-4'>
             <OrderItemImages items={order.items} />
-            <span className='text-sm text-muted-foreground'>
+            <span className='text-sm text-main'>
               {itemCount} {itemCount === 1 ? 'item' : 'items'}
             </span>
           </div>
 
           <dl className='mt-6 space-y-3 text-sm'>
             <div className='flex items-center justify-between'>
-              <dt className='text-muted-foreground'>Order date</dt>
+              <dt className='text-main'>Order date</dt>
               <dd className='font-semibold'>
                 {formatDateTime(order.createdAt!).dateTime}
               </dd>
             </div>
             <div className='flex items-center justify-between'>
-              <dt className='flex items-center gap-1.5 text-muted-foreground'>
+              <dt className='flex items-center gap-1.5 text-main'>
                 <Truck className='h-4 w-4' />
                 Expected delivery
               </dt>
@@ -90,9 +90,9 @@ export default async function OrderSuccessPage(props: {
                 {formatDateTime(order.expectedDeliveryDate).dateOnly}
               </dd>
             </div>
-            <div className='flex items-center justify-between border-t border-border/60 pt-3'>
+            <div className='flex items-center justify-between border-t border-main/60 pt-3'>
               <dt className='font-bold'>Total</dt>
-              <dd className='text-base font-bold text-primary'>
+              <dd className='text-base font-bold text-main'>
                 <ProductPrice price={order.totalPrice} plain />
               </dd>
             </div>

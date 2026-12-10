@@ -72,11 +72,11 @@ function TableOfContents({
   return (
     <nav
       aria-label='Table of contents'
-      className={cn('rounded-2xl border border-border/60 bg-background p-4 ', className)}
+      className={cn('rounded-2xl border border-main/60 bg-gray-light p-4 ', className)}
     >
-      <div className='mb-3 flex items-center gap-2 border-b border-border/50 pb-3'>
-        <ListOrdered className='h-4 w-4 text-gold' />
-        <span className='text-xs font-bold uppercase tracking-[0.16em] text-primary'>
+      <div className='mb-3 flex items-center gap-2 border-b border-main/50 pb-3'>
+        <ListOrdered className='h-4 w-4 text-oranges' />
+        <span className='text-xs font-bold uppercase tracking-[0.16em] text-main'>
           {title}
         </span>
       </div>
@@ -91,8 +91,8 @@ function TableOfContents({
                 heading.level === 3 && 'pl-5',
                 heading.level >= 4 && 'pl-8',
                 activeSlug === heading.slug
-                  ? 'border-gold font-semibold text-primary'
-                  : 'border-transparent text-muted-foreground hover:border-border hover:text-primary'
+                  ? 'border-oranges font-semibold text-main'
+                  : 'border-transparent text-main hover:border-main hover:text-main'
               )}
             >
               {heading.text}

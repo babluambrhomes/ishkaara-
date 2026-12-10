@@ -22,11 +22,13 @@ export default function AddToCart({
   sizes = [],
   minimal = false,
   compact = false,
+  showBuyNow = true,
 }: {
   item: CartItem
   sizes?: string[]
   minimal?: boolean
   compact?: boolean
+  showBuyNow?: boolean
 }) {
   const router = useRouter()
   const { toast } = useToast()
@@ -119,8 +121,8 @@ export default function AddToCart({
               className={cn(
                 'inline-flex h-9 min-w-[44px] items-center justify-center rounded-full border-2 px-3.5 text-sm font-medium transition-all',
                 selectedSize === size
-                  ? 'border-primary bg-primary/5 text-primary'
-                  : 'border-border bg-white text-muted-foreground hover:border-primary/40 hover:text-foreground'
+                  ? 'border-main bg-main/5 text-main'
+                  : 'border-main bg-light text-main hover:border-main/40 hover:text-main'
               )}
             >
               {size}
@@ -128,7 +130,7 @@ export default function AddToCart({
           ))}
         </div>
         <Button
-          className='w-full rounded-full'
+          className='w-full rounded-full bg-none bg-dark text-light'
           disabled={!selectedSize}
           onClick={confirmFromDialog}
         >
@@ -145,27 +147,29 @@ export default function AddToCart({
           size='sm'
           aria-label='Add to Cart'
           onClick={addToCart}
-          className='flex-1 gap-1.5 rounded-full max-sm:flex-none'
+          className='flex-1 gap-1.5 rounded-full bg-none bg-dark text-light max-sm:flex-none'
         >
           <ShoppingCart className='h-4 w-4' />
           <span className='max-sm:hidden'>Add to Cart</span>
         </Button>
-        <Button
-          type='button'
-          size='sm'
-          variant='outline'
-          onClick={buyNow}
-          className='flex-1 gap-1.5 rounded-full border-gold/60 text-muted-foreground hover:bg-gold '
-        >
-          Buy Now
-        </Button>
+        {showBuyNow && (
+          <Button
+            type='button'
+            size='sm'
+            variant='outline'
+            onClick={buyNow}
+            className='flex-1 gap-1.5 rounded-full border-oranges/60 text-main hover:bg-oranges hover:text-dark '
+          >
+            Buy Now
+          </Button>
+        )}
       </div>
       <SizePrompt />
     </>
   ) : minimal ? (
     <>
       <Button
-        className='w-auto gap-1.5 rounded-full'
+        className='w-auto gap-1.5 rounded-full bg-none bg-dark text-light'
         onClick={addToCart}
       >
         <ShoppingCart className='h-4 w-4' />
@@ -182,11 +186,11 @@ export default function AddToCart({
             aria-label='Decrease quantity'
             disabled={quantity <= 1}
             onClick={decreaseQuantity}
-            className='flex h-11 w-11 shrink-0 items-center justify-center rounded-circle border border-border bg-background text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary disabled:opacity-40'
+            className='flex h-11 w-11 shrink-0 items-center justify-center rounded-circle border border-main bg-gray-light text-main transition-colors hover:border-main/40 hover:text-main disabled:opacity-40'
           >
             <Minus className='h-4 w-4' />
           </button>
-          <span className='w-8 text-center text-sm font-bold text-foreground'>
+          <span className='w-8 text-center text-sm font-bold text-main'>
             {quantity}
           </span>
           <button
@@ -194,7 +198,7 @@ export default function AddToCart({
             aria-label='Increase quantity'
             disabled={quantity >= item.countInStock}
             onClick={increaseQuantity}
-            className='flex h-11 w-11 shrink-0 items-center justify-center rounded-circle border border-border bg-background text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary disabled:opacity-40'
+            className='flex h-11 w-11 shrink-0 items-center justify-center rounded-circle border border-main bg-gray-light text-main transition-colors hover:border-main/40 hover:text-main disabled:opacity-40'
           >
             <Plus className='h-4 w-4' />
           </button>
@@ -202,7 +206,7 @@ export default function AddToCart({
             type='button'
             onClick={addToCart}
             disabled={item.countInStock <= 0}
-            className='h-11 flex-1 gap-2 rounded-full'
+            className='h-11 flex-1 gap-2 rounded-full bg-none bg-dark text-light'
           >
             <ShoppingCart className='h-4 w-4' />
             Add to Cart
@@ -212,7 +216,7 @@ export default function AddToCart({
           type='button'
           onClick={buyNow}
           disabled={item.countInStock <= 0}
-          className='h-11 w-full gap-2 rounded-full bg-gradient-to-r from-gold to-[#344c35] font-bold text-muted-foreground  transition-all  '
+          className='h-11 w-full gap-2 rounded-full bg-gradient-to-r from-oranges to-oranges font-bold text-dark transition-all hover:from-oranges hover:to-oranges'
         >
           <ShoppingBag className='h-4 w-4' />
           Buy Now

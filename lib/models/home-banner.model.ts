@@ -6,6 +6,7 @@ export type HomeBannerStatus = 'ACTIVE' | 'INACTIVE'
 export interface IHomeBanner extends Omit<Document, '_id'> {
   _id: string
   redirect: string
+  title: string | null
   bannerUrl: string
   bannerType: HomeBannerType
   status: HomeBannerStatus
@@ -16,9 +17,15 @@ export interface IHomeBanner extends Omit<Document, '_id'> {
 
 const homeBannerSchema = new Schema<IHomeBanner>(
   {
+    
     redirect: {
       type: String,
       required: true,
+      trim: true,
+    },
+    title: {
+      type: String,
+      default: null,
       trim: true,
     },
     bannerUrl: {

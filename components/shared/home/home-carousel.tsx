@@ -4,9 +4,7 @@ import * as React from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { Swiper, SwiperSlide, type SwiperClass } from 'swiper/react'
-import { Autoplay } from 'swiper/modules'
 import 'swiper/css'
-import { ArrowLeft, ArrowRight } from 'lucide-react'
 
 import { getImageUrl } from '@/lib/image-url'
 import { cn } from '@/lib/utils'
@@ -15,6 +13,7 @@ export type HeroBannerItem = {
   _id: string
   redirect: string
   bannerUrl: string
+  title?: string | null
 }
 
 export function HomeCarousel({ banners }: { banners: HeroBannerItem[] }) {
@@ -23,10 +22,12 @@ export function HomeCarousel({ banners }: { banners: HeroBannerItem[] }) {
 
   if (banners.length === 0) return null
 
+  console.log('banners', banners)
+
   return (
-    <div className='relative w-full mx-auto overflow-hidden rounded-2xl bg-white'>
+    <div className='relative w-full mx-auto overflow-hidden'>
       <Swiper
-        modules={[Autoplay]}
+        // modules={[Autoplay]}
         loop={banners.length > 1}
         autoplay={{
           delay: 3000,
@@ -45,7 +46,7 @@ export function HomeCarousel({ banners }: { banners: HeroBannerItem[] }) {
           return (
             <SwiperSlide key={banner._id}>
               <Link href={banner.redirect}>
-                <div className='relative flex h-[40vh] w-full items-center justify-center bg-gradient-to-r from-primary/[0.07] via-background to-gold/10 sm:h-[30vh] md:h-[60vh]'>
+                <div className='relative flex h-[40vh] w-full items-center justify-center bg-gradient-to-r from-main/[0.07] via-gray-light to-oranges/10 sm:h-[30vh] md:h-[60vh]'>
                   {image ? (
                     <Image
                       src={image}
@@ -56,19 +57,24 @@ export function HomeCarousel({ banners }: { banners: HeroBannerItem[] }) {
                       priority
                     />
                   ) : null}
+
+                     
                 </div>
+                <h1 className='absolute left-1/2 bottom-3 z-10 -translate-x-1/2 -translate-y-1/2 text-center text-xl font-bold text-light '>
+        {banners[current]?.title || 'The art of little things'}
+      </h1>
               </Link>
             </SwiperSlide>
           )
         })}
       </Swiper>
 
-      <div className='absolute bottom-4 right-3 z-10 flex items-center gap-2 md:right-6'>
+      {/* <div className='absolute bottom-4 right-3 z-10 flex items-center gap-2 md:right-6'>
         <button
           type='button'
           aria-label='Previous slide'
           onClick={() => swiperRef.current?.slidePrev()}
-          className='flex h-10 w-10 items-center justify-center rounded-circle bg-white/70 text-foreground backdrop-blur-sm transition-colors hover:bg-primary hover:text-primary-foreground'
+          className='flex h-10 w-10 items-center justify-center rounded-circle bg-light/70 text-main backdrop-blur-sm transition-colors hover:bg-main hover:text-light'
         >
           <ArrowLeft className='h-4 w-4' />
         </button>
@@ -76,14 +82,17 @@ export function HomeCarousel({ banners }: { banners: HeroBannerItem[] }) {
           type='button'
           aria-label='Next slide'
           onClick={() => swiperRef.current?.slideNext()}
-          className='flex h-10 w-10 items-center justify-center rounded-circle bg-white/70 text-foreground backdrop-blur-sm transition-colors hover:bg-primary hover:text-primary-foreground'
+          className='flex h-10 w-10 items-center justify-center rounded-circle bg-light/70 text-main backdrop-blur-sm transition-colors hover:bg-main hover:text-light'
         >
           <ArrowRight className='h-4 w-4' />
         </button>
-      </div>
+      </div> */}
+
+
+   
 
       {banners.length > 1 && (
-        <div className='absolute bottom-4 left-1/2 z-10 flex -translate-x-1/2 items-center gap-2'>
+        <div className='absolute bottom-4 right-10 z-10 flex -translate-x-1/2 items-center gap-2'>
           {banners.map((banner, index) => (
             <button
               key={banner._id}
@@ -93,8 +102,8 @@ export function HomeCarousel({ banners }: { banners: HeroBannerItem[] }) {
               className={cn(
                 'h-2 rounded-circle transition-all duration-300',
                 index === current
-                  ? 'w-6 bg-primary'
-                  : 'w-2 bg-white/70 hover:bg-white'
+                  ? 'w-6 bg-main'
+                  : 'w-2 bg-light/70 hover:bg-light'
               )}
             />
           ))}

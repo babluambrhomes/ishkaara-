@@ -92,10 +92,10 @@ const StepBadge = ({
   <span
     className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-circle text-sm font-bold transition-colors ${
       done
-        ? 'bg-primary text-white'
+        ? 'bg-main text-light'
         : active
-          ? 'bg-primary text-white'
-          : 'border border-border bg-muted text-muted-foreground'
+          ? 'bg-main text-light'
+          : 'border border-main bg-secondary text-main'
     }`}
   >
     {done ? <Check className='h-4 w-4' /> : step}
@@ -117,7 +117,7 @@ const StepHeading = ({
     <StepBadge step={step} done={done} active={active} />
     <h2 className='text-base font-bold md:text-lg'>{title}</h2>
     {done && (
-      <Badge className='rounded-full border-primary/20 bg-primary/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-primary hover:bg-primary/10'>
+      <Badge className='rounded-full border-main/20 bg-main/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-main hover:bg-main/10'>
         Done
       </Badge>
     )}
@@ -125,7 +125,7 @@ const StepHeading = ({
 )
 
 const SectionCard = ({ children }: { children: React.ReactNode }) => (
-  <section className='rounded-2xl border border-border/70 bg-card p-5  md:p-6'>
+  <section className='rounded-2xl border border-main/70 bg-secondary p-5  md:p-6'>
     {children}
   </section>
 )
@@ -138,7 +138,7 @@ const ItemThumb = ({
   className?: string
 }) => (
   <div
-    className={`relative ${className} shrink-0 overflow-hidden rounded-lg border border-border/60 bg-muted`}
+    className={`relative ${className} shrink-0 overflow-hidden rounded-lg border border-main/60 bg-secondary`}
   >
     <Image
       src={getImageUrl(item.image)}
@@ -413,14 +413,14 @@ const CheckoutForm = ({
         onSubmit={shippingAddressForm.handleSubmit(onSubmitShippingAddress)}
         className='mt-4 space-y-4'
       >
-        <div className='rounded-2xl border border-border/70 bg-background p-4 md:p-5'>
+        <div className='rounded-2xl border border-main/70 bg-gray-light p-4 md:p-5'>
           <div className='mb-4 flex items-center justify-between gap-3'>
             <p className='text-sm font-bold'>Add a new address</p>
             {onCancel && (
               <button
                 type='button'
                 onClick={onCancel}
-                className='inline-flex items-center gap-1 text-sm font-semibold text-muted-foreground hover:text-primary'
+                className='inline-flex items-center gap-1 text-sm font-semibold text-main hover:text-main'
               >
                 <ArrowLeft className='h-4 w-4' />
                 Back
@@ -549,22 +549,22 @@ const CheckoutForm = ({
       onClick={onClick}
       className={`flex w-full items-center gap-3 rounded-xl border px-4 py-3 text-left transition-all ${
         selected
-          ? 'border-primary bg-primary/5 ring-2 ring-primary/20'
-          : 'border-border hover:border-primary/40 hover:bg-muted/40'
+          ? 'border-main bg-main/5 ring-2 ring-main/20'
+          : 'border-main hover:border-main/40 hover:bg-secondary/40'
       }`}
     >
       <span
         className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-circle ${
           selected
-            ? 'bg-primary/10 text-primary'
-            : 'bg-muted text-muted-foreground'
+            ? 'bg-main/10 text-main'
+            : 'bg-secondary text-main'
         }`}
       >
         <CreditCard className='h-4 w-4' />
       </span>
       <span className='flex-1'>
         <span className='block text-sm font-bold'>{name}</span>
-        <span className='block text-xs text-muted-foreground'>
+        <span className='block text-xs text-main'>
           {commission > 0
             ? `${commission}% processing fee`
             : 'No extra charges'}
@@ -572,7 +572,7 @@ const CheckoutForm = ({
       </span>
       <span
         className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-circle border-2 ${
-          selected ? 'border-primary bg-primary text-white' : 'border-border'
+          selected ? 'border-main bg-main text-light' : 'border-main'
         }`}
       >
         {selected && <Check className='h-3 w-3' />}
@@ -594,38 +594,38 @@ const CheckoutForm = ({
       onClick={() => onSelect(address)}
       className={`flex flex-col rounded-xl border p-4 text-left transition-all ${
         selected
-          ? 'border-primary bg-primary/5 ring-2 ring-primary/20'
-          : 'border-border bg-card hover:border-primary/40'
+          ? 'border-main bg-main/5 ring-2 ring-main/20'
+          : 'border-main bg-secondary hover:border-main/40'
       }`}
     >
       <span className='flex items-center gap-2'>
         <MapPin
           className={`h-4 w-4 shrink-0 ${
-            selected ? 'text-primary' : 'text-muted-foreground'
+            selected ? 'text-main' : 'text-main'
           }`}
         />
         <span className='truncate text-sm font-bold'>{address.label}</span>
         {address.isDefault && (
-          <Badge className='rounded-full bg-gold px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white'>
+          <Badge className='rounded-full bg-oranges px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-light'>
             Default
           </Badge>
         )}
         <span
           className={`ml-auto flex h-5 w-5 shrink-0 items-center justify-center rounded-circle border-2 ${
-            selected ? 'border-primary bg-primary text-white' : 'border-border'
+            selected ? 'border-main bg-main text-light' : 'border-main'
           }`}
         >
           {selected && <Check className='h-3 w-3' />}
         </span>
       </span>
       <span className='mt-2 text-sm font-semibold'>{address.fullName}</span>
-      <span className='mt-0.5 text-xs text-muted-foreground'>
+      <span className='mt-0.5 text-xs text-main'>
         {address.street}
       </span>
-      <span className='text-xs text-muted-foreground'>
+      <span className='text-xs text-main'>
         {address.city}, {address.province} {address.postalCode}
       </span>
-      <span className='text-xs text-muted-foreground'>
+      <span className='text-xs text-main'>
         {address.country} · {address.phone}
       </span>
     </button>
@@ -633,7 +633,7 @@ const CheckoutForm = ({
 
   const OrderSummary = () => {
     return (
-    <div className='rounded-2xl border border-border/70 bg-card '>
+    <div className='rounded-2xl border border-main/70 bg-secondary '>
       <CardContent className='p-5'>
         <div className='mb-4 flex items-center justify-between'>
           <p className='text-base font-bold'>Order Summary</p>
@@ -651,18 +651,18 @@ const CheckoutForm = ({
             Your order qualifies for FREE Shipping
           </div>
         ) : (
-          <div className='mt-3 rounded-xl border border-border/60 bg-white p-3 '>
-            <p className='text-xs text-muted-foreground'>
+          <div className='mt-3 rounded-xl border border-main/60 bg-light p-3 '>
+            <p className='text-xs text-main'>
               Add{' '}
-              <span className='font-semibold text-gold'>
+              <span className='font-semibold text-oranges'>
                 <ProductPrice price={freeShippingGap} plain />
               </span>{' '}
               more to qualify for{' '}
               <span className='font-semibold'>FREE Shipping</span>
             </p>
-            <div className='mt-2 h-1.5 overflow-hidden rounded-full bg-muted'>
+            <div className='mt-2 h-1.5 overflow-hidden rounded-full bg-secondary'>
               <div
-                className='h-full rounded-full bg-gradient-to-r from-gold to-primary transition-all duration-500'
+                className='h-full rounded-full bg-gradient-to-r from-oranges to-main transition-all duration-500'
                 style={{ width: `${shippingProgress}%` }}
               />
             </div>
@@ -670,7 +670,7 @@ const CheckoutForm = ({
         )}
 
         {items.length > 0 && (
-          <div className='mt-3 space-y-3 rounded-xl border border-border/60 bg-white p-3 '>
+          <div className='mt-3 space-y-3 rounded-xl border border-main/60 bg-light p-3 '>
             {appliedCoupon ? (
               <div className='flex items-center justify-between gap-3'>
                 <div className='flex items-center gap-2'>
@@ -681,7 +681,7 @@ const CheckoutForm = ({
                     <p className='text-xs font-bold uppercase tracking-wide text-emerald-700'>
                       {appliedCoupon.code}
                     </p>
-                    <p className='text-[11px] text-muted-foreground'>
+                    <p className='text-[11px] text-main'>
                       {formatCurrency(appliedCoupon.value)} off applied
                     </p>
                   </div>
@@ -689,7 +689,7 @@ const CheckoutForm = ({
                 <button
                   type='button'
                   onClick={removeAppliedCoupon}
-                  className='flex h-7 w-7 shrink-0 items-center justify-center rounded-circle text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive'
+                  className='flex h-7 w-7 shrink-0 items-center justify-center rounded-circle text-main transition-colors hover:bg-red-600/10 hover:text-red-600'
                   title='Remove coupon'
                 >
                   <X className='h-4 w-4' />
@@ -731,12 +731,12 @@ const CheckoutForm = ({
             )}
 
             {isLoadingCoupons ? (
-              <p className='border-t border-border/50 pt-3 text-[11px] text-muted-foreground'>
+              <p className='border-t border-main/50 pt-3 text-[11px] text-main'>
                 Loading available coupons…
               </p>
             ) : (
               coupons.length > 0 && (
-                <div className='border-t border-border/50 pt-3'>
+                <div className='border-t border-main/50 pt-3'>
                   
                   <div className='max-h-36 space-y-1.5 overflow-y-auto pr-1'>
                     {coupons.map((coupon) => {
@@ -751,12 +751,12 @@ const CheckoutForm = ({
                           onClick={() => applyCoupon(coupon)}
                           className={`w-full rounded-lg border p-2 text-left transition-colors ${
                             isEligible
-                              ? 'border-border/60 hover:border-primary/40 hover:bg-primary/5'
-                              : 'cursor-not-allowed border-border/30 opacity-45'
+                              ? 'border-main/60 hover:border-main/40 hover:bg-main/5'
+                              : 'cursor-not-allowed border-main/30 opacity-45'
                           }`}
                         >
                           <div className='flex items-center justify-between gap-2'>
-                            <span className='flex items-center gap-1.5 font-mono text-[11px] font-bold text-primary'>
+                            <span className='flex items-center gap-1.5 font-mono text-[11px] font-bold text-main'>
                               <Ticket className='h-3.5 w-3.5 shrink-0' />
                               {coupon.code}
                             </span>
@@ -764,7 +764,7 @@ const CheckoutForm = ({
                               <ProductPrice price={coupon.value} plain /> off
                             </span>
                           </div>
-                          <p className='mt-0.5 text-[10px] text-muted-foreground'>
+                          <p className='mt-0.5 text-[10px] text-main'>
                             Min. order <ProductPrice price={coupon.minAmount} plain />
                             {isApplied ? ' · Applied' : ''}
                           </p>
@@ -780,13 +780,13 @@ const CheckoutForm = ({
 
         <div className='mt-2 space-y-2 border-t pt-4 text-sm'>
           <div className='flex justify-between'>
-            <span className='text-muted-foreground'>Items:</span>
+            <span className='text-main'>Items:</span>
             <span className='font-semibold'>
               <ProductPrice price={itemsPrice} plain />
             </span>
           </div>
           <div className='flex justify-between'>
-            <span className='text-muted-foreground'>Shipping & Handling:</span>
+            <span className='text-main'>Shipping & Handling:</span>
             <span className='font-semibold'>
               {displayShippingPrice === 0 ? (
                 'FREE'
@@ -796,7 +796,7 @@ const CheckoutForm = ({
             </span>
           </div>
           <div className='flex justify-between'>
-            <span className='text-muted-foreground'>
+            <span className='text-main'>
               Tax ({Math.round(TAX_RATE * 100)}%):
             </span>
             <span className='font-semibold'>
@@ -805,7 +805,7 @@ const CheckoutForm = ({
           </div>
           {appliedCoupon && couponDiscount > 0 && (
             <div className='flex justify-between text-emerald-600'>
-              <span className='text-muted-foreground'>
+              <span className='text-main'>
                 Coupon ({appliedCoupon.code}):
               </span>
               <span className='font-semibold'>
@@ -830,7 +830,7 @@ const CheckoutForm = ({
           {isPlacingOrder ? 'Placing Order…' : 'Place Your Order'}
         </Button>
 
-        <div className='mt-4 flex items-start gap-2 border-t pt-4 text-xs text-muted-foreground'>
+        <div className='mt-4 flex items-start gap-2 border-t pt-4 text-xs text-main'>
           <ShieldCheck className='mt-0.5 h-4 w-4 shrink-0 text-emerald-500' />
           Secure checkout · 100% protected payments. Free &amp; easy 30-day
           returns.
@@ -855,7 +855,7 @@ const CheckoutForm = ({
           <h1 className='text-2xl font-extrabold tracking-tight md:text-3xl'>
             Checkout
           </h1>
-          <p className='mt-1 text-sm text-muted-foreground'>
+          <p className='mt-1 text-sm text-main'>
             Almost there — review your order and complete payment.
           </p>
         </div>
@@ -878,10 +878,10 @@ const CheckoutForm = ({
               key={s.num}
               className={`flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-semibold sm:px-4 sm:text-sm ${
                 s.done
-                  ? 'border-primary/30 bg-primary/10 text-primary'
+                  ? 'border-main/30 bg-main/10 text-main'
                   : active
-                    ? 'border-primary bg-primary text-white'
-                    : 'border-border text-muted-foreground'
+                    ? 'border-main bg-main text-light'
+                    : 'border-main text-main'
               }`}
             >
               <span>
@@ -893,17 +893,17 @@ const CheckoutForm = ({
         })}
       </ol>
 
-      <div className='mb-6 flex items-center gap-4 overflow-hidden rounded-2xl border border-primary/20 bg-gradient-to-r from-primary/10 via-gold/10 to-transparent p-4 '>
-        <span className='flex h-11 w-11 shrink-0 items-center justify-center rounded-circle bg-gradient-to-br from-primary to-gold text-white '>
+      <div className='mb-6 flex items-center gap-4 overflow-hidden rounded-2xl border border-main/20 bg-gradient-to-r from-main/10 via-oranges/10 to-transparent p-4 '>
+        <span className='flex h-11 w-11 shrink-0 items-center justify-center rounded-circle bg-gradient-to-br from-main to-oranges text-light '>
           <Truck className='h-5 w-5' />
         </span>
         <div>
-          <p className='text-[11px] font-semibold uppercase tracking-wide text-primary'>
+          <p className='text-[11px] font-semibold uppercase tracking-wide text-main'>
             Estimated Delivery
           </p>
-          <p className='text-sm font-bold text-foreground'>
+          <p className='text-sm font-bold text-main'>
             {formatDateTime(calculateFutureDate(DELIVERY_DAYS)).dateOnly}
-            <span className='font-medium text-muted-foreground'>
+            <span className='font-medium text-main'>
               {' '}
               · delivered in {DELIVERY_DAYS} days
             </span>
@@ -922,23 +922,23 @@ const CheckoutForm = ({
               active={!isAddressSelected}
             />
             {isAddressSelected && shippingAddress ? (
-              <div className='mt-4 rounded-xl border border-primary/30 bg-primary/5 p-4'>
+              <div className='mt-4 rounded-xl border border-main/30 bg-main/5 p-4'>
                 <div className='flex items-start justify-between gap-4'>
                   <div className='flex gap-3'>
-                    <span className='mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-circle bg-primary/10 text-primary'>
+                    <span className='mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-circle bg-main/10 text-main'>
                       <MapPin className='h-4 w-4' />
                     </span>
                     <div className='text-sm'>
                       <p className='font-bold'>{shippingAddress.fullName}</p>
-                      <p className='mt-0.5 text-muted-foreground'>
+                      <p className='mt-0.5 text-main'>
                         {shippingAddress.street}
                       </p>
-                      <p className='text-muted-foreground'>
+                      <p className='text-main'>
                         {shippingAddress.city}, {shippingAddress.province}{' '}
                         {shippingAddress.postalCode},{' '}
                         {shippingAddress.country}
                       </p>
-                      <p className='text-muted-foreground'>
+                      <p className='text-main'>
                         {shippingAddress.phone}
                       </p>
                     </div>
@@ -958,7 +958,7 @@ const CheckoutForm = ({
               <>
                 {savedAddresses.length > 0 && (
                   <>
-                    <p className='mb-3 mt-4 text-sm text-muted-foreground'>
+                    <p className='mb-3 mt-4 text-sm text-main'>
                       Select a saved address or add a new one
                     </p>
                     <div className='grid gap-3 sm:grid-cols-2'>
@@ -975,7 +975,7 @@ const CheckoutForm = ({
                       <button
                         type='button'
                         onClick={() => setShowManualAddressForm(true)}
-                        className='flex min-h-[7.5rem] items-center justify-center gap-2 rounded-xl border border-dashed border-border text-sm font-semibold text-muted-foreground transition-colors hover:border-primary hover:text-primary'
+                        className='flex min-h-[7.5rem] items-center justify-center gap-2 rounded-xl border border-dashed border-main text-sm font-semibold text-main transition-colors hover:border-main hover:text-main'
                       >
                         <Plus className='h-4 w-4' />
                         Add new address
@@ -990,7 +990,7 @@ const CheckoutForm = ({
                 )}
                 {savedAddresses.length === 0 && (
                   <>
-                    <p className='mb-1 mt-4 text-sm text-muted-foreground'>
+                    <p className='mb-1 mt-4 text-sm text-main'>
                       You have no saved addresses yet. Add one below to
                       continue.
                     </p>
@@ -1009,7 +1009,7 @@ const CheckoutForm = ({
               done={isPaymentMethodSelected}
               active={!isPaymentMethodSelected}
             />
-            <p className='mb-3 mt-4 text-sm text-muted-foreground'>
+            <p className='mb-3 mt-4 text-sm text-main'>
               Choose how you want to pay
             </p>
             <div className='space-y-3'>
@@ -1043,7 +1043,7 @@ const CheckoutForm = ({
                   {items.map((item) => (
                     <div
                       key={item.clientId}
-                      className='flex gap-3 rounded-xl border border-border/60 p-3'
+                      className='flex gap-3 rounded-xl border border-main/60 p-3'
                     >
                       <ItemThumb item={item} className='h-16 w-16' />
                       <div className='flex min-w-0 flex-1 flex-col'>
@@ -1055,7 +1055,7 @@ const CheckoutForm = ({
                             <ProductPrice price={item.price} plain />
                           </p>
                         </div>
-                        <p className='mt-0.5 flex items-center gap-2 text-xs text-muted-foreground'>
+                        <p className='mt-0.5 flex items-center gap-2 text-xs text-main'>
                           {item.color && <span>{item.color}</span>}
                           {item.size && (
                             <Badge
@@ -1068,7 +1068,7 @@ const CheckoutForm = ({
                         </p>
                         <div className='mt-2 flex items-center justify-between gap-3'>
                           <div className='flex items-center gap-2'>
-                            <div className='inline-flex items-center rounded-full border border-border bg-background'>
+                            <div className='inline-flex items-center rounded-full border border-main bg-gray-light'>
                               <button
                                 type='button'
                                 aria-label='Decrease quantity'
@@ -1076,11 +1076,11 @@ const CheckoutForm = ({
                                 onClick={() =>
                                   updateItem(item, Math.max(1, item.quantity - 1))
                                 }
-                                className='flex h-9 w-9 items-center justify-center rounded-circle text-muted-foreground transition-colors hover:text-primary disabled:opacity-40'
+                                className='flex h-9 w-9 items-center justify-center rounded-circle text-main transition-colors hover:text-main disabled:opacity-40'
                               >
                                 <Minus className='h-4 w-4' />
                               </button>
-                              <span className='w-8 text-center text-sm font-semibold text-foreground'>
+                              <span className='w-8 text-center text-sm font-semibold text-main'>
                                 {item.quantity}
                               </span>
                               <button
@@ -1093,7 +1093,7 @@ const CheckoutForm = ({
                                     Math.min(item.countInStock, item.quantity + 1)
                                   )
                                 }
-                                className='flex h-9 w-9 items-center justify-center rounded-circle text-muted-foreground transition-colors hover:text-primary disabled:opacity-40'
+                                className='flex h-9 w-9 items-center justify-center rounded-circle text-main transition-colors hover:text-main disabled:opacity-40'
                               >
                                 <Plus className='h-4 w-4' />
                               </button>
@@ -1103,15 +1103,15 @@ const CheckoutForm = ({
                               variant='ghost'
                               size='sm'
                               onClick={() => removeItem(item)}
-                              className='gap-1.5 text-muted-foreground hover:text-destructive'
+                              className='gap-1.5 text-main hover:text-red-600'
                             >
                               <Trash2 className='h-4 w-4' />
                               <span className='hidden sm:inline'>Remove</span>
                             </Button>
                           </div>
-                          <p className='text-xs text-muted-foreground'>
+                          <p className='text-xs text-main'>
                             Line total:{' '}
-                            <span className='font-semibold text-foreground'>
+                            <span className='font-semibold text-main'>
                               <ProductPrice
                                 price={item.price * item.quantity}
                                 plain
@@ -1133,7 +1133,7 @@ const CheckoutForm = ({
                     <Lock className='h-4 w-4' />
                     {isPlacingOrder ? 'Placing Order…' : 'Place Your Order'}
                   </Button>
-                  <p className='mt-3 text-center text-xs text-muted-foreground'>
+                  <p className='mt-3 text-center text-xs text-main'>
                     By placing your order, you agree to {site.name}&apos;s{' '}
                     <Link
                       href='/privacy-policy'

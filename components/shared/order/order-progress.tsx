@@ -111,18 +111,18 @@ export default function OrderProgress({
                   <span
                     className={cn(
                       'absolute left-1/2 top-5 h-0.5 w-full',
-                      index < currentIndex ? 'bg-emerald-500' : 'bg-border'
+                      index < currentIndex ? 'bg-emerald-500' : 'bg-main'
                     )}
                   />
                 )}
                 <span
                   className={cn(
-                    'relative z-10 flex h-10 w-10 items-center justify-center rounded-circle border-2 bg-white transition-colors',
+                    'relative z-10 flex h-10 w-10 items-center justify-center rounded-circle border-2 bg-light transition-colors',
                     completed
-                      ? 'border-emerald-500 bg-emerald-500 text-white'
+                      ? 'border-emerald-500 bg-emerald-500 text-light'
                       : active
                         ? 'border-emerald-500 text-emerald-600 ring-4 ring-emerald-100'
-                        : 'border-border text-muted-foreground'
+                        : 'border-main text-main'
                   )}
                 >
                   {completed ? (
@@ -135,14 +135,14 @@ export default function OrderProgress({
                   className={cn(
                     'mt-3 text-sm font-semibold',
                     completed || active
-                      ? 'text-foreground'
-                      : 'text-muted-foreground'
+                      ? 'text-main'
+                      : 'text-main'
                   )}
                 >
                   {step.label}
                 </p>
                 {date && (
-                  <p className='text-[11px] text-muted-foreground'>
+                  <p className='text-[11px] text-main'>
                     {formatDateTime(date).dateOnly}
                   </p>
                 )}
@@ -168,18 +168,18 @@ export default function OrderProgress({
                 <span
                   className={cn(
                     'absolute left-5 top-10 h-[calc(100%-2.5rem)] w-0.5',
-                    completed ? 'bg-emerald-500' : 'bg-border'
+                    completed ? 'bg-emerald-500' : 'bg-main'
                   )}
                 />
               )}
               <span
                 className={cn(
-                  'relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-circle border-2 bg-white transition-colors',
+                  'relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-circle border-2 bg-light transition-colors',
                   completed
-                    ? 'border-emerald-500 bg-emerald-500 text-white'
+                    ? 'border-emerald-500 bg-emerald-500 text-light'
                     : active
                       ? 'border-emerald-500 text-emerald-600 ring-4 ring-emerald-100'
-                      : 'border-border text-muted-foreground'
+                      : 'border-main text-main'
                 )}
               >
                 {completed ? (
@@ -193,14 +193,14 @@ export default function OrderProgress({
                   className={cn(
                     'text-sm font-semibold',
                     completed || active
-                      ? 'text-foreground'
-                      : 'text-muted-foreground'
+                      ? 'text-main'
+                      : 'text-main'
                   )}
                 >
                   {step.label}
                 </p>
                 {date && (
-                  <p className='text-[11px] text-muted-foreground'>
+                  <p className='text-[11px] text-main'>
                     {formatDateTime(date).dateOnly}
                   </p>
                 )}
@@ -211,9 +211,9 @@ export default function OrderProgress({
       </div>
 
       {!isDelivered && expectedDeliveryDate && (
-        <p className='mt-5 rounded-2xl border border-border/60 bg-muted/30 px-4 py-3 text-center text-sm text-muted-foreground sm:text-left'>
+        <p className='mt-5 rounded-2xl border border-main/60 bg-secondary/30 px-4 py-3 text-center text-sm text-main sm:text-left'>
           Expected delivery by{' '}
-          <span className='font-semibold text-foreground'>
+          <span className='font-semibold text-main'>
             {formatDateTime(expectedDeliveryDate).dateOnly}
           </span>
         </p>

@@ -11,7 +11,7 @@ export default function CommonBanner({ banner }: { banner: HeroBannerItem }) {
   return (
     <Link
       href={banner.redirect}
-      className='block w-full overflow-hidden rounded-2xl bg-white'
+      className='block w-full overflow-hidden rounded-2xl bg-light'
     >
       <div className='relative h-[40vh] w-full'>
         <Image

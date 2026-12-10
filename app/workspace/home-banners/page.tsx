@@ -188,9 +188,9 @@ export default function WorkspaceHomeBannersPage() {
             placeholder='Filter by redirect...'
           />
           {isPending ? (
-            <p className='text-sm text-muted-foreground'>Loading...</p>
+            <p className='text-sm text-main'>Loading...</p>
           ) : (
-            <p className='text-sm text-muted-foreground'>
+            <p className='text-sm text-main'>
               {data?.totalBanners === 0
                 ? 'No'
                 : `${data?.from}-${data?.to} of ${data?.totalBanners}`}
@@ -210,9 +210,9 @@ export default function WorkspaceHomeBannersPage() {
 
       <div>
         {!data ? (
-          <p className='text-sm text-muted-foreground'>Loading...</p>
+          <p className='text-sm text-main'>Loading...</p>
         ) : data.banners.length === 0 ? (
-          <p className='text-sm text-muted-foreground'>
+          <p className='text-sm text-main'>
             No banners found. Create one to get started.
           </p>
         ) : (
@@ -239,8 +239,8 @@ export default function WorkspaceHomeBannersPage() {
                         className='h-12 w-20 rounded-md object-cover'
                       />
                     ) : (
-                      <div className='flex h-12 w-20 items-center justify-center rounded-md bg-muted'>
-                        <ImageIcon className='h-5 w-5 text-muted-foreground' />
+                      <div className='flex h-12 w-20 items-center justify-center rounded-md bg-secondary'>
+                        <ImageIcon className='h-5 w-5 text-main' />
                       </div>
                     )}
                   </TableCell>
@@ -254,7 +254,7 @@ export default function WorkspaceHomeBannersPage() {
                       {banner.status}
                     </Badge>
                   </TableCell>
-                  <TableCell className='text-muted-foreground'>
+                  <TableCell className='text-main'>
                     {banner.expireAt ? toDateInput(banner.expireAt) : '—'}
                   </TableCell>
                   <TableCell>

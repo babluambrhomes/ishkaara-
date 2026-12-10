@@ -40,19 +40,19 @@ export default async function OrderDetailsPage(props: {
 
   return (
     <div>
-      <nav className='mb-6 flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground'>
-        <Link href='/account' className='transition-colors hover:text-primary'>
+      <nav className='mb-6 flex flex-wrap items-center gap-1.5 text-sm text-main'>
+        <Link href='/account' className='transition-colors hover:text-main'>
           Your Account
         </Link>
         <ChevronRight className='h-3.5 w-3.5' />
         <Link
           href='/account/orders'
-          className='transition-colors hover:text-primary'
+          className='transition-colors hover:text-main'
         >
           Your Orders
         </Link>
         <ChevronRight className='h-3.5 w-3.5' />
-        <span className='font-medium text-foreground'>
+        <span className='font-medium text-main'>
           Order {formatId(order._id)}
         </span>
       </nav>

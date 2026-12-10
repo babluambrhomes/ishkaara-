@@ -18,6 +18,7 @@ const ProductPrice = ({
   forListing = true,
   plain = false,
   centered,
+  simple = false,
 }: {
   price: number
   isDeal?: boolean
@@ -26,6 +27,7 @@ const ProductPrice = ({
   forListing?: boolean
   plain?: boolean
   centered?: boolean
+  simple?: boolean
 }) => {
   const center = centered ?? forListing
   const roundedPrice = Math.round(price)
@@ -36,9 +38,37 @@ const ProductPrice = ({
       : 0
   const intValue = roundedPrice.toLocaleString('en-IN')
 
-  return plain ? (
-    formatCurrency(roundedPrice)
-  ) : roundedList == 0 ? (
+  if (plain) {
+    return formatCurrency(roundedPrice)
+  }
+
+  if (simple) {
+    return (
+      <div
+        className={cn(
+          'flex items-baseline gap-2',
+          center ? 'justify-center' : ''
+        )}
+      >
+        <div
+          className={cn(
+            'text-2xl sm:text-3xl font-semibold tracking-tight',
+            className
+          )}
+        >
+          <span className='text-xs align-super'>{CURRENCY_SYMBOL}</span>
+          {intValue}
+        </div>
+        {roundedList > roundedPrice && (
+          <span className='text-xs text-main/60 line-through'>
+            {CURRENCY_FORMATTER.format(roundedList)}
+          </span>
+        )}
+      </div>
+    )
+  }
+
+  return roundedList == 0 ? (
     <div className={cn('text-2xl sm:text-3xl font-semibold tracking-tight', className)}>
       <span className='text-xs align-super'>{CURRENCY_SYMBOL}</span>
       {intValue}
@@ -48,10 +78,10 @@ const ProductPrice = ({
       <div
         className={`flex ${center ? 'justify-center' : ''} items-center gap-2`}
       >
-        <span className='rounded-full bg-gradient-to-r from-[#344c35] to-[#243526] px-1 sm:px-3 py-1 text-white text-[10px] sm:text-xs font-normal sm:font-bold '>
+        <span className='rounded-full bg-dark px-1 sm:px-3 py-1 text-light text-[10px] sm:text-xs font-normal sm:font-bold '>
           {discountPercent}% Off
         </span>
-        <span className='text-gold text-xs font-semibold tracking-tight'>
+        <span className='text-oranges text-xs font-semibold tracking-tight'>
           Limited time deal
         </span>
       </div>
@@ -62,7 +92,7 @@ const ProductPrice = ({
           <span className='text-xs align-super'>{CURRENCY_SYMBOL}</span>
           {intValue}
         </div>
-        <div className='text-muted-foreground text-xs py-2'>
+        <div className='text-main text-xs py-2'>
           Was:{' '}
           <span className='line-through'>
             {CURRENCY_FORMATTER.format(roundedList)}
@@ -73,7 +103,7 @@ const ProductPrice = ({
   ) : (
     <div className=''>
       <div className={`flex gap-3 ${center ? 'justify-center' : ''}`}>
-        <div className='shrink-0 self-center whitespace-nowrap rounded-full bg-primary/10 px-2.5 py-1 text-sm font-bold leading-none text-primary'>
+        <div className='shrink-0 self-center whitespace-nowrap rounded-full bg-main/10 px-2.5 py-1 text-sm font-bold leading-none text-main'>
           {discountPercent}%
         </div>
         <div className={cn('text-2xl sm:text-3xl font-semibold tracking-tight', className)}>
@@ -81,7 +111,7 @@ const ProductPrice = ({
           {intValue}
         </div>
       </div>
-      <div className='text-muted-foreground text-xs py-2'>
+      <div className='text-main text-xs py-2'>
         List price:{' '}
         <span className='line-through'>
           {CURRENCY_FORMATTER.format(roundedList)}

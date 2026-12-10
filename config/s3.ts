@@ -33,7 +33,6 @@ export const STORAGE_FOLDERS = {
   category: 'lemon-fashion/category',
   blog: 'lemon-fashion/blog',
   banner: 'lemon-fashion/banner',
-  'home-layout': 'lemon-fashion/home-layout',
 } as const
 
 let client: S3Client | null = null

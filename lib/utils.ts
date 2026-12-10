@@ -191,7 +191,6 @@ export const getFilterUrl = ({
   params,
   category,
   tag,
-  brand,
   sort,
   price,
   rating,
@@ -202,7 +201,6 @@ export const getFilterUrl = ({
     q?: string
     category?: string
     tag?: string
-    brand?: string
     price?: string
     rating?: string
     size?: string
@@ -211,7 +209,6 @@ export const getFilterUrl = ({
   }
   tag?: string
   category?: string
-  brand?: string
   sort?: string
   price?: string
   rating?: string
@@ -221,7 +218,6 @@ export const getFilterUrl = ({
   const newParams = { ...params }
   if (category) newParams.category = category
   if (tag) newParams.tag = toSlug(tag)
-  if (brand) newParams.brand = brand
   if (price) newParams.price = price
   if (rating) newParams.rating = rating
   if (size) newParams.size = size

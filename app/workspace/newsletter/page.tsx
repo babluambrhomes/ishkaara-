@@ -135,7 +135,7 @@ export default function WorkspaceNewsletterPage() {
       <div className='flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between'>
         <div>
           <h1 className='text-2xl font-bold tracking-tight'>Newsletter Subscribers</h1>
-          <p className='text-xs text-muted-foreground mt-0.5'>
+          <p className='text-xs text-main mt-0.5'>
             Manage your email subscribers and marketing contacts
           </p>
         </div>
@@ -156,8 +156,8 @@ export default function WorkspaceNewsletterPage() {
 
       {/* Stats Cards */}
       <div className='grid grid-cols-1 gap-3 sm:grid-cols-3'>
-        <div className='rounded-lg border bg-card p-4'>
-          <div className='flex items-center gap-2 text-muted-foreground text-xs font-medium'>
+        <div className='rounded-lg border bg-secondary p-4'>
+          <div className='flex items-center gap-2 text-main text-xs font-medium'>
             <Users className='h-4 w-4' />
             <span>Total Subscribers</span>
           </div>
@@ -166,22 +166,22 @@ export default function WorkspaceNewsletterPage() {
           </div>
         </div>
 
-        <div className='rounded-lg border bg-card p-4'>
-          <div className='flex items-center gap-2 text-emerald-600 dark:text-emerald-400 text-xs font-medium'>
+        <div className='rounded-lg border bg-secondary p-4'>
+          <div className='flex items-center gap-2 text-emerald-600 text-xs font-medium'>
             <UserCheck className='h-4 w-4' />
             <span>Active Subscriptions</span>
           </div>
-          <div className='mt-2 text-2xl font-bold text-emerald-600 dark:text-emerald-400'>
+          <div className='mt-2 text-2xl font-bold text-emerald-600'>
             {data?.activeSubscribers ?? 0}
           </div>
         </div>
 
-        <div className='rounded-lg border bg-card p-4'>
-          <div className='flex items-center gap-2 text-muted-foreground text-xs font-medium'>
+        <div className='rounded-lg border bg-secondary p-4'>
+          <div className='flex items-center gap-2 text-main text-xs font-medium'>
             <UserX className='h-4 w-4' />
             <span>Unsubscribed</span>
           </div>
-          <div className='mt-2 text-2xl font-bold text-muted-foreground'>
+          <div className='mt-2 text-2xl font-bold text-main'>
             {(data?.totalSubscribers ?? 0) - (data?.activeSubscribers ?? 0)}
           </div>
         </div>
@@ -197,7 +197,7 @@ export default function WorkspaceNewsletterPage() {
             onChange={(e) => setQuery(e.target.value)}
             placeholder='Search email...'
           />
-          <div className='flex items-center gap-1 rounded-lg bg-muted p-1'>
+          <div className='flex items-center gap-1 rounded-lg bg-secondary p-1'>
             {[
               { label: 'All', value: 'all' },
               { label: 'Subscribed', value: 'subscribed' },
@@ -210,8 +210,8 @@ export default function WorkspaceNewsletterPage() {
                 className={cn(
                   'rounded-md px-3 py-1.5 text-xs font-medium transition-colors',
                   statusFilter === f.value
-                    ? 'bg-background text-foreground '
-                    : 'text-muted-foreground hover:text-foreground'
+                    ? 'bg-gray-light text-main '
+                    : 'text-main hover:text-main'
                 )}
               >
                 {f.label}
@@ -220,7 +220,7 @@ export default function WorkspaceNewsletterPage() {
           </div>
         </div>
 
-        <div className='text-sm text-muted-foreground'>
+        <div className='text-sm text-main'>
           {isPending ? (
             <span>Loading...</span>
           ) : (
@@ -233,7 +233,7 @@ export default function WorkspaceNewsletterPage() {
       </div>
 
       {/* Table */}
-      <div className='overflow-hidden rounded-lg border bg-card'>
+      <div className='overflow-hidden rounded-lg border bg-secondary'>
         <Table>
           <TableHeader>
             <TableRow>
@@ -246,7 +246,7 @@ export default function WorkspaceNewsletterPage() {
           <TableBody>
             {data?.data.length === 0 ? (
               <TableRow>
-                <TableCell colSpan={4} className='h-32 text-center text-muted-foreground'>
+                <TableCell colSpan={4} className='h-32 text-center text-main'>
                   No subscribers found
                 </TableCell>
               </TableRow>
@@ -255,10 +255,10 @@ export default function WorkspaceNewsletterPage() {
                 <TableRow key={String(sub._id)}>
                   <TableCell>
                     <div className='flex items-center gap-2'>
-                      <Mail className='h-4 w-4 text-muted-foreground' />
+                      <Mail className='h-4 w-4 text-main' />
                       <a
                         href={`mailto:${sub.email}`}
-                        className='font-medium text-foreground hover:text-primary hover:underline'
+                        className='font-medium text-main hover:text-main hover:underline'
                       >
                         {sub.email}
                       </a>
@@ -266,16 +266,16 @@ export default function WorkspaceNewsletterPage() {
                   </TableCell>
                   <TableCell>
                     {sub.isSubscribed ? (
-                      <Badge className='bg-emerald-500/15 text-emerald-700 hover:bg-emerald-500/20 dark:text-emerald-400 border border-emerald-500/30'>
+                      <Badge className='bg-emerald-500/15 text-emerald-700 hover:bg-emerald-500/20 border border-emerald-500/30'>
                         Subscribed
                       </Badge>
                     ) : (
-                      <Badge className='bg-slate-500/15 text-slate-700 hover:bg-slate-500/20 dark:text-slate-400 border border-slate-500/30'>
+                      <Badge className='bg-gray-light0/15 text-main hover:bg-gray-light0/20 border border-main/20'>
                         Unsubscribed
                       </Badge>
                     )}
                   </TableCell>
-                  <TableCell className='text-xs text-muted-foreground'>
+                  <TableCell className='text-xs text-main'>
                     {formatDateTime(sub.createdAt).dateTime}
                   </TableCell>
                   <TableCell className='text-right'>
@@ -305,7 +305,7 @@ export default function WorkspaceNewsletterPage() {
         {/* Pagination */}
         {(data?.totalPages ?? 0) > 1 && (
           <div className='flex items-center justify-between border-t p-4'>
-            <div className='text-sm text-muted-foreground'>
+            <div className='text-sm text-main'>
               Page {page} of {data?.totalPages}
             </div>
             <div className='flex items-center gap-2'>

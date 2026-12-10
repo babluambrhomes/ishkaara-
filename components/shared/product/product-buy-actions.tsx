@@ -24,7 +24,7 @@ export default function ProductBuyActions({
     <div className='space-y-4'>
       {sizes.length > 0 && (
         <div className='space-y-2'>
-          <p className='text-sm font-semibold text-foreground'>Size</p>
+          <p className='text-sm font-semibold text-main'>Size</p>
           <div className='flex flex-wrap gap-2'>
             {sizes.map((size) => (
               <button
@@ -34,8 +34,8 @@ export default function ProductBuyActions({
                 className={cn(
                   'inline-flex h-9 min-w-[44px] items-center justify-center rounded-full border-2 px-3.5 text-sm font-medium transition-all',
                   selectedSize === size
-                    ? 'border-primary bg-primary/5 text-primary'
-                    : 'border-border bg-white text-muted-foreground hover:border-primary/40 hover:text-foreground'
+                    ? 'border-main bg-main/5 text-main'
+                    : 'border-main bg-light text-main hover:border-main/40 hover:text-main'
                 )}
               >
                 {size}
@@ -45,7 +45,7 @@ export default function ProductBuyActions({
         </div>
       )}
 
-      <div className='rounded-3xl border border-gold/30 bg-gradient-to-br from-[#f4f4f5] via-background to-[#e4e4e7] max-w-md p-4 sm:p-5'>
+      <div className='rounded-3xl border border-oranges/30 bg-gradient-to-br from-gray-light via-gray-light to-secondary max-w-md p-4 sm:p-5'>
         <AddToCart item={{ ...item, size: selectedSize }} />
       </div>
     </div>

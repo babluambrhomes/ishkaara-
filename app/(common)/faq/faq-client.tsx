@@ -27,21 +27,21 @@ export default function FaqClient({ initialFaqs }: { initialFaqs: IFaq[] }) {
   return (
     <div>
       {/* Hero / header band with search */}
-      <div className='border-b border-border/60 bg-gradient-to-br from-primary/[0.08] via-background to-gold/[0.12]'>
+      <div className='border-b border-main/60 bg-gradient-to-br from-main/[0.08] via-gray-light to-oranges/[0.12]'>
         <div className='mx-auto max-w-3xl px-4 py-10 md:px-8 lg:px-12 md:py-14'>
-          <p className='mb-1 text-center text-xs font-semibold uppercase tracking-[0.2em] text-gold'>
+          <p className='mb-1 text-center text-xs font-semibold uppercase tracking-[0.2em] text-oranges'>
             We&apos;re here to help
           </p>
           <h1 className='premium-title text-center text-3xl font-bold tracking-tight lg:text-4xl'>
             Frequently Asked Questions
           </h1>
-          <p className='mx-auto mt-3 max-w-xl text-center text-muted-foreground'>
+          <p className='mx-auto mt-3 max-w-xl text-center text-main'>
             Quick answers to the questions we get asked the most. Can&apos;t find
             what you&apos;re looking for? Just search below.
           </p>
 
           <div className='relative mx-auto mt-6 max-w-xl'>
-            <Search className='pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground' />
+            <Search className='pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-main' />
             <Input
               value={query}
               onChange={(e) => {
@@ -49,7 +49,7 @@ export default function FaqClient({ initialFaqs }: { initialFaqs: IFaq[] }) {
                 setOpenIndex(null)
               }}
               placeholder='Search a question... e.g. shipping, return, payment'
-              className='h-13 rounded-full border-border/70 pl-12 py-3.5 text-base  focus-visible:ring-gold/60'
+              className='h-13 rounded-full border-main/70 pl-12 py-3.5 text-base  focus-visible:ring-oranges/60'
             />
           </div>
         </div>
@@ -58,7 +58,7 @@ export default function FaqClient({ initialFaqs }: { initialFaqs: IFaq[] }) {
       {/* FAQ accordion */}
       <div className='mx-auto max-w-3xl px-4 py-10 md:px-8 lg:px-12'>
         <div className='mb-4 flex items-center justify-between'>
-          <h2 className='text-sm font-bold uppercase tracking-[0.16em] text-primary'>
+          <h2 className='text-sm font-bold uppercase tracking-[0.16em] text-main'>
             {filtered.length} {filtered.length === 1 ? 'question' : 'questions'}
           </h2>
           {query && (
@@ -66,7 +66,7 @@ export default function FaqClient({ initialFaqs }: { initialFaqs: IFaq[] }) {
               variant='ghost'
               size='sm'
               onClick={() => setQuery('')}
-              className='text-muted-foreground hover:text-primary'
+              className='text-main hover:text-main'
             >
               Clear search
             </Button>
@@ -80,10 +80,10 @@ export default function FaqClient({ initialFaqs }: { initialFaqs: IFaq[] }) {
               return (
                 <div
                   key={faq._id ? String(faq._id) : faq.question}
-                  className={`overflow-hidden rounded-2xl border bg-background transition-all duration-300 ${
+                  className={`overflow-hidden rounded-2xl border bg-gray-light transition-all duration-300 ${
                     isOpen
-                      ? 'border-primary/40 '
-                      : 'border-border/60  '
+                      ? 'border-main/40 '
+                      : 'border-main/60  '
                   }`}
                 >
                   <button
@@ -96,13 +96,13 @@ export default function FaqClient({ initialFaqs }: { initialFaqs: IFaq[] }) {
                       {faq.question}
                     </span>
                     <ChevronDown
-                      className={`h-5 w-5 shrink-0 text-gold transition-transform duration-300 ${
+                      className={`h-5 w-5 shrink-0 text-oranges transition-transform duration-300 ${
                         isOpen ? 'rotate-180' : ''
                       }`}
                     />
                   </button>
                   {isOpen && (
-                    <div className='border-t border-border/50 px-5 py-4 text-[15px] leading-relaxed text-muted-foreground whitespace-pre-wrap'>
+                    <div className='border-t border-main/50 px-5 py-4 text-[15px] leading-relaxed text-main whitespace-pre-wrap'>
                       {faq.answer}
                     </div>
                   )}
@@ -111,10 +111,10 @@ export default function FaqClient({ initialFaqs }: { initialFaqs: IFaq[] }) {
             })}
           </div>
         ) : (
-          <div className='rounded-2xl border border-dashed border-border/70 py-16 text-center'>
-            <Search className='mx-auto h-10 w-10 text-muted-foreground/40' />
+          <div className='rounded-2xl border border-dashed border-main/70 py-16 text-center'>
+            <Search className='mx-auto h-10 w-10 text-main/40' />
             <h3 className='mt-3 text-lg font-semibold'>No answers found</h3>
-            <p className='mt-1 text-sm text-muted-foreground'>
+            <p className='mt-1 text-sm text-main'>
               Try a different keyword, or reach out to our support team below.
             </p>
             <Button
@@ -130,17 +130,17 @@ export default function FaqClient({ initialFaqs }: { initialFaqs: IFaq[] }) {
 
       {/* Bottom CTA */}
       <div className='px-4 pb-12 md:px-8 lg:px-12'>
-        <div className='mx-auto max-w-3xl overflow-hidden rounded-2xl border border-primary/20 bg-gradient-to-br from-primary to-[#243526] text-white '>
+        <div className='mx-auto max-w-3xl overflow-hidden rounded-2xl border border-main/20 bg-gradient-to-br from-main to-dark text-light '>
           <div className='flex flex-col items-center gap-4 px-6 py-10 text-center md:px-10'>
-            <Mail className='h-8 w-8 text-gold' />
+            <Mail className='h-8 w-8 text-oranges' />
             <h2 className='text-2xl font-bold tracking-tight'>
               Didn&apos;t solve your query?
             </h2>
-            <p className='max-w-md text-white/80'>
+            <p className='max-w-md text-light/80'>
               Our support team is here to help. Reach out to us and we&apos;ll
               get back to you as soon as possible.
             </p>
-            <Button asChild size='lg' className='rounded-full text-white hover:bg-gold '>
+            <Button asChild size='lg' className='rounded-full text-light hover:bg-oranges '>
               <Link href='/contact-us'>Contact Us</Link>
             </Button>
           </div>

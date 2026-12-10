@@ -20,7 +20,7 @@ export default function ProductSlider({
   const swiperRef = React.useRef<SwiperClass | null>(null)
 
   return (
-    <div className='w-full bg-white'>
+    <div className='w-full bg-light'>
       <h2 className='premium-title text-xl lg:text-2xl mb-6'>{title}</h2>
       <div className='relative'>
         <Swiper
@@ -46,7 +46,7 @@ export default function ProductSlider({
           type='button'
           aria-label='Previous slide'
           onClick={() => swiperRef.current?.slidePrev()}
-          className='absolute left-0 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-circle border border-border bg-background text-foreground transition-colors hover:bg-primary hover:text-primary-foreground'
+          className='absolute left-0 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-circle border border-main bg-gray-light text-main transition-colors hover:bg-main hover:text-light'
         >
           <ArrowLeft className='h-4 w-4' />
         </button>
@@ -54,7 +54,7 @@ export default function ProductSlider({
           type='button'
           aria-label='Next slide'
           onClick={() => swiperRef.current?.slideNext()}
-          className='absolute right-0 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-circle border border-border bg-background text-foreground transition-colors hover:bg-primary hover:text-primary-foreground'
+          className='absolute right-0 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-circle border border-main bg-gray-light text-main transition-colors hover:bg-main hover:text-light'
         >
           <ArrowRight className='h-4 w-4' />
         </button>

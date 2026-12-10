@@ -50,7 +50,6 @@ const productDefaultValues: IProductInput = {
   name: '',
   slug: '',
   category: '',
-  brand: '',
   description: '',
   status: 'draft',
   tags: [],
@@ -161,8 +160,8 @@ function TagsInput({
               className={cn(
                 'inline-flex items-center rounded-full border px-3 py-1 text-xs font-medium transition-colors',
                 active
-                  ? 'border-primary bg-primary text-primary-foreground'
-                  : 'border-border text-muted-foreground hover:border-primary/40 hover:text-foreground'
+                  ? 'border-main bg-main text-light'
+                  : 'border-main text-main hover:border-main/40 hover:text-main'
               )}
             >
               {tag}
@@ -405,20 +404,6 @@ const ProductForm = ({
               }}
             />
 
-            <FormField
-              control={form.control}
-              name='brand'
-              render={({ field }) => (
-                <FormItem className='w-full'>
-                  <FormLabel>Brand</FormLabel>
-                  <FormControl>
-                    <Input placeholder='Enter product brand' {...field} />
-                  </FormControl>
-
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
           </div>
 
           {/* Variants */}
@@ -453,7 +438,7 @@ const ProductForm = ({
                         type='button'
                         variant='ghost'
                         size='sm'
-                        className='text-destructive hover:text-destructive'
+                        className='text-red-600 hover:text-red-600'
                         onClick={() => remove(index)}
                       >
                         <Trash2 className='h-4 w-4' /> Remove

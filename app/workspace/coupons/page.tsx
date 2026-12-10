@@ -204,11 +204,11 @@ export default function WorkspaceCouponsPage() {
           <div className='flex items-center gap-3'>
             <h1 className='text-2xl font-bold tracking-tight'>Coupons</h1>
             <Badge variant='outline' className='gap-1'>
-              <Ticket className='h-3 w-3 text-gold' />
+              <Ticket className='h-3 w-3 text-oranges' />
               {data?.activeCount ?? 0} Active
             </Badge>
           </div>
-          <p className='text-xs text-muted-foreground mt-0.5'>
+          <p className='text-xs text-main mt-0.5'>
             Manage discount coupons customers can use at checkout
           </p>
         </div>
@@ -229,7 +229,7 @@ export default function WorkspaceCouponsPage() {
             onChange={(e) => setQuery(e.target.value)}
             placeholder='Search coupon code...'
           />
-          <div className='flex items-center gap-1 rounded-lg bg-muted p-1'>
+          <div className='flex items-center gap-1 rounded-lg bg-secondary p-1'>
             {[
               { label: 'All', value: 'all' },
               { label: 'Active', value: 'Active' },
@@ -242,8 +242,8 @@ export default function WorkspaceCouponsPage() {
                 className={cn(
                   'rounded-md px-3 py-1.5 text-xs font-medium transition-colors',
                   statusFilter === f.value
-                    ? 'bg-background text-foreground '
-                    : 'text-muted-foreground hover:text-foreground'
+                    ? 'bg-gray-light text-main '
+                    : 'text-main hover:text-main'
                 )}
               >
                 {f.label}
@@ -252,7 +252,7 @@ export default function WorkspaceCouponsPage() {
           </div>
         </div>
 
-        <div className='text-sm text-muted-foreground'>
+        <div className='text-sm text-main'>
           {isPending ? (
             <span>Loading...</span>
           ) : (
@@ -265,7 +265,7 @@ export default function WorkspaceCouponsPage() {
       </div>
 
       {/* Table */}
-      <div className='overflow-hidden rounded-lg border bg-card'>
+      <div className='overflow-hidden rounded-lg border bg-secondary'>
         <Table>
           <TableHeader>
             <TableRow>
@@ -282,7 +282,7 @@ export default function WorkspaceCouponsPage() {
               <TableRow>
                 <TableCell
                   colSpan={6}
-                  className='h-32 text-center text-muted-foreground'
+                  className='h-32 text-center text-main'
                 >
                   No coupons found
                 </TableCell>
@@ -292,7 +292,7 @@ export default function WorkspaceCouponsPage() {
                 <TableRow key={String(coupon._id)}>
                   <TableCell className='font-mono font-semibold align-top'>
                     {coupon.code}
-                    <span className='block font-sans text-[11px] font-normal text-muted-foreground'>
+                    <span className='block font-sans text-[11px] font-normal text-main'>
                       Added {formatDateTime(coupon.createdAt).dateOnly}
                     </span>
                   </TableCell>
@@ -314,15 +314,15 @@ export default function WorkspaceCouponsPage() {
                   </TableCell>
                   <TableCell className='align-top'>
                     {isExpired(coupon) ? (
-                      <Badge className='bg-red-500/15 text-red-600 hover:bg-red-500/20 dark:text-red-400 border border-red-500/30'>
+                      <Badge className='bg-red-500/15 text-red-600 hover:bg-red-500/20 border border-red-500/30'>
                         Expired
                       </Badge>
                     ) : coupon.status === 'Active' ? (
-                      <Badge className='bg-emerald-500/15 text-emerald-700 hover:bg-emerald-500/20 dark:text-emerald-400 border border-emerald-500/30'>
+                      <Badge className='bg-emerald-500/15 text-emerald-700 hover:bg-emerald-500/20 border border-emerald-500/30'>
                         Active
                       </Badge>
                     ) : (
-                      <Badge className='bg-slate-500/15 text-slate-700 hover:bg-slate-500/20 dark:text-slate-400 border border-slate-500/30'>
+                      <Badge className='bg-gray-light0/15 text-main hover:bg-gray-light0/20 border border-main/20'>
                         Inactive
                       </Badge>
                     )}
@@ -342,7 +342,7 @@ export default function WorkspaceCouponsPage() {
                         }
                       >
                         {coupon.status === 'Active' ? (
-                          <PowerOff className='h-4 w-4 text-muted-foreground' />
+                          <PowerOff className='h-4 w-4 text-main' />
                         ) : (
                           <Power className='h-4 w-4 text-emerald-600' />
                         )}
@@ -372,7 +372,7 @@ export default function WorkspaceCouponsPage() {
         {/* Pagination */}
         {(data?.totalPages ?? 0) > 1 && (
           <div className='flex items-center justify-between border-t p-4'>
-            <div className='text-sm text-muted-foreground'>
+            <div className='text-sm text-main'>
               Page {page} of {data?.totalPages}
             </div>
             <div className='flex items-center gap-2'>

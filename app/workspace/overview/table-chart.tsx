@@ -30,7 +30,7 @@ export default function TableChart({
 
   if (rows.length === 0) {
     return (
-      <div className='flex h-40 items-center justify-center text-sm text-muted-foreground'>
+      <div className='flex h-40 items-center justify-center text-sm text-main'>
         No data for this period
       </div>
     )
@@ -64,9 +64,9 @@ export default function TableChart({
             </div>
           </div>
 
-          <div className='h-2 w-full overflow-hidden rounded-full bg-muted'>
+          <div className='h-2 w-full overflow-hidden rounded-full bg-secondary'>
             <div
-              className='h-full rounded-full bg-gradient-to-r from-primary to-gold transition-all duration-500'
+              className='h-full rounded-full bg-gradient-to-r from-main to-oranges transition-all duration-500'
               style={{ width: `${Math.min(100, Math.max(0, percentage))}%` }}
             />
           </div>

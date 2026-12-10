@@ -62,7 +62,7 @@ interface TiptapEditorProps {
 }
 
 const TOOLBAR_BUTTON_CLASS =
-  'inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground disabled:opacity-40 disabled:pointer-events-none'
+  'inline-flex h-8 w-8 items-center justify-center rounded-md text-main transition-colors hover:bg-secondary hover:text-main disabled:opacity-40 disabled:pointer-events-none'
 
 function ToolbarButton({
   onClick,
@@ -87,7 +87,7 @@ function ToolbarButton({
       aria-pressed={active}
       className={cn(
         TOOLBAR_BUTTON_CLASS,
-        active && 'bg-accent text-accent-foreground'
+        active && 'bg-secondary text-main'
       )}
     >
       {children}
@@ -96,14 +96,14 @@ function ToolbarButton({
 }
 
 function ToolbarDivider() {
-  return <span className='mx-1 h-5 w-px shrink-0 bg-border' aria-hidden />
+  return <span className='mx-1 h-5 w-px shrink-0 bg-main' aria-hidden />
 }
 
 function RowDeleteIcon() {
   return (
     <span className='relative inline-flex'>
       <Rows3 className='h-4 w-4' />
-      <X className='absolute -bottom-1 -right-1 h-2.5 w-2.5 rounded-circle bg-background text-destructive' />
+      <X className='absolute -bottom-1 -right-1 h-2.5 w-2.5 rounded-circle bg-gray-light text-red-600' />
     </span>
   )
 }
@@ -112,7 +112,7 @@ function ColumnDeleteIcon() {
   return (
     <span className='relative inline-flex'>
       <Columns3 className='h-4 w-4' />
-      <X className='absolute -bottom-1 -right-1 h-2.5 w-2.5 rounded-circle bg-background text-destructive' />
+      <X className='absolute -bottom-1 -right-1 h-2.5 w-2.5 rounded-circle bg-gray-light text-red-600' />
     </span>
   )
 }
@@ -158,7 +158,7 @@ const EMPTY_STATE: EditorStateSnapshot = {
   code: false,
   codeBlock: false,
   inTable: false,
-  color: '#0f0d0d',
+  color: '#000000',
   characters: 0,
   words: 0,
   canUndo: false,
@@ -305,7 +305,7 @@ export function TiptapEditor({
         code: editor.isActive('code'),
         codeBlock: editor.isActive('codeBlock'),
         inTable: editor.isActive('table'),
-        color: (editor.getAttributes('textStyle').color as string) || '#0f0d0d',
+        color: (editor.getAttributes('textStyle').color as string) || '#000000',
         characters: editor.storage.characterCount?.characters() ?? 0,
         words: editor.storage.characterCount?.words() ?? 0,
         canUndo: editor.can().undo(),
@@ -342,15 +342,15 @@ export function TiptapEditor({
 
   if (!editor) {
     return (
-      <div className='overflow-hidden rounded-md border border-input bg-background'>
-        <div className='min-h-[320px] animate-pulse bg-muted/30' />
+      <div className='overflow-hidden rounded-md border border-main bg-gray-light'>
+        <div className='min-h-[320px] animate-pulse bg-secondary/30' />
       </div>
     )
   }
 
   if (disabled) {
     return (
-      <div className='overflow-hidden rounded-md border border-input bg-background/50'>
+      <div className='overflow-hidden rounded-md border border-main bg-gray-light/50'>
         <div
           className='tiptap min-h-[320px] px-3 py-2 opacity-70'
           dangerouslySetInnerHTML={{ __html: value }}
@@ -360,10 +360,10 @@ export function TiptapEditor({
   }
 
   return (
-    <div className='overflow-hidden rounded-md border border-input bg-background focus-within:ring-1 focus-within:ring-ring'>
+    <div className='overflow-hidden rounded-md border border-main bg-gray-light focus-within:ring-1 focus-within:ring-main'>
       {/* Toolbar */}
       <div
-        className='flex flex-wrap items-center gap-0.5 border-b border-input bg-muted/40 p-1'
+        className='flex flex-wrap items-center gap-0.5 border-b border-main bg-secondary/40 p-1'
         role='toolbar'
         aria-label='Editor toolbar'
       >
@@ -576,12 +576,12 @@ export function TiptapEditor({
           className={cn(
             TOOLBAR_BUTTON_CLASS,
             'cursor-pointer relative',
-            state.color !== '#0f0d0d' && 'text-foreground'
+            state.color !== '#000000' && 'text-main'
           )}
         >
           <Palette className='h-4 w-4' />
           <span
-            className='absolute bottom-0.5 left-1/2 h-1 w-4 -translate-x-1/2 rounded-sm border border-border'
+            className='absolute bottom-0.5 left-1/2 h-1 w-4 -translate-x-1/2 rounded-sm border border-main'
             style={{ backgroundColor: state.color }}
           />
           <input
@@ -649,12 +649,12 @@ export function TiptapEditor({
       </div>
 
       {/* Editor */}
-      <div className='max-h-[560px] overflow-y-auto bg-background'>
+      <div className='max-h-[560px] overflow-y-auto bg-gray-light'>
         <EditorContent editor={editor} />
       </div>
 
       {/* Footer - character / word count */}
-      <div className='flex items-center justify-end gap-3 border-t border-input bg-muted/40 px-3 py-1 text-xs text-muted-foreground'>
+      <div className='flex items-center justify-end gap-3 border-t border-main bg-secondary/40 px-3 py-1 text-xs text-main'>
         <span>{state.words} words</span>
         <span>{state.characters} characters</span>
       </div>

@@ -12,7 +12,7 @@ export default function BrowsingHistory({
   const { products } = useBrowsingHistory()
   return (
     products.length !== 0 && (
-      <div className={cn('bg-white p-3 rounded-2xl ', className)}>
+      <div className={cn('bg-light p-3 rounded-2xl ', className)}>
         <ProductList
           title='Your browsing history'
           hideDetails

@@ -74,7 +74,7 @@ export default function RatingSummary({
           <Button variant='ghost' className='px-2 [&_svg]:size-6 text-base'>
             <span>{avgRating.toFixed(1)}</span>
             <Rating rating={avgRating} />
-            <ChevronDownIcon className='w-5 h-5 text-muted-foreground' />
+            <ChevronDownIcon className='w-5 h-5 text-main' />
           </Button>
         </PopoverTrigger>
         <PopoverContent className='w-auto p-4' align='end'>

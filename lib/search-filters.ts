@@ -24,7 +24,6 @@ export const DEFAULT_SEARCH_SORT = 'best-selling'
 export type SearchFilterState = {
   q: string
   category: string
-  brand: string
   price: string
   rating: string
   size: string
@@ -35,7 +34,6 @@ export type SearchFilterState = {
 export const emptySearchFilterState: SearchFilterState = {
   q: '',
   category: 'all',
-  brand: 'all',
   price: 'all',
   rating: 'all',
   size: 'all',
@@ -52,7 +50,6 @@ export const buildSearchUrl = (state: SearchFilterState) => {
   if (state.q && state.q.trim()) params.set('q', state.q.trim())
   if (state.category && state.category !== 'all')
     params.set('category', state.category)
-  if (state.brand && state.brand !== 'all') params.set('brand', state.brand)
   if (state.price && state.price !== 'all') params.set('price', state.price)
   if (state.rating && state.rating !== 'all')
     params.set('rating', state.rating)
@@ -75,7 +72,6 @@ export const parseSearchUrl = (url: string): SearchFilterState => {
     const u = new URL(url, 'http://local')
     state.q = u.searchParams.get('q') ?? ''
     state.category = u.searchParams.get('category') ?? 'all'
-    state.brand = u.searchParams.get('brand') ?? 'all'
     state.price = u.searchParams.get('price') ?? 'all'
     state.rating = u.searchParams.get('rating') ?? 'all'
     state.size = u.searchParams.get('size') ?? 'all'
