@@ -13,7 +13,7 @@ import {
   UserRound,
 } from 'lucide-react'
 
-import { Button } from '@/components/ui/button'
+import { cn } from '@/lib/utils'
 import { getSetting } from '@/lib/actions/setting.actions'
 import HelpSearch, { type HelpTopic } from './help-search'
 
@@ -256,16 +256,18 @@ export default async function HelpPage() {
               Can&apos;t find what you need? We respond to every message within
               24 hours on business days.
             </p>
-            <Button
-              asChild
-              size='lg'
-              className='mt-6 rounded-circle bg-light px-7 text-main hover:bg-oranges hover:text-dark'
+            <Link
+              href='/contact-us'
+              className={cn(
+                'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-semibold tracking-tight transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-main/40 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-light disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0',
+                'bg-gradient-to-b from-main to-main text-light active:scale-[0.98] hover:from-main hover:to-main',
+                'h-11 rounded-lg px-8',
+                'mt-6 rounded-circle bg-light px-7 text-main hover:bg-oranges hover:text-dark'
+              )}
             >
-              <Link href='/contact-us'>
-                <MessageSquareText className='h-4 w-4' />
-                Contact Us
-              </Link>
-            </Button>
+              <MessageSquareText className='h-4 w-4' />
+              Contact Us
+            </Link>
           </div>
 
           <div className='space-y-3'>

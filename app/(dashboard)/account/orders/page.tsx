@@ -7,11 +7,9 @@ import Pagination from '@/components/shared/pagination'
 import OrderItemImages from '@/components/shared/order/order-item-images'
 import OrderStatusBadge from '@/components/shared/order/order-status-badge'
 import ProductPrice from '@/components/shared/product/product-price'
-import { Button } from '@/components/ui/button'
-import { Card, CardContent } from '@/components/ui/card'
 import { getMyOrders } from '@/lib/actions/order.actions'
 import { IOrder } from '@/lib/models/order.model'
-import { formatDateTime, formatId } from '@/lib/utils'
+import { cn, formatDateTime, formatId } from '@/lib/utils'
 
 const PAGE_TITLE = 'Your Orders'
 export const metadata: Metadata = {
@@ -29,12 +27,18 @@ function EmptyOrders() {
         Looks like you haven&apos;t placed any orders. Explore our collection and
         make your first purchase.
       </p>
-      <Button asChild className='mt-6 h-11 rounded-full px-6'>
-        <Link href='/search'>
-          <ShoppingBag className='h-4 w-4' />
-          Start shopping
-        </Link>
-      </Button>
+      <Link
+        href='/search'
+        className={cn(
+          'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-semibold tracking-tight transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-main/40 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-light disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0',
+          'bg-gradient-to-b from-main to-main text-light active:scale-[0.98] hover:from-main hover:to-main',
+          'h-10 px-5 py-2',
+          'mt-6 h-11 rounded-full px-6'
+        )}
+      >
+        <ShoppingBag className='h-4 w-4' />
+        Start shopping
+      </Link>
     </div>
   )
 }
@@ -78,8 +82,8 @@ export default async function OrdersPage(props: {
                 href={`/account/orders/${order._id}`}
                 className='group block'
               >
-                <Card className='overflow-hidden rounded-3xl border-main/60 bg-light transition-all group-hover:-translate-y-0.5 group-hover:border-main/30 '>
-                  <CardContent className='p-5 sm:p-6'>
+                <div className={cn(' text-main ', 'overflow-hidden rounded-3xl border-main/60 bg-light transition-all group-hover:-translate-y-0.5 group-hover:border-main/30 ')}>
+                  <div className={cn('p-2 sm:p-6 pt-0', 'p-5 sm:p-6')}>
                     <div className='flex flex-wrap items-start justify-between gap-4'>
                       <div className='flex items-start gap-4'>
                         <OrderItemImages items={order.items} />
@@ -117,8 +121,8 @@ export default async function OrdersPage(props: {
                         <ArrowRight className='h-4 w-4 transition-transform group-hover:translate-x-1' />
                       </span>
                     </div>
-                  </CardContent>
-                </Card>
+                  </div>
+                </div>
               </Link>
             )
           })}

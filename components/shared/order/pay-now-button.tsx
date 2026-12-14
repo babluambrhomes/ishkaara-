@@ -4,10 +4,10 @@ import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 import { CreditCard, Loader2 } from 'lucide-react'
 
-import { Button } from '@/components/ui/button'
 import { useToast } from '@/hooks/use-toast'
 import useSettingStore from '@/hooks/use-setting-store'
 import { startRazorpayCheckout } from '@/lib/razorpay-client'
+import { cn } from '@/lib/utils'
 
 export default function PayNowButton({
   orderId,
@@ -52,10 +52,13 @@ export default function PayNowButton({
   }
 
   return (
-    <Button
+    <button
       onClick={handlePay}
       disabled={isPaying}
-      className={className}
+      className={cn(
+        'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-semibold tracking-tight transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-main/40 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-light disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 bg-gradient-to-b from-main to-main text-light active:scale-[0.98] hover:from-main hover:to-main h-10 px-5 py-2',
+        className
+      )}
     >
       {isPaying ? (
         <Loader2 className='h-4 w-4 animate-spin' />
@@ -63,6 +66,6 @@ export default function PayNowButton({
         <CreditCard className='h-4 w-4' />
       )}
       {isPaying ? 'Processing…' : label}
-    </Button>
+    </button>
   )
 }

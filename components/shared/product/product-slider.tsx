@@ -5,30 +5,31 @@ import { Swiper, SwiperSlide, type SwiperClass } from 'swiper/react'
 import 'swiper/css'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 
-import { ProductCardSlider } from './product-card'
+import ProductCard from './product-card'
+import SectionHeading from '@/components/shared/section-heading'
 import { IProductDisplay } from '@/types'
 
 export default function ProductSlider({
   title,
   products,
-  hideDetails = false,
 }: {
   title?: string
   products: IProductDisplay[]
-  hideDetails?: boolean
 }) {
   const swiperRef = React.useRef<SwiperClass | null>(null)
 
   return (
     <div className='w-full bg-light'>
-      <h2 className='premium-title text-xl lg:text-2xl mb-6'>{title}</h2>
+      {title && (
+        <SectionHeading title={title} variant='stacked' className='mb-6' />
+      )}
       <div className='relative'>
         <Swiper
           spaceBetween={16}
           slidesPerView={2}
           breakpoints={{
-            768: { slidesPerView: hideDetails ? 4 : 3 },
-            1024: { slidesPerView: hideDetails ? 6 : 5 },
+            768: { slidesPerView: 3 },
+            1024: { slidesPerView: 5 },
           }}
           onSwiper={(swiper) => {
             swiperRef.current = swiper
@@ -37,7 +38,7 @@ export default function ProductSlider({
         >
           {products.map((product) => (
             <SwiperSlide key={product.slug}>
-              <ProductCardSlider hideDetails={hideDetails} product={product} />
+              <ProductCard product={product} showAddToCart={false} />
             </SwiperSlide>
           ))}
         </Swiper>

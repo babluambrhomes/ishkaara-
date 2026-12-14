@@ -136,18 +136,60 @@ export async function buildCartItem({
     slug: product.slug,
     category: product.categoryName,
     price: round2(variant.price),
+    listPrice: round2(variant.listPrice),
     quantity: qty,
     image: variant.images?.[0] ?? '',
   }
+}
+
+export async function enrichCartItems(items: CartItem[]): Promise<CartItem[]> {
+  if (items.length === 0) return items
+
+  const ids = Array.from(new Set(items.map((i) => i.product)))
+  await connectToDatabase()
+  const products = (await Product.find({ _id: { $in: ids } }).lean()) as unknown as LeanProduct[]
+  const byId = new Map(products.map((p) => [p._id.toString(), p]))
+
+  return items.map((item) => {
+    const product = byId.get(item.product)
+    if (!product || product.status !== 'public') return item
+
+    const variants = product.variants ?? []
+    let variant =
+      item.variantId !== undefined && item.variantId !== ''
+        ? variants.find((v) => v._id?.toString() === item.variantId)
+        : undefined
+    if (!variant && item.size && item.size !== '') {
+      const lower = item.size.toLowerCase()
+      variant = variants.find((v) =>
+        (v.size ?? []).some((s) => s.toLowerCase() === lower)
+      )
+    }
+    if (!variant) variant = variants[0]
+    if (!variant) return item
+
+    return {
+      ...item,
+      variantId: variant._id?.toString() ?? item.variantId,
+      countInStock: variant.countInStock,
+      name: product.name,
+      slug: product.slug,
+      category: product.categoryName,
+      price: round2(variant.price),
+      listPrice: round2(variant.listPrice),
+      image: variant.images?.[0] ?? item.image,
+    }
+  })
 }
 
 export async function toServerCart(
   items: CartItem[],
   opts?: { shippingAddress?: ShippingAddress }
 ) {
+  const enriched = await enrichCartItems(items)
   const pricing = await calcDeliveryDateAndPrice({
-    items,
+    items: enriched,
     shippingAddress: opts?.shippingAddress,
   })
-  return { items, ...pricing }
+  return { items: enriched, ...pricing }
 }

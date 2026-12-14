@@ -1,7 +1,7 @@
 'use client'
 import Link from 'next/link'
 
-import { Button } from '@/components/ui/button'
+import { cn } from '@/lib/utils'
 
 export default function NotFound() {
   return (
@@ -19,16 +19,28 @@ export default function NotFound() {
         been moved. Let&apos;s get you back to the good stuff.
       </p>
       <div className='mt-8 flex flex-wrap items-center justify-center gap-3'>
-        <Button
-          asChild
-          size='lg'
-          className='rounded-full bg-gradient-to-r from-main to-dark  '
+        <Link
+          href='/'
+          className={cn(
+            'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-semibold tracking-tight transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-main/40 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-light disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0',
+            'bg-gradient-to-b from-main to-main text-light active:scale-[0.98] hover:from-main hover:to-main',
+            'h-11 rounded-lg px-8',
+            'rounded-full bg-gradient-to-r from-main to-dark  '
+          )}
         >
-          <Link href='/'>Back to home</Link>
-        </Button>
-        <Button asChild size='lg' variant='outline' className='rounded-full'>
-          <Link href='/search'>Browse all products</Link>
-        </Button>
+          Back to home
+        </Link>
+        <Link
+          href='/search'
+          className={cn(
+            'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-semibold tracking-tight transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-main/40 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-light disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0',
+            'border border-main bg-gray-light hover:bg-secondary hover:text-main',
+            'h-11 rounded-lg px-8',
+            'rounded-full'
+          )}
+        >
+          Browse all products
+        </Link>
       </div>
     </div>
   )

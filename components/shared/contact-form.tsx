@@ -6,14 +6,12 @@ import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 
-import { Button } from '@/components/ui/button'
-import { Card, CardContent } from '@/components/ui/card'
-import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
-import { Textarea } from '@/components/ui/textarea'
 import { cn } from '@/lib/utils'
 
-const inputClass = 'bg-light focus-visible:ring-main/30'
+const labelClass =
+  'text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70'
+const inputClass =
+  'flex h-10 w-full  border border-main/80 bg-light px-4 py-1 text-base transition-all duration-200 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-main placeholder:text-main/70 focus-visible:outline-none focus-visible:border-main focus-visible:ring-2 focus-visible:ring-main/30 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm'
 
 const ContactFormSchema = z.object({
   name: z
@@ -98,13 +96,15 @@ export default function ContactForm() {
   }
 
   return (
-    <Card className='rounded-2xl border-main/60 '>
-      <CardContent className='p-5 md:p-6'>
+    <div className='text-main rounded-2xl border-main/60'>
+      <div className='p-5 md:p-6'>
         <form onSubmit={handleSubmit(onSubmit)} className='space-y-4'>
           <div className='grid grid-cols-1 gap-4 sm:grid-cols-2'>
             <div className='space-y-1.5'>
-              <Label htmlFor='name'>Name</Label>
-              <Input
+              <label htmlFor='name' className={labelClass}>
+                Name
+              </label>
+              <input
                 id='name'
                 placeholder='Your full name'
                 maxLength={50}
@@ -114,8 +114,10 @@ export default function ContactForm() {
               {fieldError('name')}
             </div>
             <div className='space-y-1.5'>
-              <Label htmlFor='email'>Email</Label>
-              <Input
+              <label htmlFor='email' className={labelClass}>
+                Email
+              </label>
+              <input
                 id='email'
                 type='email'
                 placeholder='you@example.com'
@@ -126,8 +128,10 @@ export default function ContactForm() {
               {fieldError('email')}
             </div>
             <div className='space-y-1.5'>
-              <Label htmlFor='phone'>Phone Number</Label>
-              <Input
+              <label htmlFor='phone' className={labelClass}>
+                Phone Number
+              </label>
+              <input
                 id='phone'
                 type='tel'
                 inputMode='tel'
@@ -139,8 +143,10 @@ export default function ContactForm() {
               {fieldError('phone')}
             </div>
             <div className='space-y-1.5'>
-              <Label htmlFor='subject'>Subject</Label>
-              <Input
+              <label htmlFor='subject' className={labelClass}>
+                Subject
+              </label>
+              <input
                 id='subject'
                 placeholder='What is this regarding?'
                 maxLength={100}
@@ -152,13 +158,15 @@ export default function ContactForm() {
           </div>
 
           <div className='space-y-1.5'>
-            <Label htmlFor='message'>Message</Label>
-            <Textarea
+            <label htmlFor='message' className={labelClass}>
+              Message
+            </label>
+            <textarea
               id='message'
               placeholder='Write your message here...'
               rows={5}
               maxLength={1000}
-              className='bg-light'
+              className='flex min-h-[60px] w-full rounded-md border border-main bg-light px-3 py-2 text-base placeholder:text-main focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-main disabled:cursor-not-allowed disabled:opacity-50 md:text-sm'
               {...register('message')}
             />
             {fieldError('message')}
@@ -175,18 +183,18 @@ export default function ContactForm() {
             </p>
           )}
 
-          <Button
+          <button
             type='submit'
             disabled={isSubmitting || status === 'loading'}
-            className='w-full rounded-full py-2.5'
+            className='inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-semibold tracking-tight transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-main/40 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-light disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 bg-gradient-to-b from-main to-main text-light active:scale-[0.98] hover:from-main hover:to-main h-10 px-5 w-full rounded-full py-2.5'
           >
             <Send className='h-4 w-4' />
             {isSubmitting || status === 'loading'
               ? 'Sending…'
               : 'Send Message'}
-          </Button>
+          </button>
         </form>
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   )
 }

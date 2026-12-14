@@ -5,8 +5,10 @@ import React from 'react'
 
 import { cn, formUrlQuery } from '@/lib/utils'
 
-import { Button } from '../ui/button'
 import {
+  ArrowBigLeft,
+  ArrowLeft,
+  ArrowRight,
   ChevronLeft,
   ChevronRight,
   ChevronsLeft,
@@ -74,33 +76,26 @@ const Pagination = ({
     onClick: () => void
     children: React.ReactNode
   }) => (
-    <Button
-      size='icon'
-      variant='outline'
+    <button
+      type='button'
       onClick={onClick}
       disabled={disabled}
       aria-label={label}
-      className='h-9 w-9 rounded-circle'
+      className='inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-semibold tracking-tight transition-all duration-200    h-9 '
     >
       {children}
-    </Button>
+    </button>
   )
 
   return (
-    <nav className='flex items-center gap-1.5'>
-      <IconButton
-        label='First page'
-        disabled={current <= 1}
-        onClick={() => goTo(1)}
-      >
-        <ChevronsLeft />
-      </IconButton>
+    <nav className='flex items-center gap-2'>
+     
       <IconButton
         label='Previous page'
         disabled={current <= 1}
         onClick={() => goTo(current - 1)}
       >
-        <ChevronLeft />
+   <ArrowLeft />    Previous 
       </IconButton>
 
       {getPageNumbers(current, totalPages).map((p, i) =>
@@ -109,17 +104,21 @@ const Pagination = ({
             …
           </span>
         ) : (
-          <Button
+          <button
+            type='button'
             key={p}
-            size='icon'
-            variant={p === current ? 'default' : 'outline'}
             onClick={() => goTo(p)}
             disabled={p === current}
             aria-label={`Page ${p}`}
-            className={cn('h-9 w-9 rounded-circle', p === current && '')}
+            className={cn(
+              'inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-semibold tracking-tight transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-main/40 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-light disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 rounded-sm [&_svg]:shrink-0 h-9 w-9 rounded-circle',
+              p === current
+                ? 'bg-gradient-to-b from-main to-main text-light active:scale-[0.98] hover:from-main hover:to-main'
+                : 'border border-main bg-gray-light hover:bg-secondary hover:text-main'
+            )}
           >
             {p}
-          </Button>
+          </button>
         )
       )}
 
@@ -128,19 +127,11 @@ const Pagination = ({
         disabled={current >= totalPages}
         onClick={() => goTo(current + 1)}
       >
-        <ChevronRight />
+       Next <ArrowRight />
       </IconButton>
-      <IconButton
-        label='Last page'
-        disabled={current >= totalPages}
-        onClick={() => goTo(totalPages)}
-      >
-        <ChevronsRight />
-      </IconButton>
+     
 
-      <span className='ml-2 text-sm text-main'>
-        Page {current} of {totalPages}
-      </span>
+   
     </nav>
   )
 }

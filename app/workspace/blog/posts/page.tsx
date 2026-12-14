@@ -2,15 +2,6 @@
 import Link from 'next/link'
 
 import DeleteDialog from '@/components/shared/delete-dialog'
-import { Button } from '@/components/ui/button'
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from '@/components/ui/table'
 import {
   deleteBlogPost,
   getAllBlogPostsForAdmin,
@@ -18,7 +9,6 @@ import {
 import { IPost } from '@/lib/models/blog-post.model'
 
 import React, { useCallback, useEffect, useState, useTransition } from 'react'
-import { Input } from '@/components/ui/input'
 import { formatDateTime, formatId } from '@/lib/utils'
 import { useDebouncedValue } from '@/hooks/use-debounce'
 
@@ -69,8 +59,8 @@ export default function WorkspaceBlogPage() {
         <div className='flex flex-wrap items-center gap-2'>
           <h1 className='font-bold text-lg'>Blog Posts</h1>
           <div className='flex flex-wrap items-center gap-2'>
-            <Input
-              className='w-auto'
+            <input
+              className='flex h-10  border border-main/80 bg-secondary px-4 py-1 text-base transition-all duration-200 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-main placeholder:text-main/70 focus-visible:outline-none focus-visible:border-main focus-visible:ring-2 focus-visible:ring-main/20 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm w-auto'
               type='text'
               value={query}
               onChange={(e) => setQuery(e.target.value)}
@@ -89,77 +79,87 @@ export default function WorkspaceBlogPage() {
           </div>
         </div>
 
-        <Button asChild variant='default'>
-          <Link href='/workspace/blog/posts/create'>Create Post</Link>
-        </Button>
+        <Link
+          href='/workspace/blog/posts/create'
+          className='inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-semibold tracking-tight transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-main/40 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-light disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 bg-gradient-to-b from-main to-main text-light active:scale-[0.98] hover:from-main hover:to-main h-10 px-5 py-2'
+        >
+          Create Post
+        </Link>
       </div>
 
       <div>
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead>Id</TableHead>
-              <TableHead>Title</TableHead>
-              <TableHead>Category</TableHead>
-              <TableHead>Date</TableHead>
-              <TableHead>Author</TableHead>
-              <TableHead>Status</TableHead>
-              <TableHead className='w-[100px]'>Actions</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {data?.posts.map((post: IPost) => (
-              <TableRow key={post._id}>
-                <TableCell>{formatId(post._id)}</TableCell>
-                <TableCell>
-                  <Link href={`/workspace/blog/posts/${post._id}`}>
-                    {post.title}
-                  </Link>
-                </TableCell>
-                <TableCell>{post.categoryName}</TableCell>
-                <TableCell>
-                  {formatDateTime(new Date(post.date)).dateOnly}
-                </TableCell>
-                <TableCell>{post.author}</TableCell>
-                <TableCell className='capitalize'>{post.status}</TableCell>
-                <TableCell className='flex gap-1'>
-                  <Button asChild variant='outline' size='sm'>
-                    <Link href={`/workspace/blog/posts/${post._id}`}>Edit</Link>
-                  </Button>
-                  <Button asChild variant='outline' size='sm'>
-                    <Link target='_blank' href={`/blog/${post.slug}`}>
+        <div className='relative w-full overflow-auto'>
+          <table className='w-full caption-bottom text-sm'>
+            <thead className='[&_tr]:border-b'>
+              <tr className='border-b transition-colors hover:bg-secondary/50 data-[state=selected]:bg-secondary'>
+                <th className='h-10 px-2 text-left align-middle font-medium text-main [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px]'>Id</th>
+                <th className='h-10 px-2 text-left align-middle font-medium text-main [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px]'>Title</th>
+                <th className='h-10 px-2 text-left align-middle font-medium text-main [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px]'>Category</th>
+                <th className='h-10 px-2 text-left align-middle font-medium text-main [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px]'>Date</th>
+                <th className='h-10 px-2 text-left align-middle font-medium text-main [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px]'>Author</th>
+                <th className='h-10 px-2 text-left align-middle font-medium text-main [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px]'>Status</th>
+                <th className='h-10 px-2 text-left align-middle font-medium text-main [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px] w-[100px]'>Actions</th>
+              </tr>
+            </thead>
+            <tbody className='[&_tr:last-child]:border-0'>
+              {data?.posts.map((post: IPost) => (
+                <tr key={post._id} className='border-b transition-colors hover:bg-secondary/50 data-[state=selected]:bg-secondary'>
+                  <td className='p-2 align-middle [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px]'>{formatId(post._id)}</td>
+                  <td className='p-2 align-middle [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px]'>
+                    <Link href={`/workspace/blog/posts/${post._id}`}>
+                      {post.title}
+                    </Link>
+                  </td>
+                  <td className='p-2 align-middle [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px]'>{post.categoryName}</td>
+                  <td className='p-2 align-middle [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px]'>
+                    {formatDateTime(new Date(post.date)).dateOnly}
+                  </td>
+                  <td className='p-2 align-middle [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px]'>{post.author}</td>
+                  <td className='p-2 align-middle [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px] capitalize'>{post.status}</td>
+                  <td className='p-2 align-middle [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px] flex gap-1'>
+                    <Link
+                      href={`/workspace/blog/posts/${post._id}`}
+                      className='inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-xs font-semibold tracking-tight transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-main/40 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-light disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 border border-main bg-gray-light hover:bg-secondary hover:text-main h-8 px-3'
+                    >
+                      Edit
+                    </Link>
+                    <Link
+                      target='_blank'
+                      href={`/blog/${post.slug}`}
+                      className='inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-xs font-semibold tracking-tight transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-main/40 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-light disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 border border-main bg-gray-light hover:bg-secondary hover:text-main h-8 px-3'
+                    >
                       View
                     </Link>
-                  </Button>
-                  <DeleteDialog
-                    id={post._id}
-                    action={deleteBlogPost}
-                    callbackAction={() => loadData(debouncedQuery, page)}
-                  />
-                </TableCell>
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
+                    <DeleteDialog
+                      id={post._id}
+                      action={deleteBlogPost}
+                      callbackAction={() => loadData(debouncedQuery, page)}
+                    />
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
         {totalPages > 1 && (
           <div className='flex items-center gap-2'>
-            <Button
-              variant='outline'
+            <button
+              type='button'
               onClick={() => handlePageChange('prev')}
               disabled={Number(page) <= 1}
-              className='w-24'
+              className='inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-semibold tracking-tight transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-main/40 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-light disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 border border-main bg-gray-light hover:bg-secondary hover:text-main h-10 px-5 py-2 w-24'
             >
               Previous
-            </Button>
+            </button>
             Page {page} of {totalPages}
-            <Button
-              variant='outline'
+            <button
+              type='button'
               onClick={() => handlePageChange('next')}
               disabled={Number(page) >= totalPages}
-              className='w-24'
+              className='inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-semibold tracking-tight transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-main/40 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-light disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 border border-main bg-gray-light hover:bg-secondary hover:text-main h-10 px-5 py-2 w-24'
             >
               Next
-            </Button>
+            </button>
           </div>
         )}
       </div>

@@ -195,6 +195,7 @@ export const getFilterUrl = ({
   price,
   rating,
   size,
+  material,
   page,
 }: {
   params: {
@@ -204,6 +205,7 @@ export const getFilterUrl = ({
     price?: string
     rating?: string
     size?: string
+    material?: string
     sort?: string
     page?: string
   }
@@ -213,6 +215,7 @@ export const getFilterUrl = ({
   price?: string
   rating?: string
   size?: string
+  material?: string
   page?: string
 }) => {
   const newParams = { ...params }
@@ -221,6 +224,7 @@ export const getFilterUrl = ({
   if (price) newParams.price = price
   if (rating) newParams.rating = rating
   if (size) newParams.size = size
+  if (material) newParams.material = material
   if (page) newParams.page = page
   if (sort) newParams.sort = sort
   return `/search?${new URLSearchParams(newParams).toString()}`

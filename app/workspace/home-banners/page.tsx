@@ -3,44 +3,12 @@
 import { useCallback, useEffect, useState, useTransition } from 'react'
 import Image from 'next/image'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useForm } from 'react-hook-form'
+import { Controller, FormProvider, useForm } from 'react-hook-form'
 import { z } from 'zod'
-import { ChevronLeft, ChevronRight, ImageIcon, Pencil, Plus, PowerOff } from 'lucide-react'
+import { Check, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, ImageIcon, Pencil, Plus, PowerOff, X } from 'lucide-react'
+import * as DialogPrimitive from '@radix-ui/react-dialog'
+import * as SelectPrimitive from '@radix-ui/react-select'
 
-import { Button } from '@/components/ui/button'
-import { Badge } from '@/components/ui/badge'
-import { Card, CardContent } from '@/components/ui/card'
-import { Input } from '@/components/ui/input'
-import {
-  Dialog,
-  DialogContent,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from '@/components/ui/dialog'
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from '@/components/ui/form'
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select'
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from '@/components/ui/table'
 import DeleteDialog from '@/components/shared/delete-dialog'
 import { ImageUpload } from '@/components/shared/image-upload'
 import { RedirectFilterBuilder } from '@/components/shared/redirect-filter-builder'
@@ -180,8 +148,8 @@ export default function WorkspaceHomeBannersPage() {
       <div className='flex flex-wrap items-center justify-between gap-3'>
         <div className='flex flex-wrap items-center gap-2'>
           <h1 className='font-bold text-lg'>Home Banners</h1>
-          <Input
-            className='w-auto'
+          <input
+            className='flex h-10  border border-main/80 bg-secondary px-4 py-1 text-base transition-all duration-200 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-main placeholder:text-main/70 focus-visible:outline-none focus-visible:border-main focus-visible:ring-2 focus-visible:ring-main/20 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm w-auto'
             type='text'
             value={query}
             onChange={(e) => setQuery(e.target.value)}
@@ -198,14 +166,15 @@ export default function WorkspaceHomeBannersPage() {
             </p>
           )}
         </div>
-        <Button
-          size='icon'
+        <button
+          type='button'
           onClick={openCreate}
           aria-label='Create banner'
           data-tooltip='Create banner'
+          className='inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-semibold tracking-tight transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-main/40 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-light disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 bg-gradient-to-b from-main to-main text-light active:scale-[0.98] hover:from-main hover:to-main h-10 w-10'
         >
           <Plus className='h-4 w-4' />
-        </Button>
+        </button>
       </div>
 
       <div>
@@ -216,217 +185,282 @@ export default function WorkspaceHomeBannersPage() {
             No banners found. Create one to get started.
           </p>
         ) : (
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Banner</TableHead>
-                <TableHead>Redirect</TableHead>
-                <TableHead>Status</TableHead>
-                <TableHead>Expires</TableHead>
-                <TableHead className='w-[180px]'>Actions</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {data.banners.map((banner) => (
-                <TableRow key={banner._id}>
-                  <TableCell>
-                    {banner.bannerUrl ? (
-                      <Image
-                        src={getImageUrl(banner.bannerUrl)}
-                        alt={banner.redirect}
-                        width={80}
-                        height={48}
-                        className='h-12 w-20 rounded-md object-cover'
-                      />
-                    ) : (
-                      <div className='flex h-12 w-20 items-center justify-center rounded-md bg-secondary'>
-                        <ImageIcon className='h-5 w-5 text-main' />
-                      </div>
-                    )}
-                  </TableCell>
-                  <TableCell className='font-medium'>
-                    {banner.redirect}
-                  </TableCell>
-                  <TableCell>
-                    <Badge
-                      variant={banner.status === 'ACTIVE' ? 'default' : 'secondary'}
-                    >
-                      {banner.status}
-                    </Badge>
-                  </TableCell>
-                  <TableCell className='text-main'>
-                    {banner.expireAt ? toDateInput(banner.expireAt) : '—'}
-                  </TableCell>
-                  <TableCell>
-                    <div className='flex items-center gap-2'>
-                      <Button
-                        size='icon'
-                        variant='outline'
-                        onClick={() => openEdit(banner)}
-                        aria-label='Edit banner'
-                        data-tooltip='Edit'
-                      >
-                        <Pencil className='h-4 w-4' />
-                      </Button>
-                      {banner.status === 'ACTIVE' && (
-                        <Button
-                          size='icon'
-                          variant='outline'
-                          onClick={() => onDeactivate(banner._id)}
-                          aria-label='Deactivate banner'
-                          data-tooltip='Deactivate'
-                        >
-                          <PowerOff className='h-4 w-4' />
-                        </Button>
+          <div className='relative w-full overflow-auto'>
+            <table className='w-full caption-bottom text-sm'>
+              <thead className='[&_tr]:border-b'>
+                <tr className='border-b transition-colors hover:bg-secondary/50 data-[state=selected]:bg-secondary'>
+                  <th className='h-10 px-2 text-left align-middle font-medium text-main [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px]'>Banner</th>
+                  <th className='h-10 px-2 text-left align-middle font-medium text-main [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px]'>Redirect</th>
+                  <th className='h-10 px-2 text-left align-middle font-medium text-main [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px]'>Status</th>
+                  <th className='h-10 px-2 text-left align-middle font-medium text-main [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px]'>Expires</th>
+                  <th className='h-10 px-2 text-left align-middle font-medium text-main [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px] w-[180px]'>Actions</th>
+                </tr>
+              </thead>
+              <tbody className='[&_tr:last-child]:border-0'>
+                {data.banners.map((banner) => (
+                  <tr key={banner._id} className='border-b transition-colors hover:bg-secondary/50 data-[state=selected]:bg-secondary'>
+                    <td className='p-2 align-middle [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px]'>
+                      {banner.bannerUrl ? (
+                        <Image
+                          src={getImageUrl(banner.bannerUrl)}
+                          alt={banner.redirect}
+                          width={80}
+                          height={48}
+                          className='h-12 w-20 rounded-md object-cover'
+                        />
+                      ) : (
+                        <div className='flex h-12 w-20 items-center justify-center rounded-md bg-secondary'>
+                          <ImageIcon className='h-5 w-5 text-main' />
+                        </div>
                       )}
-                      <DeleteDialog
-                        id={banner._id}
-                        action={deleteHomeBanner}
-                        callbackAction={refresh}
-                      />
-                    </div>
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
+                    </td>
+                    <td className='p-2 align-middle [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px] font-medium'>
+                      {banner.redirect}
+                    </td>
+                    <td className='p-2 align-middle [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px]'>
+                      <div
+                        className={`inline-flex items-center rounded-md border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-main focus:ring-offset-2 border-transparent ${
+                          banner.status === 'ACTIVE'
+                            ? 'bg-main text-light hover:bg-main/80'
+                            : 'bg-secondary text-main hover:bg-secondary/80'
+                        }`}
+                      >
+                        {banner.status}
+                      </div>
+                    </td>
+                    <td className='p-2 align-middle [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px] text-main'>
+                      {banner.expireAt ? toDateInput(banner.expireAt) : '—'}
+                    </td>
+                    <td className='p-2 align-middle [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px]'>
+                      <div className='flex items-center gap-2'>
+                        <button
+                          type='button'
+                          onClick={() => openEdit(banner)}
+                          aria-label='Edit banner'
+                          data-tooltip='Edit'
+                          className='inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-semibold tracking-tight transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-main/40 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-light disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 border border-main bg-gray-light hover:bg-secondary hover:text-main h-10 w-10'
+                        >
+                          <Pencil className='h-4 w-4' />
+                        </button>
+                        {banner.status === 'ACTIVE' && (
+                          <button
+                            type='button'
+                            onClick={() => onDeactivate(banner._id)}
+                            aria-label='Deactivate banner'
+                            data-tooltip='Deactivate'
+                            className='inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-semibold tracking-tight transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-main/40 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-light disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 border border-main bg-gray-light hover:bg-secondary hover:text-main h-10 w-10'
+                          >
+                            <PowerOff className='h-4 w-4' />
+                          </button>
+                        )}
+                        <DeleteDialog
+                          id={banner._id}
+                          action={deleteHomeBanner}
+                          callbackAction={refresh}
+                        />
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         )}
         {(data?.totalPages ?? 0) > 1 && (
           <div className='mt-4 flex items-center gap-2'>
-            <Button
-              variant='outline'
+            <button
+              type='button'
               onClick={() => handlePageChange('prev')}
               disabled={Number(page) <= 1}
-              className='w-24'
+              className='inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-semibold tracking-tight transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-main/40 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-light disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 border border-main bg-gray-light hover:bg-secondary hover:text-main h-10 px-5 py-2 w-24'
             >
               <ChevronLeft /> Previous
-            </Button>
+            </button>
             Page {page} of {data?.totalPages}
-            <Button
-              variant='outline'
+            <button
+              type='button'
               onClick={() => handlePageChange('next')}
               disabled={Number(page) >= (data?.totalPages ?? 0)}
-              className='w-24'
+              className='inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-semibold tracking-tight transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-main/40 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-light disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 border border-main bg-gray-light hover:bg-secondary hover:text-main h-10 px-5 py-2 w-24'
             >
               Next <ChevronRight />
-            </Button>
+            </button>
           </div>
         )}
       </div>
 
-      <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-        <DialogContent className='max-w-3xl'>
-          <DialogHeader>
-            <DialogTitle>
-              {editing ? 'Edit Banner' : 'Create Banner'}
-            </DialogTitle>
-          </DialogHeader>
+      <DialogPrimitive.Root open={dialogOpen} onOpenChange={setDialogOpen}>
+        <DialogPrimitive.Portal>
+          <DialogPrimitive.Overlay className='fixed inset-0 z-50 bg-dark/80 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0' />
+          <DialogPrimitive.Content className='fixed left-[50%] top-[50%] z-50 grid w-full translate-x-[-50%] translate-y-[-50%] gap-4 border bg-gray-light p-6 duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[state=closed]:slide-out-to-left-1/2 data-[state=closed]:slide-out-to-top-[48%] data-[state=open]:slide-in-from-left-1/2 data-[state=open]:slide-in-from-top-[48%] sm:rounded-lg max-w-3xl'>
+            <div className='flex flex-col space-y-1.5 text-center sm:text-left'>
+              <DialogPrimitive.Title className='text-lg font-semibold leading-none tracking-tight'>
+                {editing ? 'Edit Banner' : 'Create Banner'}
+              </DialogPrimitive.Title>
+            </div>
 
-          <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className='space-y-4'>
-              <FormField
-                control={form.control}
-                name='redirect'
-                render={({ field }) => (
-                  <FormItem>
-                    <RedirectFilterBuilder
-                      value={field.value ?? ''}
-                      onChange={field.onChange}
-                      label='Redirect URL'
-                      placeholder='/product/some-slug or /search?...'
-                    />
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
+            <FormProvider {...form}>
+              <form onSubmit={form.handleSubmit(onSubmit)} className='space-y-4'>
+                <Controller
+                  control={form.control}
+                  name='redirect'
+                  render={({ field, fieldState }) => (
+                    <div className='space-y-2'>
+                      <RedirectFilterBuilder
+                        value={field.value ?? ''}
+                        onChange={field.onChange}
+                        label='Redirect URL'
+                        placeholder='/product/some-slug or /search?...'
+                      />
+                      {fieldState.error?.message && (
+                        <p className='text-[0.8rem] font-medium text-red-600'>
+                          {String(fieldState.error.message)}
+                        </p>
+                      )}
+                    </div>
+                  )}
+                />
 
-              <FormField
-                control={form.control}
-                name='bannerUrl'
-                render={() => (
-                  <FormItem>
-                    <FormLabel>Banner</FormLabel>
-                    <Card>
-                      <CardContent className='mt-2 min-h-24'>
-                        <FormControl>
+                <Controller
+                  control={form.control}
+                  name='bannerUrl'
+                  render={({ fieldState }) => (
+                    <div className='space-y-2'>
+                      <label className={`text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70${fieldState.error ? ' text-red-600' : ''}`}>
+                        Banner
+                      </label>
+                      <div className='text-main'>
+                        <div className='p-2 sm:p-6 pt-0 mt-2 min-h-24'>
                           <ImageUpload
                             entity='banner'
                             value={bannerUrl}
                             onChange={(key) => form.setValue('bannerUrl', key)}
                             label='Upload banner'
                           />
-                        </FormControl>
-                      </CardContent>
-                    </Card>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-
-              <div className='grid grid-cols-2 gap-4'>
-                <FormField
-                  control={form.control}
-                  name='status'
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Status</FormLabel>
-                      <Select
-                        onValueChange={field.onChange}
-                        value={field.value}
-                      >
-                        <FormControl>
-                          <SelectTrigger>
-                            <SelectValue placeholder='Select status' />
-                          </SelectTrigger>
-                        </FormControl>
-                        <SelectContent>
-                          <SelectItem value='ACTIVE'>Active</SelectItem>
-                          <SelectItem value='INACTIVE'>Inactive</SelectItem>
-                        </SelectContent>
-                      </Select>
-                      <FormMessage />
-                    </FormItem>
+                        </div>
+                      </div>
+                      {fieldState.error?.message && (
+                        <p className='text-[0.8rem] font-medium text-red-600'>
+                          {String(fieldState.error.message)}
+                        </p>
+                      )}
+                    </div>
                   )}
                 />
 
-                <FormField
-                  control={form.control}
-                  name='expireAt'
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Expires on (optional)</FormLabel>
-                      <FormControl>
-                        <Input type='date' {...field} />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-              </div>
+                <div className='grid grid-cols-2 gap-4'>
+                  <Controller
+                    control={form.control}
+                    name='status'
+                    render={({ field, fieldState }) => (
+                      <div className='space-y-2'>
+                        <label className={`text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70${fieldState.error ? ' text-red-600' : ''}`}>
+                          Status
+                        </label>
+                        <SelectPrimitive.Root
+                          onValueChange={field.onChange}
+                          value={field.value}
+                        >
+                          <SelectPrimitive.Trigger className='flex h-9 w-full max-w-md items-center justify-between whitespace-nowrap rounded-md border border-main bg-transparent px-3 py-2 text-sm ring-offset-gray-light placeholder:text-main focus:outline-none focus:ring-1 focus:ring-main disabled:cursor-not-allowed disabled:opacity-50 [&>span]:line-clamp-1'>
+                            <SelectPrimitive.Value placeholder='Select status' />
+                            <SelectPrimitive.Icon asChild>
+                              <ChevronDown className='h-4 w-4 opacity-50' />
+                            </SelectPrimitive.Icon>
+                          </SelectPrimitive.Trigger>
+                          <SelectPrimitive.Portal>
+                            <SelectPrimitive.Content
+                              className='relative z-50 max-h-96 min-w-[8rem] overflow-hidden rounded-md border bg-light text-main data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[side=bottom]:translate-y-1 data-[side=left]:-translate-x-1 data-[side=right]:translate-x-1 data-[side=top]:-translate-y-1'
+                              position='popper'
+                            >
+                              <SelectPrimitive.ScrollUpButton className='flex cursor-default items-center justify-center py-1'>
+                                <ChevronUp className='h-4 w-4' />
+                              </SelectPrimitive.ScrollUpButton>
+                              <SelectPrimitive.Viewport className='p-1 h-[var(--radix-select-trigger-height)] w-full min-w-[var(--radix-select-trigger-width)]'>
+                                {[
+                                  { value: 'ACTIVE', label: 'Active' },
+                                  { value: 'INACTIVE', label: 'Inactive' },
+                                ].map((opt) => (
+                                  <SelectPrimitive.Item
+                                    key={opt.value}
+                                    value={opt.value}
+                                    className='relative flex w-full cursor-default select-none items-center rounded-sm py-1.5 pl-2 pr-8 text-sm outline-none focus:bg-secondary focus:text-main data-[disabled]:pointer-events-none data-[disabled]:opacity-50'
+                                  >
+                                    <span className='absolute right-2 flex h-3.5 w-3.5 items-center justify-center'>
+                                      <SelectPrimitive.ItemIndicator>
+                                        <Check className='h-4 w-4' />
+                                      </SelectPrimitive.ItemIndicator>
+                                    </span>
+                                    <SelectPrimitive.ItemText>{opt.label}</SelectPrimitive.ItemText>
+                                  </SelectPrimitive.Item>
+                                ))}
+                              </SelectPrimitive.Viewport>
+                              <SelectPrimitive.ScrollDownButton className='flex cursor-default items-center justify-center py-1'>
+                                <ChevronDown className='h-4 w-4' />
+                              </SelectPrimitive.ScrollDownButton>
+                            </SelectPrimitive.Content>
+                          </SelectPrimitive.Portal>
+                        </SelectPrimitive.Root>
+                        {fieldState.error?.message && (
+                          <p className='text-[0.8rem] font-medium text-red-600'>
+                            {String(fieldState.error.message)}
+                          </p>
+                        )}
+                      </div>
+                    )}
+                  />
 
-              <DialogFooter>
-                <Button
-                  type='button'
-                  variant='outline'
-                  onClick={() => setDialogOpen(false)}
-                >
-                  Cancel
-                </Button>
-                <Button
-                  type='submit'
-                  disabled={form.formState.isSubmitting}
-                >
-                  {form.formState.isSubmitting
-                    ? 'Saving...'
-                    : editing
-                      ? 'Save Changes'
-                      : 'Create'}
-                </Button>
-              </DialogFooter>
-            </form>
-          </Form>
-        </DialogContent>
-      </Dialog>
+                  <Controller
+                    control={form.control}
+                    name='expireAt'
+                    render={({ field, fieldState }) => (
+                      <div className='space-y-2'>
+                        <label className={`text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70${fieldState.error ? ' text-red-600' : ''}`}>
+                          Expires on (optional)
+                        </label>
+                        <input
+                          type='date'
+                          className='flex h-10 w-full  border border-main/80 bg-secondary px-4 py-1 text-base transition-all duration-200 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-main placeholder:text-main/70 focus-visible:outline-none focus-visible:border-main focus-visible:ring-2 focus-visible:ring-main/20 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm'
+                          {...field}
+                        />
+                        {fieldState.error?.message && (
+                          <p className='text-[0.8rem] font-medium text-red-600'>
+                            {String(fieldState.error.message)}
+                          </p>
+                        )}
+                      </div>
+                    )}
+                  />
+                </div>
+
+                <div className='flex flex-col-reverse sm:flex-row sm:justify-end sm:space-x-2'>
+                  <button
+                    type='button'
+                    onClick={() => setDialogOpen(false)}
+                    className='inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-semibold tracking-tight transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-main/40 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-light disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 border border-main bg-gray-light hover:bg-secondary hover:text-main h-10 px-5 py-2'
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type='submit'
+                    disabled={form.formState.isSubmitting}
+                    className='inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-semibold tracking-tight transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-main/40 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-light disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 bg-gradient-to-b from-main to-main text-light active:scale-[0.98] hover:from-main hover:to-main h-10 px-5 py-2'
+                  >
+                    {form.formState.isSubmitting
+                      ? 'Saving...'
+                      : editing
+                        ? 'Save Changes'
+                        : 'Create'}
+                  </button>
+                </div>
+              </form>
+            </FormProvider>
+            <DialogPrimitive.Close className='absolute right-4 top-4 rounded-sm opacity-70 ring-offset-gray-light transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-main focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-secondary data-[state=open]:text-main'>
+              <X className='h-4 w-4' />
+              <span className='sr-only'>Close</span>
+            </DialogPrimitive.Close>
+          </DialogPrimitive.Content>
+        </DialogPrimitive.Portal>
+      </DialogPrimitive.Root>
     </div>
   )
 }

@@ -1,28 +1,54 @@
 'use client'
 
-import { ChevronDown, Mail, Search } from 'lucide-react'
+import { Mail, Search } from 'lucide-react'
 import Link from 'next/link'
-import { useMemo, useState } from 'react'
-import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
+import { useEffect, useMemo, useState } from 'react'
+import { cn } from '@/lib/utils'
 import { IFaq } from '@/lib/models/faq.model'
+import FaqAccordion from '@/components/shared/faq/faq-accordion'
 
-export default function FaqClient({ initialFaqs }: { initialFaqs: IFaq[] }) {
+export default function FaqClient() {
   const [query, setQuery] = useState('')
-  const [openIndex, setOpenIndex] = useState<number | null>(0)
+  const [faqs, setFaqs] = useState<IFaq[]>([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
+  const [reloadKey, setReloadKey] = useState(0)
+
+  useEffect(() => {
+    let active = true
+
+    const loadFaqs = async () => {
+      setLoading(true)
+      setError('')
+      try {
+        const res = await fetch('/api/faqs', { cache: 'no-store' })
+        if (!res.ok) throw new Error('Failed to load FAQs')
+        const data = (await res.json()) as { faqs?: IFaq[] }
+        if (active) setFaqs(data.faqs ?? [])
+      } catch (err) {
+        if (active)
+          setError(err instanceof Error ? err.message : 'Failed to load FAQs')
+      } finally {
+        if (active) setLoading(false)
+      }
+    }
+
+    loadFaqs()
+
+    return () => {
+      active = false
+    }
+  }, [reloadKey])
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()
-    if (!q) return initialFaqs
-    return initialFaqs.filter(
+    if (!q) return faqs
+    return faqs.filter(
       (faq) =>
         faq.question.toLowerCase().includes(q) ||
         faq.answer.toLowerCase().includes(q)
     )
-  }, [query, initialFaqs])
-
-  const toggle = (index: number) =>
-    setOpenIndex((current) => (current === index ? null : index))
+  }, [query, faqs])
 
   return (
     <div>
@@ -42,14 +68,16 @@ export default function FaqClient({ initialFaqs }: { initialFaqs: IFaq[] }) {
 
           <div className='relative mx-auto mt-6 max-w-xl'>
             <Search className='pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-main' />
-            <Input
+            <input
               value={query}
               onChange={(e) => {
                 setQuery(e.target.value)
-                setOpenIndex(null)
               }}
               placeholder='Search a question... e.g. shipping, return, payment'
-              className='h-13 rounded-full border-main/70 pl-12 py-3.5 text-base  focus-visible:ring-oranges/60'
+              className={cn(
+                'flex h-10 w-full  border border-main/80 bg-secondary px-4 py-1 text-base transition-all duration-200 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-main placeholder:text-main/70 focus-visible:outline-none focus-visible:border-main focus-visible:ring-2 focus-visible:ring-main/20 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm',
+                'h-13 rounded-full border-main/70 pl-12 py-3.5 text-base  focus-visible:ring-oranges/60'
+              )}
             />
           </div>
         </div>
@@ -57,74 +85,80 @@ export default function FaqClient({ initialFaqs }: { initialFaqs: IFaq[] }) {
 
       {/* FAQ accordion */}
       <div className='mx-auto max-w-3xl px-4 py-10 md:px-8 lg:px-12'>
-        <div className='mb-4 flex items-center justify-between'>
-          <h2 className='text-sm font-bold uppercase tracking-[0.16em] text-main'>
-            {filtered.length} {filtered.length === 1 ? 'question' : 'questions'}
-          </h2>
-          {query && (
-            <Button
-              variant='ghost'
-              size='sm'
-              onClick={() => setQuery('')}
-              className='text-main hover:text-main'
-            >
-              Clear search
-            </Button>
-          )}
-        </div>
-
-        {filtered.length > 0 ? (
+        {loading ? (
           <div className='space-y-4'>
-            {filtered.map((faq, index) => {
-              const isOpen = openIndex === index
-              return (
-                <div
-                  key={faq._id ? String(faq._id) : faq.question}
-                  className={`overflow-hidden rounded-2xl border bg-gray-light transition-all duration-300 ${
-                    isOpen
-                      ? 'border-main/40 '
-                      : 'border-main/60  '
-                  }`}
-                >
-                  <button
-                    type='button'
-                    onClick={() => toggle(index)}
-                    aria-expanded={isOpen}
-                    className='flex w-full items-center justify-between gap-4 px-5 py-4 text-left'
-                  >
-                    <span className='text-base font-semibold tracking-tight'>
-                      {faq.question}
-                    </span>
-                    <ChevronDown
-                      className={`h-5 w-5 shrink-0 text-oranges transition-transform duration-300 ${
-                        isOpen ? 'rotate-180' : ''
-                      }`}
-                    />
-                  </button>
-                  {isOpen && (
-                    <div className='border-t border-main/50 px-5 py-4 text-[15px] leading-relaxed text-main whitespace-pre-wrap'>
-                      {faq.answer}
-                    </div>
-                  )}
-                </div>
-              )
-            })}
+            {Array.from({ length: 4 }).map((_, index) => (
+              <div
+                key={index}
+                className='h-16 animate-pulse border border-main/30 bg-main/5'
+              />
+            ))}
+          </div>
+        ) : error ? (
+          <div className='rounded-2xl border border-dashed border-main/70 py-16 text-center'>
+            <h3 className='text-lg font-semibold'>Could not load FAQs</h3>
+            <p className='mt-1 text-sm text-main'>{error}</p>
+            <button
+              type='button'
+              onClick={() => setReloadKey((key) => key + 1)}
+              className={cn(
+                'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-semibold tracking-tight transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-main/40 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-light disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0',
+                'border border-main bg-gray-light hover:bg-secondary hover:text-main',
+                'mt-5 h-10 rounded-full px-5 py-2'
+              )}
+            >
+              Try again
+            </button>
           </div>
         ) : (
-          <div className='rounded-2xl border border-dashed border-main/70 py-16 text-center'>
-            <Search className='mx-auto h-10 w-10 text-main/40' />
-            <h3 className='mt-3 text-lg font-semibold'>No answers found</h3>
-            <p className='mt-1 text-sm text-main'>
-              Try a different keyword, or reach out to our support team below.
-            </p>
-            <Button
-              variant='outline'
-              className='mt-5 rounded-full'
-              onClick={() => setQuery('')}
-            >
-              Show all questions
-            </Button>
-          </div>
+          <>
+            <div className='mb-4 flex items-center justify-between'>
+              <h2 className='text-sm font-bold uppercase tracking-[0.16em] text-main'>
+                {filtered.length}{' '}
+                {filtered.length === 1 ? 'question' : 'questions'}
+              </h2>
+              {query && (
+                <button
+                  onClick={() => setQuery('')}
+                  className={cn(
+                    'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-semibold tracking-tight transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-main/40 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-light disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0',
+                    'hover:bg-secondary hover:text-main',
+                    'h-8 rounded-lg px-3 text-xs',
+                    'text-main hover:text-main'
+                  )}
+                >
+                  Clear search
+                </button>
+              )}
+            </div>
+
+            {filtered.length > 0 ? (
+              <FaqAccordion
+                key={query}
+                faqs={filtered}
+                defaultOpenIndex={query ? null : 0}
+              />
+            ) : (
+              <div className='rounded-2xl border border-dashed border-main/70 py-16 text-center'>
+                <Search className='mx-auto h-10 w-10 text-main/40' />
+                <h3 className='mt-3 text-lg font-semibold'>No answers found</h3>
+                <p className='mt-1 text-sm text-main'>
+                  Try a different keyword, or reach out to our support team below.
+                </p>
+                <button
+                  className={cn(
+                    'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-semibold tracking-tight transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-main/40 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-light disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0',
+                    'border border-main bg-gray-light hover:bg-secondary hover:text-main',
+                    'h-10 px-5 py-2',
+                    'mt-5 rounded-full'
+                  )}
+                  onClick={() => setQuery('')}
+                >
+                  Show all questions
+                </button>
+              </div>
+            )}
+          </>
         )}
       </div>
 
@@ -140,9 +174,17 @@ export default function FaqClient({ initialFaqs }: { initialFaqs: IFaq[] }) {
               Our support team is here to help. Reach out to us and we&apos;ll
               get back to you as soon as possible.
             </p>
-            <Button asChild size='lg' className='rounded-full text-light hover:bg-oranges '>
-              <Link href='/contact-us'>Contact Us</Link>
-            </Button>
+            <Link
+              href='/contact-us'
+              className={cn(
+                'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-semibold tracking-tight transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-main/40 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-light disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0',
+                'bg-gradient-to-b from-main to-main text-light active:scale-[0.98] hover:from-main hover:to-main',
+                'h-11 rounded-lg px-8',
+                'rounded-full text-light hover:bg-oranges '
+              )}
+            >
+              Contact Us
+            </Link>
           </div>
         </div>
       </div>

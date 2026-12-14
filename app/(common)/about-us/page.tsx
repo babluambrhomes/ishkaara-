@@ -18,7 +18,7 @@ import {
   Users,
 } from 'lucide-react'
 
-import { Button } from '@/components/ui/button'
+import { cn } from '@/lib/utils'
 import { getSetting } from '@/lib/actions/setting.actions'
 import { TiptapContent } from '@/components/editor/tiptap-content'
 
@@ -287,19 +287,29 @@ export default async function AboutUsPage() {
           </p>
         </div>
         <div className='flex flex-col items-center gap-3 sm:flex-row'>
-          <Button asChild className='rounded-circle px-8'>
-            <Link href='/search'>Shop Now</Link>
-          </Button>
-          <Button
-            asChild
-            variant='outline'
-            className='rounded-circle px-8'
+          <Link
+            href='/search'
+            className={cn(
+              'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-semibold tracking-tight transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-main/40 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-light disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0',
+              'bg-gradient-to-b from-main to-main text-light active:scale-[0.98] hover:from-main hover:to-main',
+              'h-10 px-5 py-2',
+              'rounded-circle px-8'
+            )}
           >
-            <Link href='/contact-us'>
-              <Users className='h-4 w-4' />
-              Talk to Us
-            </Link>
-          </Button>
+            Shop Now
+          </Link>
+          <Link
+            href='/contact-us'
+            className={cn(
+              'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-semibold tracking-tight transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-main/40 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-light disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0',
+              'border border-main bg-gray-light hover:bg-secondary hover:text-main',
+              'h-10 px-5 py-2',
+              'rounded-circle px-8'
+            )}
+          >
+            <Users className='h-4 w-4' />
+            Talk to Us
+          </Link>
         </div>
       </div>
     </div>

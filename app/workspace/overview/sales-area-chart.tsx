@@ -28,7 +28,7 @@ const CustomTooltip: React.FC<CustomTooltipProps> = ({
 }) => {
   if (active && payload && payload.length) {
     return (
-      <div className='rounded-xl border border-main/60 bg-secondary px-3 py-2 '>
+      <div className=' border border-main/60 bg-secondary px-3 py-2 '>
         <p className='text-xs font-medium text-main'>
           {label && formatDateTime(new Date(label)).dateOnly}
         </p>

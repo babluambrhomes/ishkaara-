@@ -16,11 +16,7 @@ const config: Config = {
         dark: '#000000',
         light: '#FFFFFF',
       },
-      borderRadius: {
-        lg: '0',
-        md: '0',
-        sm: '0',
-      },
+
       fontFamily: {
         sans: [
           'var(--font-sans)',

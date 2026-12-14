@@ -224,14 +224,19 @@ export async function getProductsByTag({
 // AGGREGATED HOME PAGE DATA (single entry point for the home page)
 export async function getHomePageData() {
   await connectToDatabase()
-  const [heroBanners, categories] = await Promise.all([
+  const [heroBanners, categories, products] = await Promise.all([
     getActiveHeroBanners({ limit: 10 }),
     getAllCategories(),
+    Product.find({ status: 'public' })
+      .sort({ createdAt: -1 })
+      .limit(10)
+      .lean(),
   ])
 
   return {
     heroBanners,
     categories,
+    products: toPublicProductsList(products),
   }
 }
 
@@ -311,6 +316,7 @@ export async function getAllProducts({
   price,
   rating,
   size,
+  material,
   sort,
 }: {
   query: string
@@ -321,6 +327,7 @@ export async function getAllProducts({
   price?: string
   rating?: string
   size?: string
+  material?: string
   sort?: string
 }) {
   const {
@@ -329,15 +336,20 @@ export async function getAllProducts({
   limit = limit || pageSize
   await connectToDatabase()
 
-  const queryFilter =
-    query && query !== 'all'
-      ? {
-          name: {
-            $regex: query,
-            $options: 'i',
-          },
-        }
-      : {}
+  const andClauses: Record<string, unknown>[] = []
+  if (query && query !== 'all') {
+    andClauses.push({ name: { $regex: query, $options: 'i' } })
+  }
+  if (material && material !== 'all') {
+    andClauses.push({
+      $or: [
+        { name: { $regex: material, $options: 'i' } },
+        { tags: { $regex: material, $options: 'i' } },
+        { description: { $regex: material, $options: 'i' } },
+      ],
+    })
+  }
+  const textFilter = andClauses.length > 0 ? { $and: andClauses } : {}
   const categoryFilter =
     category && category !== 'all' ? { categoryName: category } : {}
   const tagFilter = tag && tag !== 'all' ? { tags: tag } : {}
@@ -363,29 +375,22 @@ export async function getAllProducts({
         }
       : {}
   const statusFilter = { status: 'public' as const }
-  const products = await Product.find({
+  const filter = {
     ...statusFilter,
-    ...queryFilter,
+    ...textFilter,
     ...tagFilter,
     ...categoryFilter,
     ...priceFilter,
     ...ratingFilter,
     ...sizeFilter,
-  })
+  }
+  const products = await Product.find(filter)
     .sort(orderBy(sort))
     .skip(limit * (Number(page) - 1))
     .limit(limit)
     .lean()
 
-  const countProducts = await Product.countDocuments({
-    ...statusFilter,
-    ...queryFilter,
-    ...tagFilter,
-    ...categoryFilter,
-    ...priceFilter,
-    ...ratingFilter,
-    ...sizeFilter,
-  })
+  const countProducts = await Product.countDocuments(filter)
   return {
     products: toPublicProductsList(products),
     totalPages: Math.ceil(countProducts / limit),

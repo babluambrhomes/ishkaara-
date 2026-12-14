@@ -2,44 +2,48 @@
 
 import { Heart } from 'lucide-react'
 import Link from 'next/link'
-import { Button } from '@/components/ui/button'
+import { cn } from '@/lib/utils'
 import useIsMounted from '@/hooks/use-is-mounted'
 import useWishlistStore from '@/hooks/use-wishlist-store'
-import ProductCard from '@/components/shared/product/product-card'
+import { WishlistProductCard } from '@/components/shared/product/product-card'
+import Breadcrumbs, { BreadcrumbItem } from '@/components/shared/breadcrumbs'
+import Image from 'next/image'
 
 export default function WishlistPage() {
   const isMounted = useIsMounted()
   const items = useWishlistStore((state) => state.items)
   const removeItem = useWishlistStore((state) => state.removeItem)
 
+  const breadcrumbItems: BreadcrumbItem[] = [
+    { label: 'wishlist', href: 'wishlist' },
+  ]
+
+
   return (
     <div>
-      {/* Hero / header band */}
-      <div className='border-b border-main/60 bg-gradient-to-br from-main/[0.08] via-gray-light to-oranges/[0.12]'>
-        <div className='px-4 py-8 md:px-8 lg:px-12'>
-          <p className='mb-1 text-xs font-semibold uppercase tracking-[0.2em] text-oranges'>
-            Your favorites
-          </p>
-          <h1 className='premium-title text-3xl font-bold tracking-tight lg:text-4xl'>
-            Wishlist
-          </h1>
-          {isMounted && items.length > 0 && (
-            <p className='mt-3 text-main'>
-              {items.length} {items.length === 1 ? 'item' : 'items'} saved for
-              later
-            </p>
-          )}
-        </div>
+      <div className='py-4'>
+        <Breadcrumbs items={breadcrumbItems} />
       </div>
 
-      <div className='px-4 py-8 md:px-8 lg:px-12'>
+      <div className='px-3'>
+        <Image src='/common/wishlist.png' alt='' width={200} height={100} className='w-full h-auto' />
+      </div>
+      {/* Hero / header band */}
+      <div className='px-4 '>
+        {isMounted && items.length > 0 && (
+          <p className='mt-3 text-2xl text-main '>
+            My Wishlist  {items.length} {items.length === 1 ? 'item' : 'items'} items
+          </p>
+        )}
+      </div>
+
+      <div className=' py-8 px-3'>
         {isMounted && items.length > 0 ? (
-          <div className='grid grid-cols-2 gap-3 sm:gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4'>
+          <div className='grid grid-cols-1 gap-4 lg:grid-cols-2'>
             {items.map((item) => (
-              <ProductCard
+              <WishlistProductCard
                 key={item._id}
                 product={item}
-                isWishlist
                 onRemove={removeItem}
               />
             ))}
@@ -53,9 +57,17 @@ export default function WishlistPage() {
             <p className='mt-1 text-sm text-main'>
               Tap the heart on any product to save it here.
             </p>
-            <Button asChild className='mt-6 rounded-full'>
-              <Link href='/search'>Start shopping</Link>
-            </Button>
+            <Link
+              href='/search'
+              className={cn(
+                'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-semibold tracking-tight transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-main/40 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-light disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0',
+                'bg-gradient-to-b from-main to-main text-light active:scale-[0.98] hover:from-main hover:to-main',
+                'h-10 px-5 py-2',
+                'mt-6 rounded-full'
+              )}
+            >
+              Start shopping
+            </Link>
           </div>
         )}
       </div>

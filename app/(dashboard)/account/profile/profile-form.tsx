@@ -3,27 +3,11 @@
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { useSession } from 'next-auth/react'
-import { useForm } from 'react-hook-form'
+import { Controller, FormProvider, useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 
-import { Button } from '@/components/ui/button'
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card'
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from '@/components/ui/form'
-import { Input } from '@/components/ui/input'
+import { cn } from '@/lib/utils'
 import { useToast } from '@/hooks/use-toast'
 import {
   initiateGoogleAttach,
@@ -118,19 +102,25 @@ function AddPhoneFlow() {
       <div className='mt-4 space-y-3'>
         {step === 'phone' ? (
           <form onSubmit={phoneForm.handleSubmit(sendOtp)} className='space-y-3'>
-            <Input
+            <input
               type='tel'
               inputMode='tel'
               placeholder='Enter phone number'
+              className='flex h-10 w-full  border border-main/80 bg-secondary px-4 py-1 text-base transition-all duration-200 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-main placeholder:text-main/70 focus-visible:outline-none focus-visible:border-main focus-visible:ring-2 focus-visible:ring-main/20 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm'
               {...phoneForm.register('phone')}
             />
-            <Button
+            <button
               type='submit'
               disabled={submitting}
-              className='h-10 rounded-full px-6'
+              className={cn(
+                'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-semibold tracking-tight transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-main/40 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-light disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0',
+                'bg-gradient-to-b from-main to-main text-light active:scale-[0.98] hover:from-main hover:to-main',
+                'h-10 px-5 py-2',
+                'h-10 rounded-full px-6'
+              )}
             >
               {submitting ? 'Sending...' : 'Send OTP'}
-            </Button>
+            </button>
           </form>
         ) : (
           <form onSubmit={otpForm.handleSubmit(verify)} className='space-y-3'>
@@ -140,20 +130,26 @@ function AddPhoneFlow() {
                 Demo OTP: <span className='font-semibold'>{sentOtp}</span>
               </p>
             </div>
-            <Input
+            <input
               inputMode='numeric'
               maxLength={6}
               placeholder='Enter 6 digit OTP'
+              className='flex h-10 w-full  border border-main/80 bg-secondary px-4 py-1 text-base transition-all duration-200 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-main placeholder:text-main/70 focus-visible:outline-none focus-visible:border-main focus-visible:ring-2 focus-visible:ring-main/20 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm'
               {...otpForm.register('otp')}
             />
             <div className='flex flex-wrap items-center gap-3'>
-              <Button
+              <button
                 type='submit'
                 disabled={submitting}
-                className='h-10 rounded-full px-6'
+                className={cn(
+                  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-semibold tracking-tight transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-main/40 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-light disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0',
+                  'bg-gradient-to-b from-main to-main text-light active:scale-[0.98] hover:from-main hover:to-main',
+                  'h-10 px-5 py-2',
+                  'h-10 rounded-full px-6'
+                )}
               >
                 {submitting ? 'Verifying...' : 'Verify & Link'}
-              </Button>
+              </button>
               <button
                 type='button'
                 className='text-sm font-medium text-main hover:underline'
@@ -220,13 +216,15 @@ export default function ProfileForm({
         </div>
       )}
 
-      <Card className='rounded-3xl border-main/60 bg-light '>
-        <CardHeader>
-          <CardTitle className='text-lg tracking-tight'>Edit Profile</CardTitle>
-          <CardDescription>Update your personal information</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <Form {...form}>
+      <div className={cn(' text-main ', 'rounded-3xl border-main/60 bg-light ')}>
+        <div className='flex flex-col space-y-1.5 p-6'>
+          <div className={cn('font-semibold leading-none tracking-tight', 'text-lg tracking-tight')}>
+            Edit Profile
+          </div>
+          <div className='text-sm text-main'>Update your personal information</div>
+        </div>
+        <div className='p-2 sm:p-6 pt-0'>
+          <FormProvider {...form}>
             <form
               method='post'
               onSubmit={form.handleSubmit(onProfileSubmit)}
@@ -241,43 +239,68 @@ export default function ProfileForm({
                   label='Upload photo'
                 />
               </div>
-              <FormField
+              <Controller
                 control={form.control}
                 name='name'
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Full Name</FormLabel>
-                    <FormControl>
-                      <Input placeholder='Your name' {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
+                render={({ field, fieldState }) => (
+                  <div className='space-y-2'>
+                    <label
+                      htmlFor='profile-name'
+                      className={cn(
+                        'text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70',
+                        fieldState.error && 'text-red-600'
+                      )}
+                    >
+                      Full Name
+                    </label>
+                    <input
+                      id='profile-name'
+                      placeholder='Your name'
+                      aria-invalid={!!fieldState.error}
+                      className='flex h-10 w-full  border border-main/80 bg-secondary px-4 py-1 text-base transition-all duration-200 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-main placeholder:text-main/70 focus-visible:outline-none focus-visible:border-main focus-visible:ring-2 focus-visible:ring-main/20 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm'
+                      {...field}
+                    />
+                    {fieldState.error?.message && (
+                      <p className='text-[0.8rem] font-medium text-red-600'>
+                        {String(fieldState.error.message)}
+                      </p>
+                    )}
+                  </div>
                 )}
               />
               <div className='flex flex-wrap gap-3 pt-2'>
-                <Button
+                <button
                   type='submit'
                   disabled={form.formState.isSubmitting}
-                  className='h-10 rounded-full px-6'
+                  className={cn(
+                    'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-semibold tracking-tight transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-main/40 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-light disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0',
+                    'bg-gradient-to-b from-main to-main text-light active:scale-[0.98] hover:from-main hover:to-main',
+                    'h-10 px-5 py-2',
+                    'h-10 rounded-full px-6'
+                  )}
                 >
                   {form.formState.isSubmitting ? 'Saving...' : 'Save Changes'}
-                </Button>
-                <Button
+                </button>
+                <button
                   type='button'
-                  variant='outline'
-                  className='h-10 rounded-full px-6'
+                  className={cn(
+                    'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-semibold tracking-tight transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-main/40 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-light disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0',
+                    'border border-main bg-gray-light hover:bg-secondary hover:text-main',
+                    'h-10 px-5 py-2',
+                    'h-10 rounded-full px-6'
+                  )}
                   onClick={() => router.back()}
                 >
                   Cancel
-                </Button>
+                </button>
               </div>
             </form>
-          </Form>
-        </CardContent>
-      </Card>
+          </FormProvider>
+        </div>
+      </div>
 
-      <Card className='rounded-3xl border-main/60 bg-light '>
-        <CardContent className='space-y-5 p-6'>
+      <div className={cn(' text-main ', 'rounded-3xl border-main/60 bg-light ')}>
+        <div className={cn('p-2 sm:p-6 pt-0', 'space-y-5 p-6')}>
           <div className='flex flex-wrap items-center justify-between gap-3'>
             <div className='flex items-center gap-3'>
               <span className='flex h-9 w-9 shrink-0 items-center justify-center rounded-circle bg-main/5 text-main'>
@@ -323,12 +346,17 @@ export default function ProfileForm({
                 <p className='mt-1 text-xs text-main'>
                   Connect your Google account to add and verify your email.
                 </p>
-                <Button
+                <button
                   type='submit'
-                  className='mt-3 h-10 rounded-full px-5'
+                  className={cn(
+                    'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-semibold tracking-tight transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-main/40 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-light disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0',
+                    'bg-gradient-to-b from-main to-main text-light active:scale-[0.98] hover:from-main hover:to-main',
+                    'h-10 px-5 py-2',
+                    'mt-3 h-10 rounded-full px-5'
+                  )}
                 >
                   Connect Google
-                </Button>
+                </button>
               </div>
             </form>
           )}
@@ -361,8 +389,8 @@ export default function ProfileForm({
           </div>
 
           {needsPhone && <AddPhoneFlow />}
-        </CardContent>
-      </Card>
+        </div>
+      </div>
     </div>
   )
 }

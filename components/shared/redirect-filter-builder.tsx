@@ -1,18 +1,8 @@
 'use client'
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { ExternalLink } from 'lucide-react'
-
-import { Input } from '@/components/ui/input'
-import { FormLabel } from '@/components/ui/form'
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select'
-import { Badge } from '@/components/ui/badge'
+import * as SelectPrimitive from '@radix-ui/react-select'
+import { Check, ChevronDown, ChevronUp, ExternalLink } from 'lucide-react'
 import { formatCurrency, toSlug } from '@/lib/utils'
 import {
   buildSearchUrl,
@@ -32,6 +22,61 @@ export const emptyBuilder: BuilderState = emptySearchFilterState
 export { buildSearchUrl, parseSearchUrl }
 
 const ALL = 'all'
+
+const inputClass =
+  'flex h-10 w-full  border border-main/80 bg-secondary px-4 py-1 text-base transition-all duration-200 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-main placeholder:text-main/70 focus-visible:outline-none focus-visible:border-main focus-visible:ring-2 focus-visible:ring-main/20 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm'
+
+function FilterSelect({
+  value,
+  onValueChange,
+  placeholder,
+  options,
+}: {
+  value: string
+  onValueChange: (value: string) => void
+  placeholder: string
+  options: { value: string; label: string }[]
+}) {
+  return (
+    <SelectPrimitive.Root value={value} onValueChange={onValueChange}>
+      <SelectPrimitive.Trigger className='flex h-9 w-full max-w-md items-center justify-between whitespace-nowrap rounded-md border border-main bg-transparent px-3 py-2 text-sm ring-offset-gray-light placeholder:text-main focus:outline-none focus:ring-1 focus:ring-main disabled:cursor-not-allowed disabled:opacity-50 [&>span]:line-clamp-1'>
+        <SelectPrimitive.Value placeholder={placeholder} />
+        <SelectPrimitive.Icon asChild>
+          <ChevronDown className='h-4 w-4 opacity-50' />
+        </SelectPrimitive.Icon>
+      </SelectPrimitive.Trigger>
+      <SelectPrimitive.Portal>
+        <SelectPrimitive.Content
+          position='popper'
+          className='relative z-50 max-h-96 min-w-[8rem] overflow-hidden rounded-md border bg-light text-main data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[side=bottom]:translate-y-1 data-[side=left]:-translate-x-1 data-[side=right]:translate-x-1 data-[side=top]:-translate-y-1'
+        >
+          <SelectPrimitive.ScrollUpButton className='flex cursor-default items-center justify-center py-1'>
+            <ChevronUp className='h-4 w-4' />
+          </SelectPrimitive.ScrollUpButton>
+          <SelectPrimitive.Viewport className='p-1 h-[var(--radix-select-trigger-height)] w-full min-w-[var(--radix-select-trigger-width)]'>
+            {options.map((opt) => (
+              <SelectPrimitive.Item
+                key={opt.value}
+                value={opt.value}
+                className='relative flex w-full cursor-default select-none items-center rounded-sm py-1.5 pl-2 pr-8 text-sm outline-none focus:bg-secondary focus:text-main data-[disabled]:pointer-events-none data-[disabled]:opacity-50'
+              >
+                <span className='absolute right-2 flex h-3.5 w-3.5 items-center justify-center'>
+                  <SelectPrimitive.ItemIndicator>
+                    <Check className='h-4 w-4' />
+                  </SelectPrimitive.ItemIndicator>
+                </span>
+                <SelectPrimitive.ItemText>{opt.label}</SelectPrimitive.ItemText>
+              </SelectPrimitive.Item>
+            ))}
+          </SelectPrimitive.Viewport>
+          <SelectPrimitive.ScrollDownButton className='flex cursor-default items-center justify-center py-1'>
+            <ChevronDown className='h-4 w-4' />
+          </SelectPrimitive.ScrollDownButton>
+        </SelectPrimitive.Content>
+      </SelectPrimitive.Portal>
+    </SelectPrimitive.Root>
+  )
+}
 
 export function RedirectFilterBuilder({
   value,
@@ -140,96 +185,74 @@ export function RedirectFilterBuilder({
 
   return (
     <div className='space-y-2'>
-      <FormLabel>{label}</FormLabel>
+      <label className='text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70'>
+        {label}
+      </label>
 
       <div className='grid grid-cols-2 gap-2 lg:grid-cols-4'>
-        <Select
+        <FilterSelect
           value={builder.category}
           onValueChange={(v) => update('category', v)}
-        >
-          <SelectTrigger className='h-9'>
-            <SelectValue placeholder='Category' />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value={ALL}>Any category</SelectItem>
-            {categories.map((c) => (
-              <SelectItem key={c} value={c}>
-                {c}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+          placeholder='Category'
+          options={[
+            { value: ALL, label: 'Any category' },
+            ...categories.map((c) => ({ value: c, label: c })),
+          ]}
+        />
 
-        <Select
+        <FilterSelect
           value={builder.rating}
           onValueChange={(v) => update('rating', v)}
-        >
-          <SelectTrigger className='h-9'>
-            <SelectValue placeholder='Rating' />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value={ALL}>Any rating</SelectItem>
-            {SEARCH_RATING_OPTIONS.map((r) => (
-              <SelectItem key={r.value} value={r.value}>
-                {r.label}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+          placeholder='Rating'
+          options={[
+            { value: ALL, label: 'Any rating' },
+            ...SEARCH_RATING_OPTIONS.map((r) => ({
+              value: r.value,
+              label: r.label,
+            })),
+          ]}
+        />
 
-        <Select
+        <FilterSelect
           value={builder.size}
           onValueChange={(v) => update('size', v)}
-        >
-          <SelectTrigger className='h-9'>
-            <SelectValue placeholder='Size' />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value={ALL}>Any size</SelectItem>
-            {sizes.map((s) => (
-              <SelectItem key={s} value={s}>
-                {s}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+          placeholder='Size'
+          options={[
+            { value: ALL, label: 'Any size' },
+            ...sizes.map((s) => ({ value: s, label: s })),
+          ]}
+        />
 
-        <Select value={builder.tag} onValueChange={(v) => update('tag', v)}>
-          <SelectTrigger className='h-9'>
-            <SelectValue placeholder='Tag' />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value={ALL}>Any tag</SelectItem>
-            {tags.map((t) => (
-              <SelectItem key={t} value={toSlug(t)}>
-                {t}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+        <FilterSelect
+          value={builder.tag}
+          onValueChange={(v) => update('tag', v)}
+          placeholder='Tag'
+          options={[
+            { value: ALL, label: 'Any tag' },
+            ...tags.map((t) => ({ value: toSlug(t), label: t })),
+          ]}
+        />
 
-        <Select value={builder.sort} onValueChange={(v) => update('sort', v)}>
-          <SelectTrigger className='h-9'>
-            <SelectValue placeholder='Sort' />
-          </SelectTrigger>
-          <SelectContent>
-            {SEARCH_SORT_ORDERS.map((s) => (
-              <SelectItem key={s.value} value={s.value}>
-                {s.name}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+        <FilterSelect
+          value={builder.sort}
+          onValueChange={(v) => update('sort', v)}
+          placeholder='Sort'
+          options={SEARCH_SORT_ORDERS.map((s) => ({
+            value: s.value,
+            label: s.name,
+          }))}
+        />
       </div>
 
       <div className='grid grid-cols-1 gap-2 sm:grid-cols-2'>
-        <Input
+        <input
           placeholder='Search text (optional)'
           value={builder.q}
           onChange={(e) => update('q', e.target.value)}
+          className={inputClass}
         />
         <div className='flex items-center gap-2'>
-          <Input
+          <input
             type='number'
             min={priceBounds.min}
             max={rangeMax}
@@ -243,9 +266,10 @@ export function RedirectFilterBuilder({
               }))
             }}
             onBlur={(e) => commitPrice(Number(e.target.value), priceRange.hi)}
+            className={inputClass}
           />
           <span className='text-sm text-main'>to</span>
-          <Input
+          <input
             type='number'
             min={priceBounds.min}
             max={rangeMax}
@@ -259,6 +283,7 @@ export function RedirectFilterBuilder({
               }))
             }}
             onBlur={(e) => commitPrice(priceRange.lo, Number(e.target.value))}
+            className={inputClass}
           />
           <span className='shrink-0 text-xs text-main'>
             {formatCurrency(priceBounds.min)} – {formatCurrency(rangeMax)}
@@ -266,14 +291,19 @@ export function RedirectFilterBuilder({
         </div>
       </div>
 
-      <Input
+      <input
         placeholder={placeholder}
         value={value}
         onChange={(e) => onManualChange(e.target.value)}
+        className={inputClass}
       />
 
       <div className='flex flex-wrap items-center gap-2'>
-        {isCustom && value && <Badge variant='outline'>Custom URL</Badge>}
+        {isCustom && value && (
+          <div className='inline-flex items-center rounded-md border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-main focus:ring-offset-2 text-main'>
+            Custom URL
+          </div>
+        )}
         {value && (
           <a
             href={value}

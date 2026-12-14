@@ -13,17 +13,6 @@ import {
 } from 'lucide-react'
 
 import DeleteDialog from '@/components/shared/delete-dialog'
-import { Badge } from '@/components/ui/badge'
-import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from '@/components/ui/table'
 import { useDebouncedValue } from '@/hooks/use-debounce'
 import { useToast } from '@/hooks/use-toast'
 import {
@@ -139,11 +128,11 @@ export default function WorkspaceNewsletterPage() {
             Manage your email subscribers and marketing contacts
           </p>
         </div>
-        <Button
+        <button
+          type='button'
           onClick={handleCopyEmails}
           disabled={isCopying}
-          variant='outline'
-          className='self-start sm:self-auto gap-2'
+          className='inline-flex items-center justify-center whitespace-nowrap rounded-lg text-sm font-semibold tracking-tight transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-main/40 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-light disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 border border-main bg-gray-light hover:bg-secondary hover:text-main h-10 px-5 py-2 self-start sm:self-auto gap-2'
         >
           {copied ? (
             <Check className='h-4 w-4 text-green-600' />
@@ -151,7 +140,7 @@ export default function WorkspaceNewsletterPage() {
             <Copy className='h-4 w-4' />
           )}
           {copied ? 'Copied Emails!' : 'Copy Active Emails'}
-        </Button>
+        </button>
       </div>
 
       {/* Stats Cards */}
@@ -190,8 +179,8 @@ export default function WorkspaceNewsletterPage() {
       {/* Filters and Search Bar */}
       <div className='flex flex-col gap-3 md:flex-row md:items-center md:justify-between'>
         <div className='flex flex-1 flex-col gap-2 sm:flex-row sm:items-center'>
-          <Input
-            className='w-full sm:max-w-xs'
+          <input
+            className='flex h-10  border border-main/80 bg-secondary px-4 py-1 text-base transition-all duration-200 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-main placeholder:text-main/70 focus-visible:outline-none focus-visible:border-main focus-visible:ring-2 focus-visible:ring-main/20 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm w-full sm:max-w-xs'
             type='text'
             value={query}
             onChange={(e) => setQuery(e.target.value)}
@@ -234,73 +223,75 @@ export default function WorkspaceNewsletterPage() {
 
       {/* Table */}
       <div className='overflow-hidden rounded-lg border bg-secondary'>
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead>Email Address</TableHead>
-              <TableHead>Status</TableHead>
-              <TableHead>Subscribed Date</TableHead>
-              <TableHead className='w-[180px] text-right'>Actions</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {data?.data.length === 0 ? (
-              <TableRow>
-                <TableCell colSpan={4} className='h-32 text-center text-main'>
-                  No subscribers found
-                </TableCell>
-              </TableRow>
-            ) : (
-              data?.data.map((sub) => (
-                <TableRow key={String(sub._id)}>
-                  <TableCell>
-                    <div className='flex items-center gap-2'>
-                      <Mail className='h-4 w-4 text-main' />
-                      <a
-                        href={`mailto:${sub.email}`}
-                        className='font-medium text-main hover:text-main hover:underline'
-                      >
-                        {sub.email}
-                      </a>
-                    </div>
-                  </TableCell>
-                  <TableCell>
-                    {sub.isSubscribed ? (
-                      <Badge className='bg-emerald-500/15 text-emerald-700 hover:bg-emerald-500/20 border border-emerald-500/30'>
-                        Subscribed
-                      </Badge>
-                    ) : (
-                      <Badge className='bg-gray-light0/15 text-main hover:bg-gray-light0/20 border border-main/20'>
-                        Unsubscribed
-                      </Badge>
-                    )}
-                  </TableCell>
-                  <TableCell className='text-xs text-main'>
-                    {formatDateTime(sub.createdAt).dateTime}
-                  </TableCell>
-                  <TableCell className='text-right'>
-                    <div className='flex items-center justify-end gap-1.5'>
-                      <Button
-                        variant='outline'
-                        size='sm'
-                        onClick={() => handleToggle(String(sub._id))}
-                      >
-                        {sub.isSubscribed ? 'Deactivate' : 'Activate'}
-                      </Button>
-                      <DeleteDialog
-                        id={String(sub._id)}
-                        action={deleteNewsletterSubscriber}
-                        callbackAction={() =>
-                          loadData(debouncedQuery, page, statusFilter)
-                        }
-                      />
-                    </div>
-                  </TableCell>
-                </TableRow>
-              ))
-            )}
-          </TableBody>
-        </Table>
+        <div className='relative w-full overflow-auto'>
+          <table className='w-full caption-bottom text-sm'>
+            <thead className='[&_tr]:border-b'>
+              <tr className='border-b transition-colors hover:bg-secondary/50 data-[state=selected]:bg-secondary'>
+                <th className='h-10 px-2 text-left align-middle font-medium text-main [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px]'>Email Address</th>
+                <th className='h-10 px-2 text-left align-middle font-medium text-main [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px]'>Status</th>
+                <th className='h-10 px-2 text-left align-middle font-medium text-main [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px]'>Subscribed Date</th>
+                <th className='h-10 px-2 align-middle font-medium text-main [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px] w-[180px] text-right'>Actions</th>
+              </tr>
+            </thead>
+            <tbody className='[&_tr:last-child]:border-0'>
+              {data?.data.length === 0 ? (
+                <tr className='border-b transition-colors hover:bg-secondary/50 data-[state=selected]:bg-secondary'>
+                  <td colSpan={4} className='p-2 align-middle [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px] h-32 text-center text-main'>
+                    No subscribers found
+                  </td>
+                </tr>
+              ) : (
+                data?.data.map((sub) => (
+                  <tr key={String(sub._id)} className='border-b transition-colors hover:bg-secondary/50 data-[state=selected]:bg-secondary'>
+                    <td className='p-2 align-middle [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px]'>
+                      <div className='flex items-center gap-2'>
+                        <Mail className='h-4 w-4 text-main' />
+                        <a
+                          href={`mailto:${sub.email}`}
+                          className='font-medium text-main hover:text-main hover:underline'
+                        >
+                          {sub.email}
+                        </a>
+                      </div>
+                    </td>
+                    <td className='p-2 align-middle [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px]'>
+                      {sub.isSubscribed ? (
+                        <div className='inline-flex items-center rounded-md px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-main focus:ring-offset-2 bg-emerald-500/15 text-emerald-700 hover:bg-emerald-500/20 border border-emerald-500/30'>
+                          Subscribed
+                        </div>
+                      ) : (
+                        <div className='inline-flex items-center rounded-md px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-main focus:ring-offset-2 bg-gray-light0/15 text-main hover:bg-gray-light0/20 border border-main/20'>
+                          Unsubscribed
+                        </div>
+                      )}
+                    </td>
+                    <td className='p-2 align-middle [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px] text-xs text-main'>
+                      {formatDateTime(sub.createdAt).dateTime}
+                    </td>
+                    <td className='p-2 align-middle [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px] text-right'>
+                      <div className='flex items-center justify-end gap-1.5'>
+                        <button
+                          type='button'
+                          onClick={() => handleToggle(String(sub._id))}
+                          className='inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-xs font-semibold tracking-tight transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-main/40 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-light disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 border border-main bg-gray-light hover:bg-secondary hover:text-main h-8 px-3'
+                        >
+                          {sub.isSubscribed ? 'Deactivate' : 'Activate'}
+                        </button>
+                        <DeleteDialog
+                          id={String(sub._id)}
+                          action={deleteNewsletterSubscriber}
+                          callbackAction={() =>
+                            loadData(debouncedQuery, page, statusFilter)
+                          }
+                        />
+                      </div>
+                    </td>
+                  </tr>
+                ))
+              )}
+            </tbody>
+          </table>
+        </div>
 
         {/* Pagination */}
         {(data?.totalPages ?? 0) > 1 && (
@@ -309,22 +300,22 @@ export default function WorkspaceNewsletterPage() {
               Page {page} of {data?.totalPages}
             </div>
             <div className='flex items-center gap-2'>
-              <Button
-                variant='outline'
-                size='sm'
+              <button
+                type='button'
                 onClick={() => handlePageChange('prev')}
                 disabled={Number(page) <= 1}
+                className='inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-xs font-semibold tracking-tight transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-main/40 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-light disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 border border-main bg-gray-light hover:bg-secondary hover:text-main h-8 px-3'
               >
                 <ChevronLeft className='h-4 w-4' /> Previous
-              </Button>
-              <Button
-                variant='outline'
-                size='sm'
+              </button>
+              <button
+                type='button'
                 onClick={() => handlePageChange('next')}
                 disabled={Number(page) >= (data?.totalPages ?? 0)}
+                className='inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-xs font-semibold tracking-tight transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-main/40 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-light disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 border border-main bg-gray-light hover:bg-secondary hover:text-main h-8 px-3'
               >
                 Next <ChevronRight className='h-4 w-4' />
-              </Button>
+              </button>
             </div>
           </div>
         )}

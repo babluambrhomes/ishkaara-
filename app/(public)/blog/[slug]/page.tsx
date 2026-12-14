@@ -2,8 +2,6 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { Badge } from '@/components/ui/badge'
-import { Card, CardContent } from '@/components/ui/card'
 import {
   getBlogPostBySlug,
   getRelatedPosts,
@@ -78,12 +76,9 @@ export default async function BlogPostPage(props: {
         <article className='min-w-0'>
           {/* Article header */}
           <div className='mb-4 flex flex-wrap items-center gap-2 text-xs'>
-            <Badge
-              variant='outline'
-              className='rounded-full border-oranges/40 px-3 py-1 text-oranges'
-            >
+            <div className='inline-flex items-center border text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-main focus:ring-offset-2 rounded-full border-oranges/40 px-3 py-1 text-oranges'>
               {post.categoryName}
-            </Badge>
+            </div>
             <span className='text-main'>
               {formatDateTime(new Date(post.date)).dateOnly}
             </span>
@@ -144,9 +139,9 @@ export default async function BlogPostPage(props: {
           </h2>
           <div className='grid gap-6 sm:grid-cols-2 lg:grid-cols-3'>
             {relatedPosts.map((related) => (
-              <Card
+              <div
                 key={related._id}
-                className='group overflow-hidden rounded-2xl border-main/60  transition-all duration-300 '
+                className='text-main group overflow-hidden rounded-2xl border-main/60  transition-all duration-300 '
               >
                 <Link href={`/blog/${related.slug}`} className='block'>
                   <div className='relative aspect-[16/10] overflow-hidden'>
@@ -159,14 +154,11 @@ export default async function BlogPostPage(props: {
                     />
                   </div>
                 </Link>
-                <CardContent className='p-5'>
+                <div className='p-5'>
                   <div className='mb-2 flex items-center gap-2 text-xs'>
-                    <Badge
-                      variant='outline'
-                      className='rounded-full border-oranges/40 px-2.5 py-0.5 text-oranges'
-                    >
+                    <div className='inline-flex items-center border text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-main focus:ring-offset-2 rounded-full border-oranges/40 px-2.5 py-0.5 text-oranges'>
                       {related.categoryName}
-                    </Badge>
+                    </div>
                     <span className='text-main'>
                       {formatDateTime(new Date(related.date)).dateOnly}
                     </span>
@@ -177,8 +169,8 @@ export default async function BlogPostPage(props: {
                   >
                     {related.title}
                   </Link>
-                </CardContent>
-              </Card>
+                </div>
+              </div>
             ))}
           </div>
         </div>

@@ -6,7 +6,6 @@ import {
   Truck,
 } from 'lucide-react'
 
-import { Badge } from '@/components/ui/badge'
 import { OrderStatus } from '@/types'
 import { cn } from '@/lib/utils'
 
@@ -57,16 +56,15 @@ export default function OrderStatusBadge({
   const Icon = meta.icon
 
   return (
-    <Badge
-      variant='outline'
+    <div
       className={cn(
-        'gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold',
+        'inline-flex items-center border transition-colors focus:outline-none focus:ring-2 focus:ring-main focus:ring-offset-2 gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold text-main',
         meta.className,
         className
       )}
     >
       <Icon className='h-3.5 w-3.5' />
       {meta.label}
-    </Badge>
+    </div>
   )
 }

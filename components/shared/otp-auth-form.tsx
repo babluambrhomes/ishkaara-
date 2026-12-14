@@ -1,26 +1,22 @@
 'use client'
-import { useState } from 'react'
+import { useId, useState } from 'react'
 import Link from 'next/link'
 
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useForm } from 'react-hook-form'
+import { Controller, FormProvider, useForm } from 'react-hook-form'
 import { isRedirectError } from 'next/dist/client/components/redirect-error'
 
 import useSettingStore from '@/hooks/use-setting-store'
 import { toast } from '@/hooks/use-toast'
-import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from '@/components/ui/form'
+import { cn } from '@/lib/utils'
 import { IUserOtpSend, IUserSignIn } from '@/types'
 import { UserOtpSendSchema, UserSignInSchema } from '@/lib/validator'
 import { sendOtp, signInWithOtp } from '@/lib/actions/user.actions'
+
+const otpInputClass =
+  'flex h-10 w-full  border border-main/80 bg-secondary px-4 py-1 text-base transition-all duration-200 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-main placeholder:text-main/70 focus-visible:outline-none focus-visible:border-main focus-visible:ring-2 focus-visible:ring-main/20 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm'
+const otpButtonClass =
+  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-semibold tracking-tight transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-main/40 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-light disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 bg-gradient-to-b from-main to-main text-light active:scale-[0.98] hover:from-main hover:to-main h-10 px-5 py-2'
 
 function TermsNotice() {
   const {
@@ -40,6 +36,7 @@ function TermsNotice() {
 }
 
 function PhoneStep({ onSubmitted }: { onSubmitted: (phone: string, otp: string) => void }) {
+  const phoneId = useId()
   const form = useForm<IUserOtpSend>({
     resolver: zodResolver(UserOtpSendSchema),
     defaultValues: {
@@ -78,33 +75,48 @@ function PhoneStep({ onSubmitted }: { onSubmitted: (phone: string, otp: string) 
   }
 
   return (
-    <Form {...form}>
+    <FormProvider {...form}>
       <form onSubmit={handleSubmit(onPhoneSubmit)}>
         <div className='space-y-6'>
-          <FormField
+          <Controller
             control={control}
             name='phone'
-            render={({ field }) => (
-              <FormItem className='w-full'>
-                <FormLabel>Phone Number</FormLabel>
-                <FormControl>
-                  <Input
-                    type='tel'
-                    placeholder='Enter phone number'
-                    {...field}
-                  />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
+            render={({ field, fieldState }) => (
+              <div className='space-y-2 w-full'>
+                <label
+                  htmlFor={`${phoneId}-form-item`}
+                  className={cn(
+                    'text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70',
+                    fieldState.error && 'text-red-600'
+                  )}
+                >
+                  Phone Number
+                </label>
+                <input
+                  id={`${phoneId}-form-item`}
+                  type='tel'
+                  placeholder='Enter phone number'
+                  aria-invalid={!!fieldState.error}
+                  className={otpInputClass}
+                  {...field}
+                />
+                {fieldState.error?.message && (
+                  <p className='text-[0.8rem] font-medium text-red-600'>
+                    {fieldState.error.message}
+                  </p>
+                )}
+              </div>
             )}
           />
           <div>
-            <Button type='submit'>Send OTP</Button>
+            <button type='submit' className={otpButtonClass}>
+              Send OTP
+            </button>
           </div>
           <TermsNotice />
         </div>
       </form>
-    </Form>
+    </FormProvider>
   )
 }
 
@@ -119,6 +131,7 @@ function OtpStep({
   callbackUrl: string
   onResend: () => void
 }) {
+  const otpId = useId()
   const form = useForm<IUserSignIn>({
     resolver: zodResolver(UserSignInSchema),
     defaultValues: {
@@ -144,7 +157,7 @@ function OtpStep({
   }
 
   return (
-    <Form {...form}>
+    <FormProvider {...form}>
       <form onSubmit={handleSubmit(onOtpSubmit)}>
         <div className='space-y-6'>
           <div className='rounded-md border border-dashed border-main/40 bg-main/5 px-4 py-3 text-sm'>
@@ -153,26 +166,41 @@ function OtpStep({
               Demo OTP: <span className='font-semibold'>{sentOtp}</span>
             </p>
           </div>
-          <FormField
+          <Controller
             control={control}
             name='otp'
-            render={({ field }) => (
-              <FormItem className='w-full'>
-                <FormLabel>OTP</FormLabel>
-                <FormControl>
-                  <Input
-                    inputMode='numeric'
-                    maxLength={6}
-                    placeholder='Enter 6 digit OTP'
-                    {...field}
-                  />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
+            render={({ field, fieldState }) => (
+              <div className='space-y-2 w-full'>
+                <label
+                  htmlFor={`${otpId}-form-item`}
+                  className={cn(
+                    'text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70',
+                    fieldState.error && 'text-red-600'
+                  )}
+                >
+                  OTP
+                </label>
+                <input
+                  id={`${otpId}-form-item`}
+                  inputMode='numeric'
+                  maxLength={6}
+                  placeholder='Enter 6 digit OTP'
+                  aria-invalid={!!fieldState.error}
+                  className={otpInputClass}
+                  {...field}
+                />
+                {fieldState.error?.message && (
+                  <p className='text-[0.8rem] font-medium text-red-600'>
+                    {fieldState.error.message}
+                  </p>
+                )}
+              </div>
             )}
           />
           <div>
-            <Button type='submit'>Verify &amp; Sign In</Button>
+            <button type='submit' className={otpButtonClass}>
+              Verify &amp; Sign In
+            </button>
           </div>
           <div className='text-sm'>
             Didn&apos;t receive it?{' '}
@@ -182,7 +210,7 @@ function OtpStep({
           </div>
         </div>
       </form>
-    </Form>
+    </FormProvider>
   )
 }
 

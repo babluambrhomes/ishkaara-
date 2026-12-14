@@ -11,17 +11,16 @@ import Pagination from '@/components/shared/pagination'
 import ProductCard from '@/components/shared/product/product-card'
 import ProductSortSelector from '@/components/shared/product/product-sort-selector'
 import Rating from '@/components/shared/product/rating'
-import CollapsibleOnMobile from '@/components/shared/collapsible-on-mobile'
+import SearchFiltersLayout from '@/components/shared/search/search-filters-layout'
 import SearchBox from '@/components/shared/search/search-box'
 import PriceRangeFilter from '@/components/shared/search/price-range-filter'
-import TagFilter from '@/components/shared/search/tag-filter'
-import { Card, CardContent } from '@/components/ui/card'
-import { Button } from '@/components/ui/button'
-import { Separator } from '@/components/ui/separator'
+import Breadcrumbs, {
+  type BreadcrumbItem,
+} from '@/components/shared/breadcrumbs'
+import * as SeparatorPrimitive from '@radix-ui/react-separator'
 import {
+  getAllCategories,
   getAllProducts,
-  getAllSizes,
-  getAllTags,
   getPriceBounds,
 } from '@/lib/actions/product.actions'
 import { IProductDisplay } from '@/types'
@@ -29,6 +28,7 @@ import {
   PackageSearch,
   RotateCcw,
 } from 'lucide-react'
+import Image from 'next/image'
 
 type SearchParamsShape = {
   q: string
@@ -37,6 +37,7 @@ type SearchParamsShape = {
   price: string
   rating: string
   size: string
+  material: string
   sort: string
   page: string
 }
@@ -74,6 +75,17 @@ export async function generateMetadata(props: {
   }
 }
 
+const MATERIAL_OPTIONS = [
+  'Gold',
+  'Silver',
+  'Platinum',
+  'Stainless Steel',
+  'Brass',
+  'Titanium',
+  'Copper',
+  'Alloy',
+]
+
 const FilterSection = ({
   title,
   children,
@@ -101,14 +113,14 @@ const FilterLink = ({
   <Link
     href={href}
     className={cn(
-      'flex items-center justify-between rounded-lg px-3 py-1.5 text-sm transition-colors duration-200',
+      'flex items-center justify-between  px-3 py-1 mb-1 text-sm transition-colors duration-200',
       active
-        ? 'bg-main/10 font-semibold text-main'
-        : 'text-main/85 hover:bg-secondary hover:text-main'
+        ? 'border-l-2 border-main font-semibold text-main'
+        : 'text-main/85 border-l-2 border-transparent hover:border-main'
     )}
   >
     {children}
-    
+
   </Link>
 )
 
@@ -124,14 +136,14 @@ export default async function SearchPage(props: {
     price = 'all',
     rating = 'all',
     size = 'all',
+    material = 'all',
     sort = 'best-selling',
     page = '1',
   } = searchParams
 
-  const params = { q, category, tag, price, rating, size, sort, page }
+  const params = { q, category, tag, price, rating, size, material, sort, page }
 
-  const tags = await getAllTags({ category })
-  const sizes = await getAllSizes({ category })
+  const categories = await getAllCategories()
   const priceBounds = await getPriceBounds()
   const data = await getAllProducts({
     category,
@@ -140,6 +152,7 @@ export default async function SearchPage(props: {
     price,
     rating,
     size,
+    material,
     page: Number(page),
     sort,
   })
@@ -151,161 +164,180 @@ export default async function SearchPage(props: {
     (tag !== 'all' && tag !== '') ||
     price !== 'all' ||
     rating !== 'all' ||
-    size !== 'all'
+    size !== 'all' ||
+    (material !== 'all' && material !== '')
 
   const { totalProducts, totalPages } = data
 
+  const hasCategory = category !== 'all' && category !== ''
+  const breadcrumbItems: BreadcrumbItem[] = [
+    { label: 'Search', href: hasCategory ? '/search' : undefined },
+  ]
+  if (hasCategory) {
+    breadcrumbItems.push({ label: category })
+  }
+
   return (
     <div>
-      {/* Hero / header band */}
-      <div className='border-b border-main/60 bg-gradient-to-br from-main/[0.08] via-gray-light to-oranges/[0.12]'>
-        <div className=' px-3 py-8'>
-          <p className='mb-1 text-xs font-semibold uppercase tracking-[0.2em] text-oranges'>
-            Shop the collection
-          </p>
-          <h1 className='premium-title text-3xl font-bold tracking-tight lg:text-4xl'>
-            {hasSearch ? (
-              <>
-                Results for &ldquo;{q}&rdquo;
-              </>
-            ) : (
-              'Search Products'
-            )}
-          </h1>
-          <div className='mt-6 flex flex-col items-stretch gap-4 lg:max-w-4xl lg:flex-row lg:items-center'>
-            <div className='flex-1'>
-              <SearchBox defaultValue={hasSearch ? q : ''} />
+      <SearchFiltersLayout
+        breadcrumbs={<Breadcrumbs items={breadcrumbItems} />}
+        filters={
+          <div className='text-main rounded-2xl border-main/60 lg:sticky lg:top-6'>
+            <div className='p-5 pt-0'>
+              <div className='mb-4 flex items-center justify-between'>
+                <h2 className='text-sm font-bold uppercase tracking-[0.16em]'>
+                  Filters
+                </h2>
+                {hasActiveFilters && (
+                  <Link
+                    href='/search'
+                    className='inline-flex items-center justify-center whitespace-nowrap rounded-lg text-xs font-semibold tracking-tight transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-main/40 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-light disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 hover:bg-secondary hover:text-main h-8 px-3 gap-1 text-main'
+                  >
+                    <RotateCcw className='h-3.5 w-3.5' /> Clear all
+                  </Link>
+                )}
+              </div>
+
+              <div className='space-y-5'>
+
+                <FilterSection title='Category'>
+                  <ul className='space-y-0.5'>
+                    <li>
+                      <FilterLink
+                        href={getFilterUrl({ category: 'all', params })}
+                        active={category === 'all' || category === ''}
+                      >
+                        All
+                      </FilterLink>
+                    </li>
+                    {categories.map((c) => (
+                      <li key={c._id}>
+                        <FilterLink
+                          href={getFilterUrl({ category: c.name, params })}
+                          active={c.name === category}
+                        >
+                          {c.name}
+                        </FilterLink>
+                      </li>
+                    ))}
+                  </ul>
+                </FilterSection>
+                <SeparatorPrimitive.Root decorative orientation='horizontal' className='shrink-0 bg-main h-[1px] w-full' />
+
+                <FilterSection title='Price'>
+                  <PriceRangeFilter
+                    min={priceBounds.min}
+                    max={priceBounds.max}
+                    value={price}
+                    params={params}
+                  />
+                </FilterSection>
+
+                <SeparatorPrimitive.Root decorative orientation='horizontal' className='shrink-0 bg-main h-[1px] w-full' />
+
+                <FilterSection title='Customer Review'>
+                  <ul className='space-y-0.5'>
+                    <li>
+                      <FilterLink
+                        href={getFilterUrl({ rating: 'all', params })}
+                        active={rating === 'all'}
+                      >
+                        All
+                      </FilterLink>
+                    </li>
+                    {SEARCH_RATING_OPTIONS.map((r) => (
+                      <li key={r.value}>
+                        <FilterLink
+                          href={getFilterUrl({ rating: r.value, params })}
+                          active={rating === r.value}
+                        >
+                          <span className='flex items-center gap-2'>
+                            <Rating rating={Number(r.value)} size={4} />
+                            {r.label}
+                          </span>
+                        </FilterLink>
+                      </li>
+                    ))}
+                  </ul>
+                </FilterSection>
+
+                <SeparatorPrimitive.Root decorative orientation='horizontal' className='shrink-0 bg-main h-[1px] w-full' />
+
+                <FilterSection title='Material'>
+                  <ul className='space-y-0.5'>
+                    <li>
+                      <FilterLink
+                        href={getFilterUrl({ material: 'all', params })}
+                        active={material === 'all' || material === ''}
+                      >
+                        All
+                      </FilterLink>
+                    </li>
+                    {MATERIAL_OPTIONS.map((m) => (
+                      <li key={m}>
+                        <FilterLink
+                          href={getFilterUrl({ material: m, params })}
+                          active={material === m}
+                        >
+                          {m}
+                        </FilterLink>
+                      </li>
+                    ))}
+                  </ul>
+                </FilterSection>
+
+
+
+
+              </div>
             </div>
           </div>
-          <div className='mt-4'>
+        }
+      >
+        <div>
+          <div>
+            <Image src='/common/search_banner.png' alt='' width={200} height={100} className='w-full h-auto' />
+          </div>
+
+          <h1 className='mt-6 text-2xl font-bold tracking-tight text-main sm:text-3xl'>
+            Our products
+          </h1>
+
+          <div className='mb-5 mt-6 flex items-center justify-between gap-3'>
+
+            <div>
+              Showing 1-12 of 120 results
+            </div>
             <ProductSortSelector
               sortOrders={SEARCH_SORT_ORDERS}
               sort={sort}
               params={params}
             />
           </div>
-        </div>
-      </div>
-
-      <div className=' px-3 py-8'>
-        <div className='grid gap-6 lg:grid-cols-[260px_1fr]'>
-          {/* Filters sidebar */}
-          <CollapsibleOnMobile title='Filters'>
-            <Card className='rounded-2xl border-main/60  lg:sticky lg:top-6'>
-              <CardContent className='p-5'>
-                <div className='mb-4 flex items-center justify-between'>
-                  <h2 className='text-sm font-bold uppercase tracking-[0.16em]'>
-                    Filters
-                  </h2>
-                  {hasActiveFilters && (
-                    <Button
-                      variant='ghost'
-                      size='sm'
-                      asChild
-                      className='gap-1 text-main'
-                    >
-                      <Link href='/search'>
-                        <RotateCcw className='h-3.5 w-3.5' /> Clear all
-                      </Link>
-                    </Button>
-                  )}
-                </div>
-
-                <div className='space-y-5'>
-                  <FilterSection title='Price'>
-                    <PriceRangeFilter
-                      min={priceBounds.min}
-                      max={priceBounds.max}
-                      value={price}
-                      params={params}
-                    />
-                  </FilterSection>
-
-                  <Separator />
-
-                  <FilterSection title='Customer Review'>
-                    <ul className='space-y-0.5'>
-                      <li>
-                        <FilterLink
-                          href={getFilterUrl({ rating: 'all', params })}
-                          active={rating === 'all'}
-                        >
-                          All
-                        </FilterLink>
-                      </li>
-                      {SEARCH_RATING_OPTIONS.map((r) => (
-                        <li key={r.value}>
-                          <FilterLink
-                            href={getFilterUrl({ rating: r.value, params })}
-                            active={rating === r.value}
-                          >
-                            <span className='flex items-center gap-2'>
-                              <Rating rating={Number(r.value)} size={4} />
-                              {r.label}
-                            </span>
-                          </FilterLink>
-                        </li>
-                      ))}
-                    </ul>
-                  </FilterSection>
-
-                  <Separator />
-
-                  <FilterSection title='Size'>
-                    <ul className='space-y-0.5 flex flex-wrap gap-2'>
-                      <li>
-                        <FilterLink
-                          href={getFilterUrl({ size: 'all', params })}
-                          active={size === 'all' || size === ''}
-                        >
-                          All
-                        </FilterLink>
-                      </li>
-                      {sizes.map((s) => (
-                        <li key={s}>
-                          <FilterLink
-                            href={getFilterUrl({ size: s, params })}
-                            active={s === size}
-                          >
-                            {s}
-                          </FilterLink>
-                        </li>
-                      ))}
-                    </ul>
-                  </FilterSection>
-
-                  <Separator />
-
-                  <FilterSection title='Tag'>
-                    <TagFilter tags={tags} params={params} activeTag={tag} />
-                  </FilterSection>
-                </div>
-              </CardContent>
-            </Card>
-          </CollapsibleOnMobile>
 
           {/* Results */}
           <div className='space-y-5'>
-          
 
-           
+
+
 
             {totalProducts === 0 ? (
-              <Card className='rounded-2xl border-main/60 '>
-                <CardContent className='flex flex-col items-center justify-center gap-3 px-6 py-16 text-center'>
+              <div className='text-main rounded-2xl border-main/60'>
+                <div className='flex flex-col items-center justify-center gap-3 px-6 py-16 pt-0 text-center'>
                   <PackageSearch className='h-12 w-12 text-main/50' />
                   <p className='text-lg font-semibold'>No products found</p>
                   <p className='max-w-sm text-sm text-main'>
                     Try adjusting or clearing your filters, or search with a
                     different keyword.
                   </p>
-                  <Button asChild variant='outline' className='mt-2 rounded-full'>
-                    <Link href='/search'>
-                      <RotateCcw className='h-4 w-4' /> Clear all filters
-                    </Link>
-                  </Button>
-                </CardContent>
-              </Card>
+                  <Link
+                    href='/search'
+                    className='inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-semibold tracking-tight transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-main/40 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-light disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 border border-main bg-gray-light hover:bg-secondary hover:text-main h-10 px-5 py-2 mt-2 rounded-full'
+                  >
+                    <RotateCcw className='h-4 w-4' /> Clear all filters
+                  </Link>
+                </div>
+              </div>
             ) : (
               <>
                 <div className='grid grid-cols-2 gap-3 sm:grid-cols-2 sm:gap-5 xl:grid-cols-4'>
@@ -322,7 +354,7 @@ export default async function SearchPage(props: {
             )}
           </div>
         </div>
-      </div>
+      </SearchFiltersLayout>
     </div>
   )
 }

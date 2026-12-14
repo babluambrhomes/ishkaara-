@@ -3,7 +3,6 @@ import { redirect } from 'next/navigation'
 
 import { auth } from '@/auth'
 import SeparatorWithOr from '@/components/shared/separator-or'
-import { Card, CardContent, CardHeader } from '@/components/ui/card'
 
 import OtpAuthForm from '@/components/shared/otp-auth-form'
 import { GoogleSignInForm } from './google-signin-form'
@@ -33,8 +32,8 @@ export default async function SignInPage(props: {
   return (
     <div className='mx-auto w-full max-w-md p-4 md:py-10'>
  <div className='w-full'>
-      <Card>
-        <CardHeader>
+      <div className=' text-main '>
+        <div className='flex flex-col space-y-1.5 p-6'>
          <Image
                   src={site.logoGreen}
                   alt={`${site.name} logo`}
@@ -43,8 +42,8 @@ export default async function SignInPage(props: {
                   className='mx-auto'
                   
                 />
-        </CardHeader>
-        <CardContent>
+        </div>
+        <div className='p-2 sm:p-6 pt-0'>
           <div>
             <OtpAuthForm callbackUrl={callbackUrl} />
             <SeparatorWithOr />
@@ -52,8 +51,8 @@ export default async function SignInPage(props: {
               <GoogleSignInForm />
             </div>
           </div>
-        </CardContent>
-      </Card>
+        </div>
+      </div>
     </div>
     </div>
    

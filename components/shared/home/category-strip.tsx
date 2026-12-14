@@ -20,7 +20,7 @@ export function CategoryStrip({ categories }: { categories: CategoryItem[] }) {
   if (categories.length === 0) return null
 
   return (
-    <section className='w-full bg-light'>
+    <section className='w-full '>
      
       <div className='relative'>
         <Swiper

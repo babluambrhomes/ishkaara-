@@ -37,7 +37,7 @@ export default function SelectVariant({
                   : 'border-main bg-light hover:border-main/40'
               )}
             >
-              <span className='relative h-12 w-12 shrink-0 overflow-hidden rounded-xl bg-secondary/10'>
+              <span className='relative h-12 w-12 shrink-0 overflow-hidden  bg-secondary/10'>
                 {variant.images[0] ? (
                   <Image
                     src={getImageUrl(variant.images[0])}

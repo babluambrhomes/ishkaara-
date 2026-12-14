@@ -29,7 +29,7 @@ const CustomTooltip: React.FC<CustomTooltipProps> = ({ active, payload }) => {
   if (active && payload && payload.length) {
     const item = payload[0]
     return (
-      <div className='rounded-xl border border-main/60 bg-secondary px-3 py-2 '>
+      <div className=' border border-main/60 bg-secondary px-3 py-2 '>
         <p className='text-xs font-medium text-main'>
           {item.payload?._id ?? item.name}
         </p>

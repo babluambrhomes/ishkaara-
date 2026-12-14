@@ -1,7 +1,6 @@
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { auth } from '@/auth'
-import { Card, CardContent } from '@/components/ui/card'
 import {
   ChevronRight,
   PackageCheck,
@@ -26,8 +25,7 @@ import RelatedToViewed from '@/components/shared/related-to-viewed'
 import BrowsingHistory from '@/components/shared/browsing-history'
 import RatingSummary from '@/components/shared/product/rating-summary'
 import ProductSlider from '@/components/shared/product/product-slider'
-import AddToWishlist from '@/components/shared/add-to-wishlist'
-import { Separator } from '@/components/ui/separator'
+import WishlistButton from '@/components/shared/product/wishlist-button'
 import { TiptapContent } from '@/components/editor/tiptap-content'
 
 export async function generateMetadata(props: {
@@ -117,7 +115,7 @@ export default async function ProductDetails(props: {
 
       <div className='grid grid-cols-1 items-start gap-8 lg:grid-cols-2 lg:gap-12'>
         <div className='lg:sticky lg:top-24'>
-          <AddToWishlist
+          <WishlistButton
             className='absolute right-4 top-4 z-10 rounded-full bg-gray-light p-2 text-main transition-colors hover:text-main'
             item={{
               _id: product._id,
@@ -132,8 +130,8 @@ export default async function ProductDetails(props: {
         </div>
 
         <div>
-          <Card className='overflow-hidden rounded-3xl border-transparent bg-light '>
-            <CardContent className='space-y-6 p-6 lg:p-8'>
+          <div className='text-main overflow-hidden rounded-3xl border-transparent bg-light '>
+            <div className='space-y-6 p-6 lg:p-8'>
               {isDeal && (
                 <span className='inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-main to-oranges px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-[0.14em] text-light '>
                   <Sparkles className='h-3 w-3' />
@@ -154,15 +152,13 @@ export default async function ProductDetails(props: {
                 </div>
               </div>
 
-              <Separator />
+              <div role='separator' className='shrink-0 bg-main h-[1px] w-full' />
 
               <div className='space-y-4'>
                 <div className='flex flex-wrap items-end justify-between gap-3'>
                   <ProductPrice
                     price={product.price}
                     listPrice={product.listPrice}
-                    isDeal={isDeal}
-                    forListing={false}
                   />
                   {stockStatus.show && (
                     <span className='inline-flex items-center gap-2 rounded-full bg-red-600/10 px-3.5 py-1.5 text-sm font-semibold text-red-600'>
@@ -243,8 +239,8 @@ export default async function ProductDetails(props: {
                   </div>
                 ))}
               </div>
-            </CardContent>
-          </Card>
+            </div>
+          </div>
         </div>
       </div>
 

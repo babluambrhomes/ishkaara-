@@ -4,6 +4,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
+import * as DialogPrimitive from '@radix-ui/react-dialog'
 import {
   CreditCard,
   LifeBuoy,
@@ -14,21 +15,10 @@ import {
   ShoppingBag,
   TicketPercent,
   User,
+  X,
   XCircle,
 } from 'lucide-react'
 
-import { Badge } from '@/components/ui/badge'
-import { Button } from '@/components/ui/button'
-import { Card, CardContent } from '@/components/ui/card'
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from '@/components/ui/dialog'
-import { Textarea } from '@/components/ui/textarea'
 import { useToast } from '@/hooks/use-toast'
 import { IOrder } from '@/lib/models/order.model'
 import { OrderStatus } from '@/types'
@@ -70,6 +60,20 @@ const PAYMENT_STATUS_META: Record<
   },
 }
 
+const btnBase =
+  'inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-semibold tracking-tight transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-main/40 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-light disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0'
+const btnDefault =
+  'bg-gradient-to-b from-main to-main text-light active:scale-[0.98] hover:from-main hover:to-main'
+const btnDestructive =
+  'bg-red-600 text-light hover:bg-red-600/90 active:scale-[0.98]'
+const btnOutline =
+  'border border-main bg-gray-light hover:bg-secondary hover:text-main'
+
+const dialogOverlayClass =
+  'fixed inset-0 z-50 bg-dark/80 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0'
+const dialogContentClass =
+  'fixed left-[50%] top-[50%] z-50 grid w-full max-w-lg translate-x-[-50%] translate-y-[-50%] gap-4 border bg-gray-light p-6 duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[state=closed]:slide-out-to-left-1/2 data-[state=closed]:slide-out-to-top-[48%] data-[state=open]:slide-in-from-left-1/2 data-[state=open]:slide-in-from-top-[48%] sm:rounded-lg'
+
 function ReasonDialog({
   open,
   onOpenChange,
@@ -109,39 +113,53 @@ function ReasonDialog({
   }
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>{title}</DialogTitle>
-          <DialogDescription>{description}</DialogDescription>
-        </DialogHeader>
-        <Textarea
-          value={reason}
-          onChange={(e) => setReason(e.target.value)}
-          rows={3}
-          placeholder='Please tell us why…'
-        />
-        <DialogFooter>
-          <Button
-            type='button'
-            variant='outline'
-            onClick={() => onOpenChange(false)}
-            className='rounded-full'
-          >
-            Cancel
-          </Button>
-          <Button
-            type='button'
-            onClick={submit}
-            disabled={!reason.trim() || saving}
-            variant={tone === 'destructive' ? 'destructive' : 'default'}
-            className='rounded-full font-bold'
-          >
-            {saving ? 'Submitting…' : confirmLabel}
-          </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+    <DialogPrimitive.Root open={open} onOpenChange={onOpenChange}>
+      <DialogPrimitive.Portal>
+        <DialogPrimitive.Overlay className={dialogOverlayClass} />
+        <DialogPrimitive.Content className={dialogContentClass}>
+          <div className='flex flex-col space-y-1.5 text-center sm:text-left'>
+            <DialogPrimitive.Title className='text-lg font-semibold leading-none tracking-tight'>
+              {title}
+            </DialogPrimitive.Title>
+            <DialogPrimitive.Description className='text-sm text-main'>
+              {description}
+            </DialogPrimitive.Description>
+          </div>
+          <textarea
+            value={reason}
+            onChange={(e) => setReason(e.target.value)}
+            rows={3}
+            placeholder='Please tell us why…'
+            className='flex min-h-[60px] w-full rounded-md border border-main bg-transparent px-3 py-2 text-base placeholder:text-main focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-main disabled:cursor-not-allowed disabled:opacity-50 md:text-sm'
+          />
+          <div className='flex flex-col-reverse sm:flex-row sm:justify-end sm:space-x-2'>
+            <button
+              type='button'
+              onClick={() => onOpenChange(false)}
+              className={cn(btnBase, btnOutline, 'h-10 px-5 py-2 rounded-full')}
+            >
+              Cancel
+            </button>
+            <button
+              type='button'
+              onClick={submit}
+              disabled={!reason.trim() || saving}
+              className={cn(
+                btnBase,
+                tone === 'destructive' ? btnDestructive : btnDefault,
+                'h-10 px-5 py-2 rounded-full font-bold'
+              )}
+            >
+              {saving ? 'Submitting…' : confirmLabel}
+            </button>
+          </div>
+          <DialogPrimitive.Close className='absolute right-4 top-4 rounded-sm opacity-70 ring-offset-gray-light transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-main focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-secondary data-[state=open]:text-main'>
+            <X className='h-4 w-4' />
+            <span className='sr-only'>Close</span>
+          </DialogPrimitive.Close>
+        </DialogPrimitive.Content>
+      </DialogPrimitive.Portal>
+    </DialogPrimitive.Root>
   )
 }
 
@@ -165,65 +183,87 @@ function CustomerOrderActions({
 
   return (
     <div className='space-y-2 border-t border-main/60 pt-4'>
-      <Button
+      <button
         type='button'
-        variant='outline'
         onClick={() => setHelpOpen(true)}
-        className='h-10 w-full gap-2 rounded-full font-bold'
+        className={cn(
+          btnBase,
+          btnOutline,
+          'px-5 py-2 h-10 w-full gap-2 rounded-full font-bold'
+        )}
       >
         <LifeBuoy className='h-4 w-4' />
         Need Help?
-      </Button>
+      </button>
 
-      <Dialog open={helpOpen} onOpenChange={setHelpOpen}>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>Need help with this order?</DialogTitle>
-            <DialogDescription>
-              Chat with our support team on WhatsApp or pick an option below.
-            </DialogDescription>
-          </DialogHeader>
-          <div className='space-y-2'>
-            <Button
-              asChild
-              className='h-11 w-full gap-2 rounded-full font-bold'
-            >
-              <a href={whatsappLink} target='_blank' rel='noreferrer'>
+      <DialogPrimitive.Root open={helpOpen} onOpenChange={setHelpOpen}>
+        <DialogPrimitive.Portal>
+          <DialogPrimitive.Overlay className={dialogOverlayClass} />
+          <DialogPrimitive.Content className={dialogContentClass}>
+            <div className='flex flex-col space-y-1.5 text-center sm:text-left'>
+              <DialogPrimitive.Title className='text-lg font-semibold leading-none tracking-tight'>
+                Need help with this order?
+              </DialogPrimitive.Title>
+              <DialogPrimitive.Description className='text-sm text-main'>
+                Chat with our support team on WhatsApp or pick an option below.
+              </DialogPrimitive.Description>
+            </div>
+            <div className='space-y-2'>
+              <a
+                href={whatsappLink}
+                target='_blank'
+                rel='noreferrer'
+                className={cn(
+                  btnBase,
+                  btnDefault,
+                  'px-5 py-2 h-11 w-full gap-2 rounded-full font-bold'
+                )}
+              >
                 <MessageCircle className='h-4 w-4' />
                 Chat with Support
               </a>
-            </Button>
-            {canCancel && (
-              <Button
-                type='button'
-                variant='outline'
-                onClick={() => {
-                  setHelpOpen(false)
-                  setCancelOpen(true)
-                }}
-                className='h-11 w-full gap-2 rounded-full font-bold text-red-600 hover:text-red-600'
-              >
-                <XCircle className='h-4 w-4' />
-                Cancel Order
-              </Button>
-            )}
-            {canReturn && (
-              <Button
-                type='button'
-                variant='outline'
-                onClick={() => {
-                  setHelpOpen(false)
-                  setReturnOpen(true)
-                }}
-                className='h-11 w-full gap-2 rounded-full font-bold'
-              >
-                <RotateCcw className='h-4 w-4' />
-                Request Return
-              </Button>
-            )}
-          </div>
-        </DialogContent>
-      </Dialog>
+              {canCancel && (
+                <button
+                  type='button'
+                  onClick={() => {
+                    setHelpOpen(false)
+                    setCancelOpen(true)
+                  }}
+                  className={cn(
+                    btnBase,
+                    btnOutline,
+                    'px-5 py-2 h-11 w-full gap-2 rounded-full font-bold text-red-600 hover:text-red-600'
+                  )}
+                >
+                  <XCircle className='h-4 w-4' />
+                  Cancel Order
+                </button>
+              )}
+              {canReturn && (
+                <button
+                  type='button'
+                  onClick={() => {
+                    setHelpOpen(false)
+                    setReturnOpen(true)
+                  }}
+                  className={cn(
+                    btnBase,
+                    btnOutline,
+                    'px-5 py-2 h-11 w-full gap-2 rounded-full font-bold'
+                  )}
+                >
+                  <RotateCcw className='h-4 w-4' />
+                  Request Return
+                </button>
+              )}
+            </div>
+            <DialogPrimitive.Close className='absolute right-4 top-4 rounded-sm opacity-70 ring-offset-gray-light transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-main focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-secondary data-[state=open]:text-main'>
+              <X className='h-4 w-4' />
+              <span className='sr-only'>Close</span>
+            </DialogPrimitive.Close>
+          </DialogPrimitive.Content>
+        </DialogPrimitive.Portal>
+      </DialogPrimitive.Root>
 
       <ReasonDialog
         open={cancelOpen}
@@ -288,7 +328,7 @@ function WorkspaceStatusControl({
       <select
         value={status}
         onChange={(e) => setStatus(e.target.value as OrderStatus | '')}
-        className='h-10 w-full rounded-xl border border-main/70 bg-light px-3 text-sm font-medium outline-none focus:border-main'
+        className='h-10 w-full  border border-main/70 bg-light px-3 text-sm font-medium outline-none focus:border-main'
       >
         <option value=''>Select new status…</option>
         {options.map((option) => (
@@ -302,16 +342,20 @@ function WorkspaceStatusControl({
         onChange={(e) => setNote(e.target.value)}
         rows={2}
         placeholder='Add a comment (optional)'
-        className='w-full rounded-xl border border-main/70 bg-light px-3 py-2 text-sm outline-none focus:border-main'
+        className='w-full  border border-main/70 bg-light px-3 py-2 text-sm outline-none focus:border-main'
       />
-      <Button
+      <button
         type='button'
         onClick={submit}
         disabled={!status || saving}
-        className='h-10 w-full rounded-full font-bold'
+        className={cn(
+          btnBase,
+          btnDefault,
+          'px-5 py-2 h-10 w-full rounded-full font-bold'
+        )}
       >
         {saving ? 'Updating…' : 'Update status'}
-      </Button>
+      </button>
     </div>
   )
 }
@@ -373,8 +417,8 @@ export default function OrderDetailsForm({
 
   return (
     <div className='space-y-5'>
-      <Card className='overflow-hidden rounded-3xl border-main/60 bg-light '>
-        <CardContent className='p-6'>
+      <div className='text-main overflow-hidden rounded-3xl border-main/60 bg-light'>
+        <div className='p-6'>
           <div className='flex flex-wrap items-center justify-between gap-4'>
             <div className='flex items-center gap-4'>
               <span className='flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-main to-oranges text-light '>
@@ -408,11 +452,11 @@ export default function OrderDetailsForm({
               </div>
             </div>
           </div>
-        </CardContent>
-      </Card>
+        </div>
+      </div>
 
-      <Card className='rounded-3xl border-main/60 bg-light '>
-        <CardContent className='p-6'>
+      <div className='text-main rounded-3xl border-main/60 bg-light'>
+        <div className='p-6'>
           <h2 className='font-bold tracking-tight'>
             {isAdmin ? 'Order Status' : 'Track your order'}
           </h2>
@@ -478,12 +522,12 @@ export default function OrderDetailsForm({
               />
             </div>
           )}
-        </CardContent>
-      </Card>
+        </div>
+      </div>
 
       {(cancellation || returnRequest) && (
-        <Card className='rounded-3xl border-main/60 bg-light '>
-          <CardContent className='space-y-4 p-6'>
+        <div className='text-main rounded-3xl border-main/60 bg-light'>
+          <div className='space-y-4 p-6'>
             <h2 className='font-bold tracking-tight'>
               Cancellation &amp; Return
             </h2>
@@ -527,15 +571,15 @@ export default function OrderDetailsForm({
                 </div>
               </div>
             )}
-          </CardContent>
-        </Card>
+          </div>
+        </div>
       )}
 
       {isAdmin && customer && (
-        <Card className='rounded-3xl border-main/60 bg-light '>
-          <CardContent className='p-6'>
+        <div className='text-main rounded-3xl border-main/60 bg-light'>
+          <div className='p-6'>
             <div className='mb-4 flex items-center gap-3'>
-              <span className='flex h-9 w-9 items-center justify-center rounded-xl bg-main/5 text-main'>
+              <span className='flex h-9 w-9 items-center justify-center  bg-main/5 text-main'>
                 <User className='h-5 w-5' />
               </span>
               <h2 className='font-bold tracking-tight'>Customer</h2>
@@ -562,25 +606,22 @@ export default function OrderDetailsForm({
                 <dd className='mt-0.5 font-medium'>{customer.phone || '—'}</dd>
               </div>
             </dl>
-          </CardContent>
-        </Card>
+          </div>
+        </div>
       )}
 
       <div className='grid gap-5 md:grid-cols-3'>
         <div className='space-y-5 md:col-span-2'>
-          <Card className='rounded-3xl border-main/60 bg-light '>
-            <CardContent className='p-6'>
+          <div className='text-main rounded-3xl border-main/60 bg-light'>
+            <div className='p-6'>
               <div className='mb-2 flex items-center gap-3'>
-                <span className='flex h-9 w-9 items-center justify-center rounded-xl bg-main/5 text-main'>
+                <span className='flex h-9 w-9 items-center justify-center  bg-main/5 text-main'>
                   <ShoppingBag className='h-5 w-5' />
                 </span>
                 <h2 className='font-bold tracking-tight'>Order Items</h2>
-                <Badge
-                  variant='secondary'
-                  className='ml-auto rounded-full px-2.5'
-                >
+                <div className='inline-flex items-center border py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-main focus:ring-offset-2 border-transparent bg-secondary text-main hover:bg-secondary/80 ml-auto rounded-full px-2.5'>
                   {itemCount} {itemCount === 1 ? 'item' : 'items'}
-                </Badge>
+                </div>
               </div>
               <div className='divide-y divide-main/60'>
                 {items.map((item, index) => (
@@ -590,7 +631,7 @@ export default function OrderDetailsForm({
                   >
                     <Link
                       href={`/product/${item.slug}`}
-                      className='relative h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-main/60 bg-secondary'
+                      className='relative h-14 w-14 shrink-0 overflow-hidden  border border-main/60 bg-secondary'
                     >
                       <Image
                         src={getImageUrl(item.image)}
@@ -622,14 +663,14 @@ export default function OrderDetailsForm({
                   </div>
                 ))}
               </div>
-            </CardContent>
-          </Card>
+            </div>
+          </div>
 
           <div className='grid gap-5 sm:grid-cols-2'>
-            <Card className='rounded-3xl border-main/60 bg-light '>
-              <CardContent className='p-6'>
+            <div className='text-main rounded-3xl border-main/60 bg-light'>
+              <div className='p-6'>
                 <div className='mb-4 flex items-center gap-3'>
-                  <span className='flex h-9 w-9 items-center justify-center rounded-xl bg-main/5 text-main'>
+                  <span className='flex h-9 w-9 items-center justify-center  bg-main/5 text-main'>
                     <MapPin className='h-5 w-5' />
                   </span>
                   <h2 className='font-bold tracking-tight'>Shipping Address</h2>
@@ -643,27 +684,26 @@ export default function OrderDetailsForm({
                   {shippingAddress.province}, {shippingAddress.postalCode},{' '}
                   {shippingAddress.country}
                 </p>
-              </CardContent>
-            </Card>
+              </div>
+            </div>
 
-            <Card className='rounded-3xl border-main/60 bg-light '>
-              <CardContent className='p-6'>
+            <div className='text-main rounded-3xl border-main/60 bg-light'>
+              <div className='p-6'>
                 <div className='mb-4 flex items-center gap-3'>
-                  <span className='flex h-9 w-9 items-center justify-center rounded-xl bg-main/5 text-main'>
+                  <span className='flex h-9 w-9 items-center justify-center  bg-main/5 text-main'>
                     <CreditCard className='h-5 w-5' />
                   </span>
                   <h2 className='font-bold tracking-tight'>Payment</h2>
                 </div>
                 <p className='font-semibold'>{payment.method}</p>
-                <Badge
-                  variant='outline'
+                <div
                   className={cn(
-                    'mt-3 rounded-full px-2.5 py-1 text-[11px] font-semibold',
+                    'inline-flex items-center border transition-colors focus:outline-none focus:ring-2 focus:ring-main focus:ring-offset-2 text-main mt-3 rounded-full px-2.5 py-1 text-[11px] font-semibold',
                     paymentMeta.className
                   )}
                 >
                   {paymentMeta.label}
-                </Badge>
+                </div>
                 {payment.paidAt && (
                   <p className='mt-2 text-xs text-main'>
                     Paid on {formatDateTime(payment.paidAt).dateOnly}
@@ -674,14 +714,14 @@ export default function OrderDetailsForm({
                     Txn: {payment.result.id}
                   </p>
                 )}
-              </CardContent>
-            </Card>
+              </div>
+            </div>
           </div>
         </div>
 
         <div>
-          <Card className='rounded-3xl border-main/60 bg-light  md:sticky md:top-24'>
-            <CardContent className='space-y-4 p-6'>
+          <div className='text-main rounded-3xl border-main/60 bg-light md:sticky md:top-24'>
+            <div className='space-y-4 p-6'>
               <h2 className='font-bold tracking-tight'>Order Summary</h2>
               <div className='flex justify-between text-sm'>
                 <span className='text-main'>Items</span>
@@ -744,8 +784,8 @@ export default function OrderDetailsForm({
                   whatsappLink={whatsappLink}
                 />
               )}
-            </CardContent>
-          </Card>
+            </div>
+          </div>
         </div>
       </div>
     </div>

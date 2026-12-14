@@ -1,6 +1,5 @@
 import BrowsingHistory from '@/components/shared/browsing-history'
-import { Button } from '@/components/ui/button'
-import { Card, CardContent } from '@/components/ui/card'
+import { cn } from '@/lib/utils'
 import { auth } from '@/auth'
 import { SignOut, getUserById } from '@/lib/actions/user.actions'
 import { isAdminRole, isStaffRole } from '@/lib/roles'
@@ -108,9 +107,9 @@ export default async function AccountPage() {
       </div>
 
       {session?.user && (
-        <Card className='mb-8 overflow-hidden rounded-3xl border-main/60 bg-light '>
+        <div className={cn(' text-main ', 'mb-8 overflow-hidden rounded-3xl border-main/60 bg-light ')}>
           <div className='h-14 bg-gradient-to-r from-main via-dark to-oranges' />
-          <CardContent className='flex flex-wrap items-center justify-between gap-4 px-6 pb-6 pt-0'>
+          <div className={cn('p-2 sm:p-6 pt-0', 'flex flex-wrap items-center justify-between gap-4 px-6 pb-6 pt-0')}>
             <div className='flex items-center gap-4'>
               <span className='-mt-7 flex h-16 w-16 items-center justify-center rounded-2xl border-4 border-gray-light bg-light text-2xl font-bold text-main '>
                 {(user?.name || session.user.name || 'U').charAt(0).toUpperCase()}
@@ -139,25 +138,27 @@ export default async function AccountPage() {
                 </div>
               </div>
             </div>
-            <Button
-              asChild
-              variant='outline'
-              className='h-10 rounded-full border-main/30 px-5 text-main hover:bg-main hover:text-light'
+            <Link
+              href='/account/profile'
+              className={cn(
+                'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-semibold tracking-tight transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-main/40 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-light disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0',
+                'border border-main bg-gray-light hover:bg-secondary hover:text-main',
+                'h-10 px-5 py-2',
+                'h-10 rounded-full border-main/30 px-5 text-main hover:bg-main hover:text-light'
+              )}
             >
-              <Link href='/account/profile'>
-                <Pencil className='h-4 w-4' />
-                Edit Profile
-              </Link>
-            </Button>
-          </CardContent>
-        </Card>
+              <Pencil className='h-4 w-4' />
+              Edit Profile
+            </Link>
+          </div>
+        </div>
       )}
 
       <div className='grid grid-cols-2 gap-4 sm:grid-cols-4'>
         {accountLinks.map(({ href, icon: Icon, title, desc }) => (
           <Link key={title} href={href} className='group'>
-            <Card className='h-full overflow-hidden rounded-3xl border-main/60 bg-light transition-all group-hover:-translate-y-1 group-hover:border-main/30 '>
-              <CardContent className='flex h-full flex-col items-start gap-4 p-1 sm:p-6'>
+            <div className={cn(' text-main ', 'h-full overflow-hidden rounded-3xl border-main/60 bg-light transition-all group-hover:-translate-y-1 group-hover:border-main/30 ')}>
+              <div className={cn('p-2 sm:p-6 pt-0', 'flex h-full flex-col items-start gap-4 p-1 sm:p-6')}>
                 <span className='flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-main to-oranges text-light '>
                   <Icon className='h-6 w-6' />
                 </span>
@@ -171,8 +172,8 @@ export default async function AccountPage() {
                   Open
                   <ArrowRight className='h-4 w-4 transition-transform group-hover:translate-x-1' />
                 </span>
-              </CardContent>
-            </Card>
+              </div>
+            </div>
           </Link>
         ))}
       </div>
@@ -180,7 +181,7 @@ export default async function AccountPage() {
       {isStaff && (
         <section className='mt-8 rounded-3xl border border-main/60 bg-light p-6 '>
           <div className='mb-4 flex items-center gap-3'>
-            <span className='flex h-9 w-9 items-center justify-center rounded-xl bg-main/5 text-main'>
+            <span className='flex h-9 w-9 items-center justify-center  bg-main/5 text-main'>
               <ShieldCheck className='h-5 w-5' />
             </span>
             <div>
@@ -217,14 +218,18 @@ export default async function AccountPage() {
             <p className='text-xs text-main'>{session.user.email}</p>
           </div>
           <form action={SignOut}>
-            <Button
+            <button
               type='submit'
-              variant='outline'
-              className='h-10 rounded-full border-red-600/30 px-5 text-sm font-semibold text-red-600 hover:bg-red-600/10 hover:text-red-600'
+              className={cn(
+                'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-semibold tracking-tight transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-main/40 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-light disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0',
+                'border border-main bg-gray-light hover:bg-secondary hover:text-main',
+                'h-10 px-5 py-2',
+                'h-10 rounded-full border-red-600/30 px-5 text-sm font-semibold text-red-600 hover:bg-red-600/10 hover:text-red-600'
+              )}
             >
               <LogOut className='h-4 w-4' />
               Logout
-            </Button>
+            </button>
           </form>
         </section>
       )}

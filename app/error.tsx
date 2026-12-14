@@ -3,7 +3,7 @@ import React from 'react'
 import Link from 'next/link'
 import { AlertTriangle, Home, RotateCcw } from 'lucide-react'
 
-import { Button } from '@/components/ui/button'
+import { cn } from '@/lib/utils'
 
 export default function ErrorPage({
   error,
@@ -53,25 +53,30 @@ export default function ErrorPage({
           </div>
 
           <div className='mt-8 flex w-full flex-col gap-3 sm:flex-row sm:justify-center'>
-            <Button
-              size='lg'
+            <button
               onClick={() => reset()}
-              className='h-11 gap-2 rounded-full font-bold motion-reduce:transition-none'
+              className={cn(
+                'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-semibold tracking-tight transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-main/40 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-light disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0',
+                'bg-gradient-to-b from-main to-main text-light active:scale-[0.98] hover:from-main hover:to-main',
+                'h-11 rounded-lg px-8',
+                'h-11 gap-2 rounded-full font-bold motion-reduce:transition-none'
+              )}
             >
               <RotateCcw className='h-4 w-4' />
               Try again
-            </Button>
-            <Button
-              asChild
-              variant='outline'
-              size='lg'
-              className='h-11 gap-2 rounded-full'
+            </button>
+            <Link
+              href='/'
+              className={cn(
+                'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-semibold tracking-tight transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-main/40 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-light disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0',
+                'border border-main bg-gray-light hover:bg-secondary hover:text-main',
+                'h-11 rounded-lg px-8',
+                'h-11 gap-2 rounded-full'
+              )}
             >
-              <Link href='/'>
-                <Home className='h-4 w-4' />
-                Back to home
-              </Link>
-            </Button>
+              <Home className='h-4 w-4' />
+              Back to home
+            </Link>
           </div>
         </div>
       </div>

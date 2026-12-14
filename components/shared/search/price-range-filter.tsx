@@ -5,7 +5,6 @@ import { useRouter } from 'next/navigation'
 import { Loader2, RotateCcw } from 'lucide-react'
 
 import { formatCurrency, getFilterUrl } from '@/lib/utils'
-import { Button } from '@/components/ui/button'
 
 type FilterParams = {
   q?: string
@@ -87,11 +86,10 @@ export default function PriceRangeFilter({
           {formatCurrency(lo)} &ndash; {formatCurrency(hi)}
         </span>
         {value !== 'all' && (
-          <Button
-            variant='ghost'
-            size='sm'
+          <button
+            type='button'
             onClick={reset}
-            className='h-6 gap-1 px-2 text-xs text-main'
+            className='inline-flex items-center justify-center whitespace-nowrap font-semibold tracking-tight transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-main/40 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-light disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 hover:bg-secondary hover:text-main rounded-lg h-6 gap-1 px-2 text-xs text-main'
           >
             {isPending ? (
               <Loader2 className='h-3 w-3 animate-spin' />
@@ -99,7 +97,7 @@ export default function PriceRangeFilter({
               <RotateCcw className='h-3 w-3' />
             )}
             Reset
-          </Button>
+          </button>
         )}
       </div>
 

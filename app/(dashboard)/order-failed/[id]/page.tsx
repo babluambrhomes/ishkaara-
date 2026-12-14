@@ -7,8 +7,6 @@ import { auth } from '@/auth'
 import OrderItemImages from '@/components/shared/order/order-item-images'
 import PayNowButton from '@/components/shared/order/pay-now-button'
 import ProductPrice from '@/components/shared/product/product-price'
-import { Button } from '@/components/ui/button'
-import { Card, CardContent } from '@/components/ui/card'
 import { getOrderById } from '@/lib/actions/order.actions'
 import { formatId } from '@/lib/utils'
 
@@ -38,9 +36,9 @@ export default async function OrderFailedPage(props: {
 
   return (
     <div className='mx-auto max-w-2xl px-4 py-12 sm:px-6'>
-      <Card className='overflow-hidden rounded-3xl border-main/60 bg-light '>
+      <div className='text-main overflow-hidden rounded-3xl border-main/60 bg-light '>
         <div className='h-2 bg-gradient-to-r from-red-600 via-red-700 to-oranges' />
-        <CardContent className='flex flex-col items-center px-6 py-10 text-center'>
+        <div className='p-2 sm:p-6 pt-0 flex flex-col items-center px-6 py-10 text-center'>
           <span className='flex h-20 w-20 items-center justify-center rounded-circle bg-red-50 text-red-600 ring-8 ring-red-50/60'>
             <AlertTriangle className='h-11 w-11' />
           </span>
@@ -56,7 +54,7 @@ export default async function OrderFailedPage(props: {
             <ShoppingBag className='h-4 w-4 text-main' />
             {formatId(order._id)}
           </span>
-        </CardContent>
+        </div>
 
         <div className='border-t border-main/60 bg-secondary/20 px-6 py-6'>
           <div className='flex items-center justify-between gap-4'>
@@ -80,18 +78,15 @@ export default async function OrderFailedPage(props: {
             successRedirect={`/order-success/${order._id}`}
             className='h-11 flex-1 rounded-full gap-2 font-bold'
           />
-          <Button
-            asChild
-            variant='outline'
-            className='h-11 flex-1 rounded-full gap-2'
+          <Link
+            href={`/account/orders/${order._id}`}
+            className='inline-flex items-center justify-center whitespace-nowrap text-sm font-semibold tracking-tight transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-main/40 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-light disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 border border-main bg-gray-light hover:bg-secondary hover:text-main px-5 py-2 h-11 flex-1 rounded-full gap-2'
           >
-            <Link href={`/account/orders/${order._id}`}>
-              View Order
-              <ArrowRight className='h-4 w-4' />
-            </Link>
-          </Button>
+            View Order
+            <ArrowRight className='h-4 w-4' />
+          </Link>
         </div>
-      </Card>
+      </div>
     </div>
   )
 }

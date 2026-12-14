@@ -2,9 +2,6 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import Pagination from '@/components/shared/pagination'
-import { Badge } from '@/components/ui/badge'
-import { Button } from '@/components/ui/button'
-import { Card, CardContent } from '@/components/ui/card'
 import {
   getAllBlogCategories,
   getAllBlogPosts,
@@ -56,27 +53,29 @@ export default async function BlogPage(props: {
           {/* Category chips */}
           <div className='mt-6 flex flex-wrap items-center gap-2'>
             <Link href='/blog'>
-              <Badge
-                variant={category === 'all' ? 'default' : 'outline'}
+              <div
                 className={cn(
-                  'cursor-pointer select-none rounded-full px-4 py-1 text-sm',
-                  category === 'all' && ''
+                  'inline-flex items-center border text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-main focus:ring-offset-2 cursor-pointer select-none rounded-full px-4 py-1 text-sm',
+                  category === 'all'
+                    ? 'border-transparent bg-main text-light hover:bg-main/80'
+                    : 'text-main'
                 )}
               >
                 All
-              </Badge>
+              </div>
             </Link>
             {categories.map((cat) => (
               <Link key={cat} href={`/blog?category=${encodeURIComponent(cat)}`}>
-                <Badge
-                  variant={category === cat ? 'default' : 'outline'}
+                <div
                   className={cn(
-                    'cursor-pointer select-none rounded-full px-4 py-1 text-sm',
-                    category === cat && ''
+                    'inline-flex items-center border text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-main focus:ring-offset-2 cursor-pointer select-none rounded-full px-4 py-1 text-sm',
+                    category === cat
+                      ? 'border-transparent bg-main text-light hover:bg-main/80'
+                      : 'text-main'
                   )}
                 >
                   {cat}
-                </Badge>
+                </div>
               </Link>
             ))}
           </div>
@@ -95,9 +94,12 @@ export default async function BlogPage(props: {
             <p className='text-sm text-main'>No stories found</p>
           )}
           {category !== 'all' && (
-            <Button asChild variant='ghost' size='sm'>
-              <Link href='/blog'>Clear category</Link>
-            </Button>
+            <Link
+              href='/blog'
+              className='inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-xs font-semibold tracking-tight transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-main/40 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-light disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 hover:bg-secondary hover:text-main h-8 px-3'
+            >
+              Clear category
+            </Link>
           )}
         </div>
 
@@ -106,9 +108,9 @@ export default async function BlogPage(props: {
           <>
             <div className='grid gap-4 sm:grid-cols-2 lg:grid-cols-4'>
               {posts.map((post) => (
-                <Card
+                <div
                   key={post._id}
-                  className='group overflow-hidden rounded-2xl border-main/60  transition-all duration-300 '
+                  className='text-main group overflow-hidden rounded-2xl border-main/60 transition-all duration-300'
                 >
                   <Link href={`/blog/${post.slug}`} className='block'>
                     <div className='relative aspect-[16/10] overflow-hidden'>
@@ -122,14 +124,11 @@ export default async function BlogPage(props: {
                       />
                     </div>
                   </Link>
-                  <CardContent className='p-5'>
+                  <div className='p-5 pt-0'>
                     <div className='mb-2 flex items-center gap-2 text-xs'>
-                      <Badge
-                        variant='outline'
-                        className='rounded-full border-oranges/40 px-2.5 py-0.5 text-oranges'
-                      >
+                      <div className='inline-flex items-center border text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-main focus:ring-offset-2 rounded-full border-oranges/40 px-2.5 py-0.5 text-oranges'>
                         {post.categoryName}
-                      </Badge>
+                      </div>
                       <span className='text-main'>
                         {formatDateTime(new Date(post.date)).dateOnly}
                       </span>
@@ -149,8 +148,8 @@ export default async function BlogPage(props: {
                     >
                       Read story &rarr;
                     </Link>
-                  </CardContent>
-                </Card>
+                  </div>
+                </div>
               ))}
             </div>
 

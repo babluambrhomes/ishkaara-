@@ -25,13 +25,11 @@ export default function RelatedToViewed({
 function ProductList({
   title,
   type = 'related',
-  hideDetails = false,
   excludeId = '',
 }: {
   title: string
   type: 'history' | 'related'
   excludeId?: string
-  hideDetails?: boolean
 }) {
   const { products } = useBrowsingHistory()
   const [data, setData] = React.useState([])
@@ -50,7 +48,7 @@ function ProductList({
 
   return (
     data.length > 0 && (
-      <ProductSlider title={title} products={data} hideDetails={hideDetails} />
+      <ProductSlider title={title} products={data} />
     )
   )
 }

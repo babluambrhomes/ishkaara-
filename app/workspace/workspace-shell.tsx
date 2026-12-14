@@ -23,14 +23,7 @@ import {
 
 import { cn } from '@/lib/utils'
 import { SignOut } from '@/lib/actions/user.actions'
-import {
-  Drawer,
-  DrawerContent,
-  DrawerDescription,
-  DrawerHeader,
-  DrawerTitle,
-  DrawerTrigger,
-} from '@/components/ui/drawer'
+import { Drawer as DrawerPrimitive } from 'vaul'
 
 const links = [
   { title: 'Overview', href: '/workspace/overview', icon: LayoutDashboard },
@@ -145,36 +138,41 @@ export function WorkspaceShell({
           </button>
 
           <div className='md:hidden'>
-            <Drawer
+            <DrawerPrimitive.Root
+              shouldScaleBackground
               direction='left'
               open={mobileOpen}
               onOpenChange={setMobileOpen}
             >
-              <DrawerTrigger
+              <DrawerPrimitive.Trigger
                 aria-label='Open workspace menu'
                 className='rounded-full p-2 transition-colors hover:bg-light/10'
               >
                 <MenuIcon className='h-6 w-6' />
-              </DrawerTrigger>
-              <DrawerContent className='top-0 mt-0 h-full w-[280px] rounded-none border-light/10 bg-dark text-light'>
-                <div className='flex min-h-0 flex-1 flex-col'>
-                  <DrawerHeader className='border-b border-light/10 text-left'>
-                    <DrawerTitle className='text-lg font-bold tracking-tight'>
-                      Workspace
-                    </DrawerTitle>
-                    <DrawerDescription className='text-light/60'>
-                      Workspace navigation
-                    </DrawerDescription>
-                  </DrawerHeader>
-                  <div className='flex-1 overflow-y-auto p-3'>
-                    <NavLinks
-                      navLinks={visibleLinks}
-                      onNavigate={() => setMobileOpen(false)}
-                    />
+              </DrawerPrimitive.Trigger>
+              <DrawerPrimitive.Portal>
+                <DrawerPrimitive.Overlay className='fixed inset-0 z-50 bg-dark/80' />
+                <DrawerPrimitive.Content className='fixed inset-x-0 bottom-0 z-50 mt-0 top-0 flex h-full w-[280px] flex-col rounded-none border border-light/10 bg-dark text-light'>
+                  <div className='mx-auto mt-4 h-2 w-[100px] rounded-full bg-secondary' />
+                  <div className='flex min-h-0 flex-1 flex-col'>
+                    <div className='grid gap-1.5 border-b border-light/10 p-4 text-left'>
+                      <DrawerPrimitive.Title className='text-lg font-bold leading-none tracking-tight'>
+                        Workspace
+                      </DrawerPrimitive.Title>
+                      <DrawerPrimitive.Description className='text-sm text-light/60'>
+                        Workspace navigation
+                      </DrawerPrimitive.Description>
+                    </div>
+                    <div className='flex-1 overflow-y-auto p-3'>
+                      <NavLinks
+                        navLinks={visibleLinks}
+                        onNavigate={() => setMobileOpen(false)}
+                      />
+                    </div>
                   </div>
-                </div>
-              </DrawerContent>
-            </Drawer>
+                </DrawerPrimitive.Content>
+              </DrawerPrimitive.Portal>
+            </DrawerPrimitive.Root>
           </div>
 
           <Link

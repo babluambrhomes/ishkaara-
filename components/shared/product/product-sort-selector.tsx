@@ -1,6 +1,9 @@
-import Link from 'next/link'
+'use client'
 
-import { cn, getFilterUrl } from '@/lib/utils'
+import { ChevronDown } from 'lucide-react'
+import { useRouter } from 'next/navigation'
+
+import { getFilterUrl } from '@/lib/utils'
 
 export default function ProductSortSelector({
   sortOrders,
@@ -19,28 +22,33 @@ export default function ProductSortSelector({
     page?: string
   }
 }) {
+  const router = useRouter()
+
   return (
-    <div className='flex flex-wrap items-center gap-2'>
-      <span className='mr-1 text-xs font-semibold uppercase tracking-[0.14em] text-main'>
+    <div className='flex items-center gap-2'>
+      <label
+        htmlFor='sort'
+        className='text-xs  uppercase tracking-[0.14em] text-main'
+      >
         Sort by
-      </span>
-      {sortOrders.map((s) => {
-        const active = s.value === sort
-        return (
-          <Link
-            key={s.value}
-            href={getFilterUrl({ params, sort: s.value })}
-            className={cn(
-              'inline-flex items-center border px-3.5 py-1.5 text-xs font-semibold transition-colors duration-200',
-              active
-                ? 'border-main bg-main text-light'
-                : 'border-main/70 bg-light text-main/80 hover:border-main/40 hover:text-main'
-            )}
-          >
-            {s.name}
-          </Link>
-        )
-      })}
+      </label>
+      <div className='relative'>
+        <select
+          id='sort'
+          value={sort}
+          onChange={(e) =>
+            router.push(getFilterUrl({ params, sort: e.target.value }))
+          }
+          className='h-9 appearance-none rounded-lg  bg-light pl-3 pr-9 text-sm font-medium text-main outline-none transition-colors hover:border-main focus:border-main focus:ring-2 focus:ring-main/20'
+        >
+          {sortOrders.map((s) => (
+            <option key={s.value} value={s.value}>
+              {s.name}
+            </option>
+          ))}
+        </select>
+        <ChevronDown className='pointer-events-none absolute right-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-main/60' />
+      </div>
     </div>
   )
 }
