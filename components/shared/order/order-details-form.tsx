@@ -387,6 +387,13 @@ export default function OrderDetailsForm({
 
   const itemCount = items.reduce((count, item) => count + item.quantity, 0)
   const isPaid = payment.status === 'paid'
+  const isCod = payment.method === 'Cash On Delivery'
+  const isPreDelivery = !['delivered', 'cancelled', 'returned'].includes(status)
+  const canPayOnline =
+    !isAdmin &&
+    !isPaid &&
+    ['pending', 'failed'].includes(payment.status) &&
+    isPreDelivery
   const paymentMeta =
     PAYMENT_STATUS_META[payment.status] ?? PAYMENT_STATUS_META.pending
   const discount = coupon ? Math.min(coupon.value, itemsPrice) : 0
@@ -458,7 +465,7 @@ export default function OrderDetailsForm({
       <div className='text-main rounded-3xl border-main/60 bg-light'>
         <div className='p-6'>
           <h2 className='font-bold tracking-tight'>
-            {isAdmin ? 'Order Status' : 'Track your order'}
+            {isAdmin ? 'Order Status' : ''}
           </h2>
 
           {isAdmin ? (
@@ -759,12 +766,25 @@ export default function OrderDetailsForm({
                 </span>
               </div>
 
-              {!isAdmin && !isPaid && payment.method === 'Razorpay' && (
+              {canPayOnline && (
                 <PayNowButton
                   orderId={order._id}
-                  label='Pay Now'
+                  prefill={{
+                    name: shippingAddress.fullName,
+                    email: customer?.email,
+                    contact: shippingAddress.phone,
+                  }}
+                  label={
+                    isCod
+                      ? 'Pay Online Instead'
+                      : payment.status === 'failed'
+                        ? 'Pay Again'
+                        : 'Pay Now'
+                  }
                   successRedirect={`/order-success/${order._id}`}
-                  failureRedirect={`/order-failed/${order._id}`}
+                  failureRedirect={
+                    isCod ? undefined : `/order-failed/${order._id}`
+                  }
                   className='h-11 w-full gap-2 rounded-full font-bold'
                 />
               )}

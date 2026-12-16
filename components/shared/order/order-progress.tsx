@@ -211,7 +211,7 @@ export default function OrderProgress({
       </div>
 
       {!isDelivered && expectedDeliveryDate && (
-        <p className='mt-5 rounded-2xl border border-main/60 bg-secondary/30 px-4 py-3 text-center text-sm text-main sm:text-left'>
+        <p className='mt-5 rounded-2xl border border-main/60 bg-secondary/30 px-4 py-3 text-center text-sm text-main sm:text-left max-w-md'>
           Expected delivery by{' '}
           <span className='font-semibold text-main'>
             {formatDateTime(expectedDeliveryDate).dateOnly}

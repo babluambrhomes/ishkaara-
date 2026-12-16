@@ -33,12 +33,12 @@ export default function RatingSummary({
       <>
         <div className='flex flex-wrap items-center gap-1 cursor-help'>
           <Rating rating={avgRating} />
-          <span className='text-lg font-semibold'>
+          <span className='text-base font-semibold'>
             {`${avgRating} out of 5`}
           </span>
         </div>
-        <div className='text-lg '>
-          {`${numReviews} ratings`}
+        <div className='text-base '>
+          {`${numReviews} Ratings`}
         </div>
 
         <div className='space-y-3'>
@@ -77,7 +77,7 @@ export default function RatingSummary({
           >
             <span>{avgRating.toFixed(1)}</span>
             <Rating rating={avgRating} />
-            <ChevronDownIcon className='w-5 h-5 text-main' />
+            <ChevronDownIcon className='w-4 h-4 text-main' />
           </button>
         </PopoverPrimitive.Trigger>
         <PopoverPrimitive.Portal>
@@ -103,7 +103,7 @@ export default function RatingSummary({
       </PopoverPrimitive.Root>
       <div className=' '>
         <Link href='#reviews' className='highlight-link'>
-          {`${numReviews} ratings`}
+          {`${numReviews} Ratings`}
         </Link>
       </div>
     </div>

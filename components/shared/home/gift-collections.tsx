@@ -30,7 +30,7 @@ const giftCards: GiftCard[] = [
 
 function StaticGiftCard({ card }: { card: GiftCard }) {
   return (
-    <div className='bg-gray-light p-3'>
+    <div className='bg-gray-light p-3 sm:col-span-1 xl:col-span-2'>
       <div className=' border border-main/60 p-3'>
         <div className='flex min-h-[180px] overflow-hidden  bg-secondary relative'>
            <div className='absolute top-5 right-5 items-center z-10 justify-center  '
@@ -96,7 +96,7 @@ export default function GiftCollections({
   return (
     <section className='w-full'>
       <SectionHeading title='GIFT COLLECTIONS' variant='stacked' className='mb-6' />
-      <div className='grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-2'>
+      <div className='grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3'>
         <StaticGiftCard card={giftCards[0]} />
         {items.map((product) => (
           <GiftProductCard key={product._id} product={product} />

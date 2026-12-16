@@ -343,6 +343,7 @@ export async function getAllProducts({
   if (material && material !== 'all') {
     andClauses.push({
       $or: [
+        { material: { $regex: material, $options: 'i' } },
         { name: { $regex: material, $options: 'i' } },
         { tags: { $regex: material, $options: 'i' } },
         { description: { $regex: material, $options: 'i' } },

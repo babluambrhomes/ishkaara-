@@ -1,6 +1,7 @@
 import { Aboreto, Jost } from 'next/font/google'
 import './globals.css'
 import ClientProviders from '@/components/shared/client-providers'
+import { auth } from '@/auth'
 import { getSetting } from '@/lib/actions/setting.actions'
 
 
@@ -37,14 +38,21 @@ export default async function AppLayout({
 }: {
   children: React.ReactNode
 }) {
-  const setting = await getSetting()
+  const [setting, session] = await Promise.all([getSetting(), auth()])
 
   return (
     <html lang='en' suppressHydrationWarning>
       <body
         className={`min-h-screen ${jost.variable} ${aboreto.variable} antialiased scroll-smooth`}
       >
-        <ClientProviders setting={setting}>
+        <ClientProviders
+          setting={setting}
+          user={{
+            name: session?.user?.name,
+            email: session?.user?.email,
+            phone: session?.user?.phone,
+          }}
+        >
           {children}
         </ClientProviders>
       </body>

@@ -22,7 +22,14 @@ import { cn, generateSlug } from '@/lib/utils'
 import { IProductInput } from '@/types'
 import { TiptapEditor } from '@/components/editor/tiptap-editor'
 
-const PRESET_TAGS = ['todays-deal', 'new-arrival', 'best-seller', 'featured']
+const PRESET_TAGS = [
+  'todays-deal',
+  'new-arrival',
+  'best-seller',
+  'featured',
+  'gifting',
+  'collections',
+]
 
 const inputBaseClasses =
   'flex h-10 w-full  border border-main/80 bg-secondary px-4 py-1 text-base transition-all duration-200 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-main placeholder:text-main/70 focus-visible:outline-none focus-visible:border-main focus-visible:ring-2 focus-visible:ring-main/20 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm'
@@ -40,6 +47,7 @@ const productDefaultValues: IProductInput = {
   name: '',
   slug: '',
   category: '',
+  material: '',
   description: '',
   status: 'draft',
   tags: [],
@@ -474,6 +482,44 @@ const ProductForm = ({
                         <Plus className='h-4 w-4' />
                       </button>
                     </div>
+                    {fieldState.error?.message && (
+                      <p
+                        id={messageId}
+                        className='text-[0.8rem] font-medium text-red-600'
+                      >
+                        {String(fieldState.error.message)}
+                      </p>
+                    )}
+                  </div>
+                )
+              }}
+            />
+            <Controller
+              control={form.control}
+              name='material'
+              render={({ field, fieldState }) => {
+                const itemId = `${baseId}-material-form-item`
+                const messageId = `${baseId}-material-form-item-message`
+                return (
+                  <div className='space-y-2 w-full'>
+                    <LabelPrimitive.Root
+                      htmlFor={itemId}
+                      className={cn(
+                        labelBaseClasses,
+                        fieldState.error && 'text-red-600'
+                      )}
+                    >
+                      Material
+                    </LabelPrimitive.Root>
+                    <input
+                      id={itemId}
+                      aria-invalid={!!fieldState.error}
+                      aria-describedby={fieldState.error ? messageId : undefined}
+                      className={inputBaseClasses}
+                      placeholder='Enter material name'
+                      {...field}
+                      value={field.value || ''}
+                    />
                     {fieldState.error?.message && (
                       <p
                         id={messageId}

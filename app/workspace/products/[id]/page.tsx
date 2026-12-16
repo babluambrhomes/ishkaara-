@@ -26,6 +26,7 @@ const UpdateProduct = async (props: UpdateProductProps) => {
     getCategoriesByType('product'),
   ])
   if (!product) notFound()
+
   return (
     <main className='max-w-6xl mx-auto p-4'>
       <div className='flex mb-4'>

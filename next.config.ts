@@ -14,6 +14,8 @@ const cdnHost = getS3Host()
 
 const remotePatterns: NonNullable<NextConfig['images']>['remotePatterns'] = [
   { protocol: 'https', hostname: 'utfs.io' },
+  { protocol: 'https', hostname: 'cloudfront.net' },
+
 ]
 
 if (cdnHost) {

@@ -18,7 +18,7 @@ import SizePromptDialog from './size-prompt-dialog'
 import ProductPrice from './product-price'
 import WishlistButton from './wishlist-button'
 
-function ShareButton({ name, slug }: { name: string; slug: string }) {
+export function ShareButton({ name, slug }: { name: string; slug: string }) {
   const { toast } = useToast()
 
   const handleShare = async () => {

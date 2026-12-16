@@ -105,9 +105,29 @@ export const uploadImage = async ({
   const key = buildStorageKey({ entity, subPath, baseName, ext: IMAGE_EXT })
 
   let body: Buffer
+
   try {
-    body = await sharp(buffer)
+    const image = sharp(buffer, {
+      failOn: 'error',
+      limitInputPixels: 40_000_000,
+    })
+
+    const metadata = await image.metadata()
+
+    console.log('[IMAGE UPLOAD DEBUG]', {
+      originalName,
+      bufferSize: buffer.byteLength,
+      format: metadata.format,
+      width: metadata.width,
+      height: metadata.height,
+      space: metadata.space,
+      sharpVersion: sharp.versions.sharp,
+      vipsVersion: sharp.versions.vips,
+    })
+
+    body = await image
       .rotate()
+      .toColourspace('srgb')
       .resize({
         width: IMAGE_MAX_DIMENSION,
         height: IMAGE_MAX_DIMENSION,
@@ -116,8 +136,16 @@ export const uploadImage = async ({
       })
       .webp({ quality: IMAGE_QUALITY })
       .toBuffer()
-  } catch {
-    throw new ApiError(400, 'Invalid or unsupported image file')
+
+  } catch (error) {
+    console.error('[SHARP IMAGE PROCESSING ERROR]', error)
+
+    throw new ApiError(
+      400,
+      error instanceof Error
+        ? `Image processing failed: ${error.message}`
+        : 'Invalid or unsupported image file'
+    )
   }
 
   await getS3Client().send(

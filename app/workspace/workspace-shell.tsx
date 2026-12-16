@@ -18,6 +18,7 @@ import {
   HelpCircle,
   Ticket,
   Images,
+  CreditCard,
 
 } from 'lucide-react'
 
@@ -33,6 +34,7 @@ const links = [
 
   { title: 'Blog', href: '/workspace/blog/posts', icon: FileText },
   { title: 'Orders', href: '/workspace/orders', icon: Package },
+  { title: 'Payments', href: '/workspace/payments', icon: CreditCard },
   { title: 'Users', href: '/workspace/users', icon: Users },
   { title: 'Messages', href: '/workspace/messages', icon: MessageSquare },
   { title: 'Newsletter', href: '/workspace/newsletter', icon: Mail },

@@ -7,6 +7,7 @@ import { connectToDatabase } from '@/config/db'
 import { auth } from '@/auth'
 import { OrderInputSchema } from '../validator'
 import Order, { IOrder } from '../models/order.model'
+import Payment from '../models/payment.model'
 import Coupon from '../models/coupon.model'
 import { revalidatePath } from 'next/cache'
 import { headers } from 'next/headers'
@@ -21,6 +22,56 @@ import { getSetting } from './setting.actions'
 import { ORDER_STATUS_FLOW } from '../order-status'
 import { isStaffRole } from '../roles'
 import { assertRateLimit, getClientIpFromHeaders } from '../ratelimit'
+
+const isNonPayableOrderStatus = (status: unknown) =>
+  ['delivered', 'cancelled', 'returned'].includes(String(status))
+
+function inferPaymentProvider(method?: string) {
+  const m = (method || '').toLowerCase()
+  if (m.includes('razorpay') || m.includes('online')) return 'razorpay'
+  if (m.includes('cash')) return 'cod'
+  return 'manual'
+}
+
+async function syncPaymentRecord(
+  order: Pick<IOrder, '_id' | 'user' | 'totalPrice' | 'payment' | 'paymentRef'> & {
+    paymentRef?: unknown
+  },
+  patch: Record<string, unknown> = {}
+) {
+  const method = (patch.method as string) || order.payment.method
+  const status = (patch.status as string) || order.payment.status || 'pending'
+  const provider = (patch.provider as string) || inferPaymentProvider(method)
+  const amount =
+    typeof patch.amount === 'number' ? (patch.amount as number) : order.totalPrice
+  const update = {
+    order: order._id,
+    user: order.user,
+    method,
+    provider,
+    status,
+    amount,
+    currency: 'INR',
+    ...patch,
+  }
+
+  let payment = order.paymentRef
+    ? await Payment.findById(order.paymentRef)
+    : null
+  if (!payment) payment = await Payment.findOne({ order: order._id })
+  if (!payment) {
+    payment = await Payment.create(update)
+  } else {
+    Object.assign(payment, update)
+    await payment.save()
+  }
+
+  if (String(order.paymentRef || '') !== String(payment._id)) {
+    await Order.findByIdAndUpdate(order._id, { paymentRef: payment._id })
+    order.paymentRef = payment._id as unknown as IOrder['paymentRef']
+  }
+  return payment
+}
 
 // CREATE
 export const createOrder = async (clientSideCart: Cart) => {
@@ -116,7 +167,18 @@ export const createOrderFromCart = async (
       },
     ],
   })
-  return await Order.create(order)
+  const created = await Order.create(order)
+  try {
+    await syncPaymentRecord(created, {
+      method: created.payment.method,
+      status: created.payment.status || 'pending',
+      amount: created.totalPrice,
+      provider: inferPaymentProvider(created.payment.method),
+    })
+  } catch {
+    // payment record sync must not block order creation
+  }
+  return created
 }
 
 export async function updateOrderToPaid(orderId: string) {
@@ -135,6 +197,20 @@ export async function updateOrderToPaid(orderId: string) {
     order.payment.paidAt = new Date()
     order.markModified('payment')
     await order.save()
+    try {
+      await syncPaymentRecord(order, {
+        method: order.payment.method,
+        status: 'paid',
+        paidAt: order.payment.paidAt,
+        amount: order.totalPrice,
+        email:
+          typeof order.user === 'object' && order.user && 'email' in order.user
+            ? (order.user as { email?: string }).email
+            : undefined,
+      })
+    } catch {
+      // keep order flow successful even if payment record sync fails
+    }
     if (!process.env.MONGODB_URI?.startsWith('mongodb://localhost'))
       await updateProductStock(order._id)
     if (order.user.email) await sendPurchaseReceipt({ order })
@@ -410,6 +486,8 @@ export async function createRazorpayOrder(orderId: string) {
       throw new Error('Not authorized')
     if (order.payment.status === 'paid')
       throw new Error('Order is already paid')
+    if (isNonPayableOrderStatus(order.status))
+      throw new Error('Payment is no longer available for this order')
 
     const instance = new Razorpay({ key_id: keyId, key_secret: keySecret })
     const razorpayOrder = await instance.orders.create({
@@ -418,6 +496,20 @@ export async function createRazorpayOrder(orderId: string) {
       receipt: order._id.toString(),
       notes: { orderId: order._id.toString() },
     })
+
+    try {
+      await syncPaymentRecord(order, {
+        method: 'Online Payment',
+        provider: 'razorpay',
+        status: 'pending',
+        amount: order.totalPrice,
+        currency: String(razorpayOrder.currency || 'INR'),
+        gatewayOrderId: String(razorpayOrder.id),
+        email: session.user.email ?? undefined,
+      })
+    } catch {
+      // do not block payment initiation
+    }
 
     return {
       success: true,
@@ -462,6 +554,8 @@ export async function verifyRazorpayPayment({
       throw new Error('Not authorized')
     if (order.payment.status === 'paid')
       return { success: true, message: 'Order is already paid' }
+    if (isNonPayableOrderStatus(order.status))
+      throw new Error('Payment is no longer available for this order')
 
     const expectedSignature = crypto
       .createHmac('sha256', keySecret)
@@ -479,8 +573,27 @@ export async function verifyRazorpayPayment({
       razorpay_payment_id,
       razorpay_signature,
     }
+    order.payment.method = 'Online Payment'
     order.markModified('payment')
     await order.save()
+
+    try {
+      await syncPaymentRecord(order, {
+        method: 'Online Payment',
+        provider: 'razorpay',
+        status: 'paid',
+        amount: order.totalPrice,
+        currency: 'INR',
+        gatewayOrderId: razorpay_order_id,
+        gatewayPaymentId: razorpay_payment_id,
+        gatewaySignature: razorpay_signature,
+        result: order.payment.result,
+        email: session.user.email ?? '',
+        paidAt: new Date(),
+      })
+    } catch {
+      // keep verification flow based on order state
+    }
 
     return await updateOrderToPaid(orderId)
   } catch (err) {

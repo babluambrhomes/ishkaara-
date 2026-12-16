@@ -49,6 +49,7 @@ export const ProductInputSchema = z.object({
   name: z.string().min(3, 'Name must be at least 3 characters'),
   slug: z.string().min(3, 'Slug must be at least 3 characters'),
   category: MongoId,
+  material: z.string().trim().optional().default(''),
   description: z.string().min(1, 'Description is required'),
   status: ContentStatusSchema.default('draft'),
   variants: z
@@ -412,7 +413,7 @@ export const CarouselSchema = z.object({
 
 export const PaymentMethodSchema = z.object({
   name: z.string().min(1, 'Name is required'),
-  commission: z.coerce.number().min(0, 'Commission must be at least 0'),
+  OFF: z.coerce.number().min(0, 'OFF must be at least 0'),
 })
 
 export const DeliveryDateSchema = z.object({

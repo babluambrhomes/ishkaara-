@@ -1,8 +1,9 @@
 import { IOrderInput } from '@/types'
-import { Document, Model, model, models, Schema } from 'mongoose'
+import { Document, Model, model, models, Schema, Types } from 'mongoose'
 
 export interface IOrder extends Omit<Document, '_id'>, IOrderInput {
   _id: string
+  paymentRef?: Types.ObjectId | string
   createdAt: Date
   updatedAt: Date
 }
@@ -122,6 +123,11 @@ const orderSchema = new Schema<IOrder>(
     expectedDeliveryDate: { type: Date, required: true },
     coupon: { type: couponSchema },
     payment: { type: paymentSchema, required: true },
+    paymentRef: {
+      type: Schema.Types.ObjectId,
+      ref: 'Payment',
+      index: true,
+    },
     itemsPrice: { type: Number, required: true },
     shippingPrice: { type: Number, required: true },
     taxPrice: { type: Number, required: true },

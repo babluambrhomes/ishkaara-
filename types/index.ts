@@ -67,6 +67,7 @@ export type Data = {
 export type IOrderInput = z.infer<typeof OrderInputSchema>
 export type IOrderList = IOrderInput & {
   _id: string
+  paymentRef?: string
   user: {
     name: string
     email: string

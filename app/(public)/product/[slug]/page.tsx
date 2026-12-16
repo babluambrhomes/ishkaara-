@@ -1,8 +1,6 @@
 import { notFound } from 'next/navigation'
-import Link from 'next/link'
 import { auth } from '@/auth'
 import {
-  ChevronRight,
   PackageCheck,
   RotateCcw,
   ShieldCheck,
@@ -27,6 +25,9 @@ import RatingSummary from '@/components/shared/product/rating-summary'
 import ProductSlider from '@/components/shared/product/product-slider'
 import WishlistButton from '@/components/shared/product/wishlist-button'
 import { TiptapContent } from '@/components/editor/tiptap-content'
+import Breadcrumbs, { BreadcrumbItem } from '@/components/shared/breadcrumbs'
+import { ShareButton } from '@/components/shared/product/product-card'
+import Image from 'next/image'
 
 export async function generateMetadata(props: {
   params: Promise<{ slug: string }>
@@ -69,20 +70,26 @@ export default async function ProductDetails(props: {
   const isDeal = product.tags.includes('todays-deal')
   const lowStock = inStock && product.countInStock < 30
 
+  const roundedPrice = Math.round(product.price)
+  const roundedList = Math.round(product.listPrice ?? 0)
+  const discountPercent =
+    roundedList > roundedPrice
+      ? Math.round(((roundedList - roundedPrice) / roundedList) * 100)
+      : 0
+
   const stockStatus = !inStock
     ? {
-        show: true,
-        dot: 'bg-red-600',
-        text: 'Out of Stock',
-      }
+      show: true,
+      dot: 'bg-red-600',
+      text: 'Out of Stock',
+    }
     : lowStock
       ? {
-          show: true,
-          dot: 'bg-red-600',
-          text: `${product.countInStock} ${
-            product.countInStock === 1 ? 'product' : 'products'
+        show: true,
+        dot: 'bg-red-600',
+        text: `${product.countInStock} ${product.countInStock === 1 ? 'product' : 'products'
           } left`,
-        }
+      }
       : { show: false, dot: '', text: '' }
 
   const trustItems = [
@@ -92,40 +99,38 @@ export default async function ProductDetails(props: {
     { icon: RotateCcw, title: 'Easy Returns', sub: '7-day return window' },
   ]
 
+  const breadcrumbItems: BreadcrumbItem[] = [
+    {
+      label: product.categoryName,
+      href: `/search?category=${product.categoryName}`,
+    },
+    { label: product.name },
+  ]
+
   return (
     <div className='px-4 pb-16 pt-8 '>
       <AddToBrowsingHistory id={product._id} category={product.categoryName} />
 
-      <nav className='mb-6 flex flex-wrap items-center gap-1.5 text-sm text-main'>
-        <Link href='/' className='transition-colors hover:text-main'>
-          Home
-        </Link>
-        <ChevronRight className='h-3.5 w-3.5' />
-        <Link
-          href={`/search?category=${product.categoryName}`}
-          className='transition-colors hover:text-main'
-        >
-          {product.categoryName}
-        </Link>
-        <ChevronRight className='h-3.5 w-3.5' />
-        <span className='max-w-[220px] truncate font-medium text-main'>
-          {product.name}
-        </span>
-      </nav>
+      <Breadcrumbs items={breadcrumbItems} />
 
       <div className='grid grid-cols-1 items-start gap-8 lg:grid-cols-2 lg:gap-12'>
         <div className='lg:sticky lg:top-24'>
-          <WishlistButton
-            className='absolute right-4 top-4 z-10 rounded-full bg-gray-light p-2 text-main transition-colors hover:text-main'
-            item={{
-              _id: product._id,
-              name: product.name,
-              slug: product.slug,
-              price: round2(product.price),
-              image: product.images[0],
-              category: product.categoryName,
-            }}
-          />
+          <div className='absolute right-4 top-4 z-10'>
+            <WishlistButton
+              className='  p-2 text-main transition-colors hover:text-main'
+              item={{
+                _id: product._id,
+                name: product.name,
+                slug: product.slug,
+                price: round2(product.price),
+                image: product.images[0],
+                category: product.categoryName,
+              }}
+            />
+
+            <ShareButton name={product.name} slug={product.slug} />
+          </div>
+
           <ProductGallery images={product.images} />
         </div>
 
@@ -139,16 +144,22 @@ export default async function ProductDetails(props: {
                 </span>
               )}
               <div>
+                <h5 className='text-xl font-semibold  '>
+                  {product.categoryName}
+                </h5>
                 <h1 className='text-xl font-semibold leading-tight '>
                   {product.name}
                 </h1>
-                <div className='mt-3'>
-                  <RatingSummary
-                    avgRating={product.avgRating}
-                    numReviews={product.numReviews}
-                    asPopover
-                    ratingDistribution={product.ratingDistribution}
+                <div className='mt-3 flex flex-wrap items-center gap-2'>
+                  <ProductPrice
+                    price={product.price}
+                    listPrice={product.listPrice}
                   />
+                  {discountPercent > 0 && (
+                    <span className='text-xs font-semibold text-green-700'>
+                      {discountPercent}% off
+                    </span>
+                  )}
                 </div>
               </div>
 
@@ -156,16 +167,17 @@ export default async function ProductDetails(props: {
 
               <div className='space-y-4'>
                 <div className='flex flex-wrap items-end justify-between gap-3'>
-                  <ProductPrice
-                    price={product.price}
-                    listPrice={product.listPrice}
+                  <RatingSummary
+                    avgRating={product.avgRating}
+                    numReviews={product.numReviews}
+                    asPopover
+                    ratingDistribution={product.ratingDistribution}
                   />
                   {stockStatus.show && (
                     <span className='inline-flex items-center gap-2 rounded-full bg-red-600/10 px-3.5 py-1.5 text-sm font-semibold text-red-600'>
                       <span
-                        className={`h-2 w-2 rounded-circle ${stockStatus.dot} ${
-                          inStock ? 'animate-pulse' : ''
-                        }`}
+                        className={`h-2 w-2 rounded-circle ${stockStatus.dot} ${inStock ? 'animate-pulse' : ''
+                          }`}
                       />
                       {stockStatus.text}
                     </span>
@@ -201,17 +213,7 @@ export default async function ProductDetails(props: {
 
 
               <div className='space-y-2 '>
-                <div className='flex items-center gap-3'>
-                  <span className='flex h-9 w-9 shrink-0 items-center justify-center rounded-circle bg-oranges/15 text-oranges'>
-                    <PackageCheck className='h-4 w-4' />
-                  </span>
-                  <div>
-                    <h3 className='font-bold tracking-tight'>Product Details</h3>
-                    <p className='text-xs text-main'>
-                      Everything you need to know
-                    </p>
-                  </div>
-                </div>
+
 
                 <div className='text-sm leading-6 text-main lg:text-[15px] lg:leading-7'>
                   <TiptapContent html={product.description} />
@@ -244,6 +246,15 @@ export default async function ProductDetails(props: {
         </div>
       </div>
 
+      <div className='mt-6 flex items-center gap-2  bg-gray-light px-4  py-2 font-medium'>
+        <Image
+          src='/common/verified.png'
+          alt='verified'
+          width={18}
+          height={18}
+          className='h-10 w-auto object-contain'
+        /> <p className='text-base text-dark'>Genuine and verified reviews</p>
+      </div>
 
 
       <section className='mt-12 scroll-mt-24' id='reviews'>

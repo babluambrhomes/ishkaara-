@@ -1,24 +1,44 @@
 'use client'
-import React from 'react'
+import React, { Suspense } from 'react'
 import * as ToastPrimitives from '@radix-ui/react-toast'
 import { X } from 'lucide-react'
 import { useToast } from '@/hooks/use-toast'
 import { cn } from '@/lib/utils'
 import AppInitializer from './app-initializer'
+import GlobalLoading from './global-loading'
+import TawkChat from './tawk-chat'
 import { ClientSetting } from '@/types'
+import { usePathname } from 'next/navigation'
+
 
 export default function ClientProviders({
   setting,
+  user,
   children,
 }: {
   setting: ClientSetting
+  user?: { name?: string | null; email?: string | null; phone?: string | null }
   children: React.ReactNode
 }) {
   const { toasts } = useToast()
 
+  const pathname = usePathname()
+
+
   return (
     <AppInitializer setting={setting}>
+      <Suspense fallback={null}>
+        <GlobalLoading />
+      </Suspense>
+
+
+{user && !pathname.startsWith('/workspace') && (
+  <TawkChat user={user} />
+)}
+      
       <div>{children}</div>
+  
+
       <ToastPrimitives.Provider>
         {toasts.map(function ({ id, title, description, action, variant, ...props }) {
           return (

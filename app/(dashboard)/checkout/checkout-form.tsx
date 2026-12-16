@@ -17,20 +17,19 @@ import {
   formatDateTime,
   round2,
 } from '@/lib/utils'
-import { getImageUrl } from '@/lib/image-url'
 import { ShippingAddressSchema } from '@/lib/validator'
 import { zodResolver } from '@hookform/resolvers/zod'
-import Image from 'next/image'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Controller, FormProvider, SubmitHandler, useForm } from 'react-hook-form'
 import CheckoutFooter from './checkout-footer'
-import { CartItem, IAddressWithId, ShippingAddress } from '@/types'
+import { IAddressWithId, ShippingAddress } from '@/types'
 import useIsMounted from '@/hooks/use-is-mounted'
 import useCartStore from '@/hooks/use-cart-store'
 import useSettingStore from '@/hooks/use-setting-store'
 import ProductPrice from '@/components/shared/product/product-price'
+import { CartItemRow } from '@/components/shared/product/product-card'
 import { startRazorpayCheckout } from '@/lib/razorpay-client'
 import {
   ArrowLeft,
@@ -38,28 +37,16 @@ import {
   CreditCard,
   Lock,
   MapPin,
-  Minus,
   Pencil,
   Plus,
   ShieldCheck,
   Ticket,
-  Trash2,
   Truck,
   X,
 } from 'lucide-react'
 
 const shippingAddressDefaultValues =
-  process.env.NODE_ENV === 'development'
-    ? {
-      fullName: 'John Doe',
-      street: '1911, 65 Sherbrooke Est',
-      city: 'Montreal',
-      province: 'Quebec',
-      phone: '4181234567',
-      postalCode: 'H2X 1C4',
-      country: 'Canada',
-    }
-    : {
+  {
       fullName: '',
       street: '',
       city: '',
@@ -69,80 +56,23 @@ const shippingAddressDefaultValues =
       country: '',
     }
 
-const StepBadge = ({
-  step,
-  done,
-  active,
-}: {
-  step: number
-  done?: boolean
-  active?: boolean
-}) => (
-  <span
-    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-circle text-sm font-bold transition-colors ${done
-      ? 'bg-main text-light'
-      : active
-        ? 'bg-main text-light'
-        : 'border border-main bg-secondary text-main'
-      }`}
-  >
-    {done ? <Check className='h-4 w-4' /> : step}
-  </span>
-)
 
 const StepHeading = ({
-  step,
+ 
   title,
-  done,
-  active,
+ 
 }: {
-  step: number
+  
   title: string
-  done?: boolean
-  active?: boolean
+ 
+
 }) => (
   <div className='flex items-center gap-3'>
-    <StepBadge step={step} done={done} active={active} />
-    <h2 className='text-base font-bold md:text-lg'>{title}</h2>
-    {done && (
-      <div
-        className={cn(
-          'inline-flex items-center rounded-md border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-main focus:ring-offset-2',
-          'border-transparent bg-main text-light  hover:bg-main/80',
-          'rounded-full border-main/20 bg-main/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-main hover:bg-main/10'
-        )}
-      >
-        Done
-      </div>
-    )}
+    <h2 className='text-base font-bold md:text-lg'>{title}</h2> 
   </div>
 )
 
-const SectionCard = ({ children }: { children: React.ReactNode }) => (
-  <section className=' p-5  md:p-6'>
-    {children}
-  </section>
-)
 
-const ItemThumb = ({
-  item,
-  className = 'h-14 w-14',
-}: {
-  item: CartItem
-  className?: string
-}) => (
-  <div
-    className={`relative ${className} shrink-0 overflow-hidden rounded-lg border border-main/60 bg-secondary`}
-  >
-    <Image
-      src={getImageUrl(item.image)}
-      alt={item.name}
-      fill
-      sizes='20vw'
-      className='object-contain p-1'
-    />
-  </div>
-)
 
 const CheckoutForm = ({
   savedAddresses = [],
@@ -155,7 +85,6 @@ const CheckoutForm = ({
     setting: {
       site,
       availablePaymentMethods,
-      defaultPaymentMethod,
     },
   } = useSettingStore()
 
@@ -166,12 +95,10 @@ const CheckoutForm = ({
       shippingPrice,
       taxPrice,
       shippingAddress,
-      paymentMethod = defaultPaymentMethod,
+      paymentMethod,
     },
     setShippingAddress,
     setPaymentMethod,
-    updateItem,
-    removeItem,
     clearCart,
   } = useCartStore()
   const isMounted = useIsMounted()
@@ -200,9 +127,11 @@ const CheckoutForm = ({
   const [selectedAddressId, setSelectedAddressId] = useState<string | null>(
     null
   )
+
+
   const [isPlacingOrder, setIsPlacingOrder] = useState<boolean>(false)
 
-  const canReview = isAddressSelected && isPaymentMethodSelected
+  
 
   const hasFreeShipping = itemsPrice >= FREE_SHIPPING_MIN_PRICE
   const displayShippingPrice = hasFreeShipping
@@ -216,6 +145,10 @@ const CheckoutForm = ({
     itemsPrice + displayShippingPrice + displayTaxPrice
   )
   const freeShippingGap = Math.max(0, FREE_SHIPPING_MIN_PRICE - itemsPrice)
+  const youSave = items.reduce((acc, item) => {
+    const listPrice = item.listPrice ?? item.price
+    return acc + Math.max(0, listPrice - item.price) * item.quantity
+  }, 0)
   const shippingProgress = Math.min(
     100,
     Math.round((itemsPrice / FREE_SHIPPING_MIN_PRICE) * 100)
@@ -289,6 +222,8 @@ const CheckoutForm = ({
     setCouponCode('')
   }
 
+  const didInitAddressRef = useRef(false)
+
   const selectSavedAddress = (address: IAddressWithId) => {
     setShippingAddress({
       fullName: address.fullName,
@@ -303,6 +238,41 @@ const CheckoutForm = ({
     setShowManualAddressForm(false)
     setIsAddressSelected(true)
   }
+
+  useEffect(() => {
+    if (!isMounted || didInitAddressRef.current || isAddressSelected) return
+    didInitAddressRef.current = true
+
+    const hasShippingAddress = !!shippingAddress?.fullName && !!shippingAddress?.street
+    if (hasShippingAddress) {
+      const matched = savedAddresses.find(
+        (a) =>
+          a.fullName === shippingAddress?.fullName &&
+          a.street === shippingAddress?.street &&
+          a.postalCode === shippingAddress?.postalCode &&
+          a.phone === shippingAddress?.phone
+      )
+      setSelectedAddressId(matched ? matched._id.toString() : 'new')
+      setIsAddressSelected(true)
+      return
+    }
+
+    const defaultAddress = savedAddresses.find((a) => a.isDefault) || savedAddresses[0]
+    if (defaultAddress) {
+      setShippingAddress({
+        fullName: defaultAddress.fullName,
+        street: defaultAddress.street,
+        city: defaultAddress.city,
+        province: defaultAddress.province,
+        postalCode: defaultAddress.postalCode,
+        phone: defaultAddress.phone,
+        country: defaultAddress.country,
+      })
+      setSelectedAddressId(defaultAddress._id.toString())
+      setShowManualAddressForm(false)
+      setIsAddressSelected(true)
+    }
+  }, [isMounted, isAddressSelected, savedAddresses, shippingAddress, setShippingAddress])
 
   const onSubmitShippingAddress: SubmitHandler<ShippingAddress> = async (
     values
@@ -332,6 +302,13 @@ const CheckoutForm = ({
     if (!shippingAddress) {
       toast({
         description: 'Please select a shipping address first.',
+        variant: 'destructive',
+      })
+      return
+    }
+    if (!paymentMethod) {
+      toast({
+        description: 'Please select a payment method.',
         variant: 'destructive',
       })
       return
@@ -407,7 +384,7 @@ const CheckoutForm = ({
         onSubmit={shippingAddressForm.handleSubmit(onSubmitShippingAddress)}
         className='mt-4 space-y-4'
       >
-        <div className='rounded-2xl border border-main/70 bg-gray-light p-4 md:p-5'>
+        <div className='border border-main/30 bg-gray-light p-4 md:p-5'>
           <div className='mb-4 flex items-center justify-between gap-3'>
             <p className='text-sm font-bold'>Add a new address</p>
             {onCancel && (
@@ -440,7 +417,7 @@ const CheckoutForm = ({
                     id='checkout-fullName'
                     placeholder='Enter full name'
                     aria-invalid={!!fieldState.error}
-                    className='flex h-10 w-full  border border-main/80 bg-secondary px-4 py-1 text-base transition-all duration-200 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-main placeholder:text-main/70 focus-visible:outline-none focus-visible:border-main focus-visible:ring-2 focus-visible:ring-main/20 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm'
+                    className='flex h-10 w-full  border border-main/80  px-4 py-1 text-base transition-all duration-200 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-main placeholder:text-main/70 focus-visible:outline-none focus-visible:border-main focus-visible:ring-2 focus-visible:ring-main/20 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm'
                     {...field}
                   />
                   {fieldState.error?.message && (
@@ -469,7 +446,7 @@ const CheckoutForm = ({
                     id='checkout-street'
                     placeholder='Enter street address'
                     aria-invalid={!!fieldState.error}
-                    className='flex h-10 w-full  border border-main/80 bg-secondary px-4 py-1 text-base transition-all duration-200 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-main placeholder:text-main/70 focus-visible:outline-none focus-visible:border-main focus-visible:ring-2 focus-visible:ring-main/20 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm'
+                    className='flex h-10 w-full  border border-main/80  px-4 py-1 text-base transition-all duration-200 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-main placeholder:text-main/70 focus-visible:outline-none focus-visible:border-main focus-visible:ring-2 focus-visible:ring-main/20 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm'
                     {...field}
                   />
                   {fieldState.error?.message && (
@@ -499,7 +476,7 @@ const CheckoutForm = ({
                       id='checkout-city'
                       placeholder='Enter city'
                       aria-invalid={!!fieldState.error}
-                      className='flex h-10 w-full  border border-main/80 bg-secondary px-4 py-1 text-base transition-all duration-200 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-main placeholder:text-main/70 focus-visible:outline-none focus-visible:border-main focus-visible:ring-2 focus-visible:ring-main/20 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm'
+                      className='flex h-10 w-full  border border-main/80  px-4 py-1 text-base transition-all duration-200 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-main placeholder:text-main/70 focus-visible:outline-none focus-visible:border-main focus-visible:ring-2 focus-visible:ring-main/20 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm'
                       {...field}
                     />
                     {fieldState.error?.message && (
@@ -528,7 +505,7 @@ const CheckoutForm = ({
                       id='checkout-province'
                       placeholder='Enter province'
                       aria-invalid={!!fieldState.error}
-                      className='flex h-10 w-full  border border-main/80 bg-secondary px-4 py-1 text-base transition-all duration-200 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-main placeholder:text-main/70 focus-visible:outline-none focus-visible:border-main focus-visible:ring-2 focus-visible:ring-main/20 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm'
+                      className='flex h-10 w-full  border border-main/80  px-4 py-1 text-base transition-all duration-200 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-main placeholder:text-main/70 focus-visible:outline-none focus-visible:border-main focus-visible:ring-2 focus-visible:ring-main/20 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm'
                       {...field}
                     />
                     {fieldState.error?.message && (
@@ -557,7 +534,7 @@ const CheckoutForm = ({
                       id='checkout-country'
                       placeholder='Enter country'
                       aria-invalid={!!fieldState.error}
-                      className='flex h-10 w-full  border border-main/80 bg-secondary px-4 py-1 text-base transition-all duration-200 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-main placeholder:text-main/70 focus-visible:outline-none focus-visible:border-main focus-visible:ring-2 focus-visible:ring-main/20 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm'
+                      className='flex h-10 w-full  border border-main/80  px-4 py-1 text-base transition-all duration-200 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-main placeholder:text-main/70 focus-visible:outline-none focus-visible:border-main focus-visible:ring-2 focus-visible:ring-main/20 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm'
                       {...field}
                     />
                     {fieldState.error?.message && (
@@ -588,7 +565,7 @@ const CheckoutForm = ({
                       id='checkout-postalCode'
                       placeholder='Enter postal code'
                       aria-invalid={!!fieldState.error}
-                      className='flex h-10 w-full  border border-main/80 bg-secondary px-4 py-1 text-base transition-all duration-200 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-main placeholder:text-main/70 focus-visible:outline-none focus-visible:border-main focus-visible:ring-2 focus-visible:ring-main/20 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm'
+                      className='flex h-10 w-full  border border-main/80  px-4 py-1 text-base transition-all duration-200 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-main placeholder:text-main/70 focus-visible:outline-none focus-visible:border-main focus-visible:ring-2 focus-visible:ring-main/20 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm'
                       {...field}
                     />
                     {fieldState.error?.message && (
@@ -617,7 +594,7 @@ const CheckoutForm = ({
                       id='checkout-phone'
                       placeholder='Enter phone number'
                       aria-invalid={!!fieldState.error}
-                      className='flex h-10 w-full  border border-main/80 bg-secondary px-4 py-1 text-base transition-all duration-200 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-main placeholder:text-main/70 focus-visible:outline-none focus-visible:border-main focus-visible:ring-2 focus-visible:ring-main/20 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm'
+                      className='flex h-10 w-full  border border-main/80  px-4 py-1 text-base transition-all duration-200 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-main placeholder:text-main/70 focus-visible:outline-none focus-visible:border-main focus-visible:ring-2 focus-visible:ring-main/20 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm'
                       {...field}
                     />
                     {fieldState.error?.message && (
@@ -649,12 +626,12 @@ const CheckoutForm = ({
 
   const PaymentRow = ({
     name,
-    commission,
+   
     selected,
     onClick,
   }: {
     name: string
-    commission: number
+    
     selected: boolean
     onClick: () => void
   }) => (
@@ -676,11 +653,7 @@ const CheckoutForm = ({
       </span>
       <span className='flex-1'>
         <span className='block text-sm font-bold'>{name}</span>
-        <span className='block text-xs text-main'>
-          {commission > 0
-            ? `${commission}% processing fee`
-            : 'No extra charges'}
-        </span>
+        
       </span>
       <span
         className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-circle border-2 ${selected ? 'border-main bg-main text-light' : 'border-main'
@@ -705,21 +678,18 @@ const CheckoutForm = ({
       onClick={() => onSelect(address)}
       className={`flex flex-col  border p-4 text-left transition-all ${selected
         ? 'border-main bg-main/5 ring-2 ring-main/20'
-        : 'border-main bg-secondary hover:border-main/40'
+        : 'border-main  hover:border-main/40'
         }`}
     >
       <span className='flex items-center gap-2'>
-        <MapPin
-          className={`h-4 w-4 shrink-0 ${selected ? 'text-main' : 'text-main'
-            }`}
-        />
-        <span className='truncate text-sm font-bold'>{address.label}</span>
+       
+        <span className='truncate text-sm font-bold uppercase'>{address.label}</span>
         {address.isDefault && (
           <div
             className={cn(
-              'inline-flex items-center rounded-md border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-main focus:ring-offset-2',
-              'border-transparent bg-main text-light  hover:bg-main/80',
-              'rounded-full bg-oranges px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-light'
+              'inline-flex items-center  border px-2.5 py-0.5 text-xs font-normal transition-colors focus:outline-none focus:ring-2 focus:ring-main focus:ring-offset-2',
+              'border-transparent bg-main text-light capitalize  hover:bg-main/80',
+              ' bg-gray-400 px-1.5 py-0.5  font-medium  tracking-wide text-light'
             )}
           >
             Default
@@ -729,25 +699,23 @@ const CheckoutForm = ({
           className={`ml-auto flex h-5 w-5 shrink-0 items-center justify-center rounded-circle border-2 ${selected ? 'border-main bg-main text-light' : 'border-main'
             }`}
         >
-          {selected && <Check className='h-3 w-3' />}
+        
         </span>
       </span>
-      <span className='mt-2 text-sm font-semibold'>{address.fullName}</span>
+      <span className='mt-2 capitalize text-sm font-medium'>{address.fullName}, {address.phone}</span>
       <span className='mt-0.5 text-xs text-main'>
-        {address.street}
+        {address.street} | {address.city}, {address.province} 
       </span>
+     
       <span className='text-xs text-main'>
-        {address.city}, {address.province} {address.postalCode}
-      </span>
-      <span className='text-xs text-main'>
-        {address.country} · {address.phone}
+        {address.country} - {address.postalCode}
       </span>
     </button>
   )
 
   const OrderSummary = () => {
     return (
-      <div className='rounded-2xl border border-main/70 bg-secondary '>
+      <div className=' border border-main/70  '>
         <div className={cn('p-2 sm:p-6 pt-0', 'p-5')}>
           <div className='mb-4 flex items-center justify-between'>
             <p className='text-base font-bold'>Order Summary</p>
@@ -828,7 +796,7 @@ const CheckoutForm = ({
                       }}
                       placeholder='Enter coupon code'
                       className={cn(
-                        'flex h-10 w-full  border border-main/80 bg-secondary px-4 py-1 text-base transition-all duration-200 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-main placeholder:text-main/70 focus-visible:outline-none focus-visible:border-main focus-visible:ring-2 focus-visible:ring-main/20 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm',
+                        'flex h-10 w-full  border border-main/80  px-4 py-1 text-base transition-all duration-200 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-main placeholder:text-main/70 focus-visible:outline-none focus-visible:border-main focus-visible:ring-2 focus-visible:ring-main/20 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm',
                         'h-9 flex-1 font-mono uppercase'
                       )}
                     />
@@ -902,12 +870,21 @@ const CheckoutForm = ({
           )}
 
           <div className='mt-2 space-y-2 border-t pt-4 text-sm'>
+              {youSave > 0 && (
+              <div className='flex justify-between text-gray-400'>
+                <span className='text-main'>You Save:</span>
+                <span className='font-semibold'>
+                  <ProductPrice price={youSave} plain />
+                </span>
+              </div>
+            )}
             <div className='flex justify-between'>
-              <span className='text-main'>Items:</span>
+              <span className='text-main'>Sub Total:</span>
               <span className='font-semibold'>
                 <ProductPrice price={itemsPrice} plain />
               </span>
             </div>
+          
             <div className='flex justify-between'>
               <span className='text-main'>Shipping & Handling:</span>
               <span className='font-semibold'>
@@ -991,7 +968,7 @@ const CheckoutForm = ({
         </button>
       </div>
       <div className='grid gap-6 md:grid-cols-3'>
-        <div className='space-y-6 md:col-span-2'>
+        <div className='space-y-4 md:col-span-2'>
           <div className='mb-6 flex items-center gap-4 overflow-hidden  '>
             <span className='flex  items-center justify-center  text-main '>
               <Truck className='h-5 w-5' />
@@ -1010,47 +987,37 @@ const CheckoutForm = ({
             </div>
           </div>
 
-          <div className='space-y-6 md:col-span-2'>
+          <div className='space-y-4 md:col-span-2'>
               <div>
                 <StepHeading
-                  step={1}
+                 
                   title='Shipping Address'
-                  done={isAddressSelected && !!shippingAddress}
-                  active={!isAddressSelected}
+                 
                 />
                 {isAddressSelected && shippingAddress ? (
                   <div className='mt-4  border border-main/30 bg-main/5 p-4'>
                     <div className='flex items-start justify-between gap-4'>
-                      <div className='flex gap-3'>
-                        <span className='mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-circle bg-main/10 text-main'>
-                          <MapPin className='h-4 w-4' />
-                        </span>
-                        <div className='text-sm'>
-                          <p className='font-bold'>{shippingAddress.fullName}</p>
-                          <p className='mt-0.5 text-main'>
-                            {shippingAddress.street}
+                      <div className='flex flex-col gap-1'>
+                        
+                      <p className='font-normal'><small className='font-normal'>Delivery to :</small><big className='text-lg'> {shippingAddress.fullName} {shippingAddress.postalCode}</big></p>
+                          <p className=' text-main font-normal'>
+                            <small>{shippingAddress.street} {shippingAddress.city}, {shippingAddress.province}</small>
                           </p>
-                          <p className='text-main'>
-                            {shippingAddress.city}, {shippingAddress.province}{' '}
-                            {shippingAddress.postalCode},{' '}
-                            {shippingAddress.country}
-                          </p>
-                          <p className='text-main'>
-                            {shippingAddress.phone}
-                          </p>
-                        </div>
+                          
+                          
                       </div>
                       <button
+                        type='button'
                         onClick={handleEditAddress}
+                        aria-label='Change address'
+                        title='Change address'
                         className={cn(
-                          'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-semibold tracking-tight transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-main/40 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-light disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0',
+                          'inline-flex items-center justify-center whitespace-nowrap text-sm tracking-tight transition-all duration-200 focus-visible:outline-none focus-visible:ring-2  px-3 py-2  uppercase focus-visible:ring-main/40 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-light disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0',
                           'border border-main bg-gray-light hover:bg-secondary hover:text-main',
-                          'h-8 rounded-lg px-3 text-xs',
-                          'shrink-0 gap-1.5'
+                          
                         )}
                       >
-                        <Pencil className='h-3.5 w-3.5' />
-                        Change
+                        Change Address
                       </button>
                     </div>
                   </div>
@@ -1102,20 +1069,14 @@ const CheckoutForm = ({
 
               </div>
                 <StepHeading
-                  step={2}
                   title='Payment Method'
-                  done={isPaymentMethodSelected}
-                  active={!isPaymentMethodSelected}
                 />
-                <p className='mb-3 mt-4 text-sm text-main'>
-                  Choose how you want to pay
-                </p>
+               
                 <div className='space-y-3'>
                   {availablePaymentMethods.map((pm) => (
                     <PaymentRow
                       key={pm.name}
                       name={pm.name}
-                      commission={pm.commission}
                       selected={paymentMethod === pm.name}
                       onClick={() => {
                         setPaymentMethod(pm.name)
@@ -1125,7 +1086,7 @@ const CheckoutForm = ({
                   ))}
                 </div>
 
-               <div className='mb-3 flex items-center justify-between'>
+               <div className='mb-1 flex items-center justify-between'>
                   <p className='text-sm font-bold'>Your Items</p>
                   <div
                     className={cn(
@@ -1137,94 +1098,9 @@ const CheckoutForm = ({
                     {items.length} {items.length === 1 ? 'Item' : 'Items'}
                   </div>
                 </div>
-                <div className='space-y-3'>
+                <div className='space-y-4'>
                   {items.map((item) => (
-                    <div
-                      key={item.clientId}
-                      className='flex gap-3  border border-main/60 p-3'
-                    >
-                      <ItemThumb item={item} className='h-16 w-16' />
-                      <div className='flex min-w-0 flex-1 flex-col'>
-                        <div className='flex items-start justify-between gap-3'>
-                          <p className='truncate text-sm font-semibold'>
-                            {item.name}
-                          </p>
-                          <p className='shrink-0 text-sm font-bold'>
-                            <ProductPrice price={item.price} plain />
-                          </p>
-                        </div>
-                        <p className='mt-0.5 flex items-center gap-2 text-xs text-main'>
-                          {item.color && <span>{item.color}</span>}
-                          {item.size && (
-                            <div
-                              className={cn(
-                                'inline-flex items-center rounded-md border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-main focus:ring-offset-2',
-                                'text-main',
-                                'h-5 px-1.5 text-[10px]'
-                              )}
-                            >
-                              {item.size}
-                            </div>
-                          )}
-                        </p>
-                        <div className='mt-2 flex items-center justify-between gap-3'>
-                          <div className='flex items-center gap-2'>
-                            <div className='inline-flex items-center rounded-full border border-main bg-gray-light'>
-                              <button
-                                type='button'
-                                aria-label='Decrease quantity'
-                                disabled={item.quantity <= 1}
-                                onClick={() =>
-                                  updateItem(item, Math.max(1, item.quantity - 1))
-                                }
-                                className='flex h-9 w-9 items-center justify-center rounded-circle text-main transition-colors hover:text-main disabled:opacity-40'
-                              >
-                                <Minus className='h-4 w-4' />
-                              </button>
-                              <span className='w-8 text-center text-sm font-semibold text-main'>
-                                {item.quantity}
-                              </span>
-                              <button
-                                type='button'
-                                aria-label='Increase quantity'
-                                disabled={item.quantity >= item.countInStock}
-                                onClick={() =>
-                                  updateItem(
-                                    item,
-                                    Math.min(item.countInStock, item.quantity + 1)
-                                  )
-                                }
-                                className='flex h-9 w-9 items-center justify-center rounded-circle text-main transition-colors hover:text-main disabled:opacity-40'
-                              >
-                                <Plus className='h-4 w-4' />
-                              </button>
-                            </div>
-                            <button
-                              type='button'
-                              onClick={() => removeItem(item)}
-                              className={cn(
-                                'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-semibold tracking-tight transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-main/40 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-light disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0',
-                                'hover:bg-secondary hover:text-main',
-                                'h-8 rounded-lg px-3 text-xs',
-                                'gap-1.5 text-main hover:text-red-600'
-                              )}
-                            >
-                              <Trash2 className='h-4 w-4' />
-                              <span className='hidden sm:inline'>Remove</span>
-                            </button>
-                          </div>
-                          <p className='text-xs text-main'>
-                            Line total:{' '}
-                            <span className='font-semibold text-main'>
-                              <ProductPrice
-                                price={item.price * item.quantity}
-                                plain
-                              />
-                            </span>
-                          </p>
-                        </div>
-                      </div>
-                    </div>
+                    <CartItemRow key={item.clientId} item={item} />
                   ))}
                 </div>
 

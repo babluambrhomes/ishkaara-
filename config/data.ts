@@ -60,8 +60,8 @@ const data: Data = {
       },
   
       availablePaymentMethods: [
-        { name: 'Razorpay', commission: 15 },
-        { name: 'Cash On Delivery', commission: 0 },
+        { name: 'Online Payment', OFF: 30 },
+        { name: 'Cash On Delivery', OFF: 0 },
       ],
       defaultPaymentMethod: 'Razorpay',
     },
