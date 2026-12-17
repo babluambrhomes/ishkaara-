@@ -6,6 +6,7 @@ import { useToast } from '@/hooks/use-toast'
 import { cn } from '@/lib/utils'
 import AppInitializer from './app-initializer'
 import GlobalLoading from './global-loading'
+import GoogleAnalytics from './google-analytics'
 import TawkChat from './tawk-chat'
 import { ClientSetting } from '@/types'
 import { usePathname } from 'next/navigation'
@@ -31,6 +32,7 @@ export default function ClientProviders({
         <GlobalLoading />
       </Suspense>
 
+      <GoogleAnalytics />
 
 {user && !pathname.startsWith('/workspace') && (
   <TawkChat user={user} />

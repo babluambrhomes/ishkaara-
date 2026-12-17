@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next'
 import { connectToDatabase } from '@/config/db'
 import BlogPost from '@/lib/models/blog-post.model'
+import Product from '@/lib/models/product.model'
 
 const baseUrl = process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3000'
 
@@ -26,9 +27,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }))
 
   await connectToDatabase()
-  const posts = await BlogPost.find({ status: 'public' })
-    .select('slug date')
-    .lean()
+
+  const [posts, products] = await Promise.all([
+    BlogPost.find({ status: 'public' }).select('slug date').lean(),
+    Product.find({ status: 'public' }).select('slug updatedAt').lean(),
+  ])
 
   const blogRoutes = posts.map((post) => ({
     url: `${baseUrl}/blog/${post.slug}`,
@@ -37,5 +40,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.6,
   }))
 
-  return [...staticRoutes, ...blogRoutes]
+  const productRoutes = products.map((product) => ({
+    url: `${baseUrl}/product/${product.slug}`,
+    lastModified: new Date(product.updatedAt),
+    changeFrequency: 'weekly' as const,
+    priority: 0.7,
+  }))
+
+  return [...staticRoutes, ...blogRoutes, ...productRoutes]
 }
